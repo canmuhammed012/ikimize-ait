@@ -48,16 +48,32 @@ self.addEventListener('fetch', event => {
   })());
 });
 
+// The number on the app icon: the page writes the exact count when it is open;
+// while it is closed, every notification adds one.
+async function bumpBadge() {
+  if (!('setAppBadge' in self.navigator)) return;
+  try {
+    const store = await caches.open('ikimize-ait-rozet');
+    const kept = await store.match('rozet');
+    const count = (parseInt(kept ? await kept.text() : '0', 10) || 0) + 1;
+    await store.put('rozet', new Response(String(count)));
+    await self.navigator.setAppBadge(count);
+  } catch {}
+}
+
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch {}
-  event.waitUntil(self.registration.showNotification(data.title || 'İkimize Ait', {
-    body: data.body || 'Günlüğünde yeni bir şey var ♡',
-    icon: 'icon-192.png',
-    badge: 'icon-192.png',
-    tag: data.tag || 'ikimize-ait',
-    lang: 'tr',
-  }));
+  event.waitUntil(Promise.all([
+    self.registration.showNotification(data.title || 'İkimize Ait', {
+      body: data.body || 'Günlüğünde yeni bir şey var ♡',
+      icon: 'icon-192.png',
+      badge: 'icon-192.png',
+      tag: data.tag || 'ikimize-ait',
+      lang: 'tr',
+    }),
+    bumpBadge(),
+  ]));
 });
 
 self.addEventListener('notificationclick', event => {

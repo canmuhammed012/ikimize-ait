@@ -372,7 +372,7 @@ begin
   end if;
   v_id := p_record->>'id'; v_kind := p_record->>'kind'; v_person := coalesce(p_record->>'person', ''); v_day := p_record->>'day';
   if v_id is null or char_length(v_id) not between 1 and 110
-     or v_kind is null or v_kind not in ('photo', 'sketch', 'capsule', 'relay', 'star', 'plan')
+     or v_kind is null or v_kind not in ('photo', 'sketch', 'capsule', 'relay', 'star', 'plan', 'react')
      or v_person not in ('self', 'partner', '')
      or v_day is null or v_day !~ '^\d{4}-\d{2}-\d{2}$' then
     raise exception 'Geçersiz kayıt.' using errcode = 'P0001';
@@ -389,6 +389,16 @@ begin
     end if;
   elsif p_blob is not null and (char_length(p_blob) > 8000000 or p_blob !~ '^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$') then
     raise exception 'Geçersiz fotoğraf.' using errcode = 'P0001';
+  end if;
+  if v_kind = 'react' then
+    -- a reaction is one emoji, left by the one who sends it, on something the partner shared
+    if v_person <> m.person or p_blob is not null or v_path is not null
+       or coalesce(p_record->>'emoji', '') not in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗')
+       or coalesce(p_record->>'type', '') not in ('answer', 'note', 'photo', 'sketch', 'song')
+       or coalesce(p_record->>'owner', '') not in ('self', 'partner') or p_record->>'owner' = m.person
+       or v_id <> 'react/' || v_day || '/' || (p_record->>'owner') || '/' || (p_record->>'type') then
+      raise exception 'Geçersiz tepki.' using errcode = 'P0001';
+    end if;
   end if;
   has_new := p_blob is not null or v_path is not null;
   clean := p_record - 'blob' - 'sealed' - 'blobRev';
@@ -541,7 +551,7 @@ end $$;
 -- Who should hear about what p_user just did, and in which words. Server only.
 create or replace function public.ia_push_plan(p_user uuid, p_kind text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare m public.ia_members; other uuid; body text; targets jsonb; fresh boolean;
+declare m public.ia_members; other uuid; body text; targets jsonb; fresh boolean; tag text := p_kind; parts text[];
 begin
   select * into m from public.ia_members where user_id = p_user;
   if not found then return jsonb_build_object('send', false, 'why', 'no-journal'); end if;
@@ -553,6 +563,13 @@ begin
     when 'relayDone' then 'Ortak çiziminiz tamamlandı ♡'
     when 'song' then 'Partnerin bugünün şarkısını paylaştı ♪'
   end;
+  -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
+  parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');
+  if parts is not null and parts[2] in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗') then
+    tag := 'react';
+    body := 'Partnerin ' || case parts[1] when 'answer' then 'cevabına' when 'note' then 'notuna' when 'photo' then 'fotoğrafına'
+                                       when 'sketch' then 'çizimine' else 'şarkına' end || ' ' || parts[2] || ' bıraktı';
+  end if;
   if body is null then return jsonb_build_object('send', false, 'why', 'unknown-kind'); end if;
   select user_id into other from public.ia_members where space_id = m.space_id and user_id <> p_user;
   if not found then return jsonb_build_object('send', false, 'why', 'alone'); end if;
@@ -560,11 +577,11 @@ begin
   on conflict do nothing;
   get diagnostics fresh = row_count;
   if not fresh then return jsonb_build_object('send', false, 'why', 'already-today'); end if;
-  insert into public.ia_inbox(user_id, kind, body) values (other, p_kind, body);
+  insert into public.ia_inbox(user_id, kind, body) values (other, tag, body);
   select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
     into targets from public.ia_push where user_id = other;
   return jsonb_build_object('send', jsonb_array_length(targets) > 0, 'why', case when jsonb_array_length(targets) > 0 then 'ok' else 'no-device' end,
-                            'title', 'İkimize Ait', 'body', body, 'tag', p_kind, 'targets', targets);
+                            'title', 'İkimize Ait', 'body', body, 'tag', tag, 'targets', targets);
 end $$;
 
 create or replace function public.ia_push_drop(p_endpoint text) returns boolean
