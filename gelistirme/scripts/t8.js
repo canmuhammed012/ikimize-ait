@@ -104,7 +104,7 @@ const PASS='deneme-parola-1';
     for(const option of a.quiz){await page.click('#quizOptions [data-option="'+option+'"]');await next()}
     await page.waitForSelector('#quizDialog[open]');
     await page.click('#quizDialog button');
-    await next();
+    await page.waitForFunction(()=>flowTasks[flowIndex]?.[0]==='note'&&!flowMoving);
     await page.fill('#note',a.note);await next();
     await page.waitForFunction(()=>flowIndex===4);
     await page.setInputFiles('#photoInput','/home/claude/test/photo-exif.jpg');
@@ -206,12 +206,14 @@ const PASS='deneme-parola-1';
   await A.click('#responseStars button >> nth=1');
   await A.waitForFunction(()=>recordsOf('star').length===1);
   await A.click('#starDone');
+  await A.evaluate(()=>{document.getElementById('responseQuizDetails').open=true});
   if(await A.locator('#responsePlans button').count()){await A.click('#responsePlans button >> nth=0');await A.waitForFunction(()=>recordsOf('plan').length===1)}
   await sync(B);
   check('star and plan reach B',await B.evaluate(()=>recordsOf('star').length===1&&recordsOf('plan').length===1));
 
   // capsule + shared drawing
   await A.click('#togetherTab');
+  await A.evaluate(()=>{document.getElementById('capsuleCompose').open=true});
   await A.fill('#capsuleNote','Yarın açınca gülümse.');
   await A.setInputFiles('#capsulePhoto','/home/claude/test/photo.jpg');
   await A.click('#capsuleForm button.action');
@@ -242,8 +244,8 @@ const PASS='deneme-parola-1';
   await A.evaluate(()=>{for(const part of document.querySelectorAll('#accountCard details'))part.open=true});
   await A.fill('#newPassword','yeni-parola-22');
   await A.click('#passwordForm button');
-  await A.waitForFunction(()=>document.getElementById('accountStatus').textContent!=='');
-  check('password change confirmed',(await text(A,'accountStatus'))==='Şifren güncellendi.',await text(A,'accountStatus'));
+  await A.waitForFunction(()=>document.getElementById('passwordStatus').textContent!=='');
+  check('password change confirmed',(await text(A,'passwordStatus'))==='Şifren güncellendi.',await text(A,'passwordStatus'));
   await B.evaluate(()=>document.getElementById('profileTab').click());await B.click('#pushToggle');
   await B.waitForFunction(()=>document.getElementById('accountStatus').textContent==='Bu cihazda bildirimler kapatıldı.');
   check('evening reminder is on by default',await B.evaluate(()=>cloudStatus.remind===true&&document.getElementById('remindToggle').textContent==='Kapat'));

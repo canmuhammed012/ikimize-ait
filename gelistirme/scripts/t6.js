@@ -58,7 +58,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
     await page.waitForSelector('#quizDialog[open]');
     await snap('quiz-dialog-'+who);
     await tap('#quizDialog button');
-    await next();
+    await page.waitForFunction(()=>flowTasks[flowIndex]?.[0]==='note'&&!flowMoving);
     await page.fill('#note',a.note);
     await next();
     await page.setInputFiles('#photoInput','/home/claude/test/photo-exif.jpg');
@@ -92,6 +92,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('self finished 7/7',(await text('progressText'))==='7 / 7 görev');
   const stored=await page.evaluate(async()=>{const b=await createImageBitmap(media.get(today+'/self/photo').blob);return b.width+'x'+b.height});
   check('upright phone photo stays upright',stored==='1050x1400',stored);
+  await tap('#skyTab');
   await page.locator('#personalAlbum').scrollIntoViewIfNeeded();
   await snap('album');
   await tap('#collage .photo-open');
@@ -103,6 +104,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   // capsule written by self, for tomorrow
   await tap('#togetherTab');
   await overflow('together');
+  await page.evaluate(()=>{document.getElementById('capsuleCompose').open=true});
   await page.fill('#capsuleNote','Yarın açınca gülümse.');
   await page.setInputFiles('#capsulePhoto','/home/claude/test/photo.jpg');
   await tap('#capsuleForm button.action');
@@ -122,6 +124,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await page.waitForFunction(()=>document.querySelector('#responseStars button').getAttribute('aria-pressed')==='true');
   await snap('responses-star-window');
   await tap('#starDone');
+  await page.evaluate(()=>{document.getElementById('responseQuizDetails').open=true});
   if(await page.locator('#responsePlans button').count()){await tap('#responsePlans button');await page.waitForFunction(()=>recordsOf('plan').length===1)}
   await snap('responses-stars');
 

@@ -41,7 +41,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
     await page.waitForSelector('#quizDialog[open]');
     log(who,'quiz dialog:',await text('quizDialogTitle'),'|',await text('quizDialogMessage'),'|',await text('yourPrediction'),'|',await text('theirPrediction'));
     await page.click('#quizDialog button');
-    await next();
+    await page.waitForFunction(()=>flowTasks[flowIndex]?.[0]==='note'&&!flowMoving);
     await page.fill('#note',answers.note);
     await next();
     await page.setInputFiles('#photoInput','/home/claude/test/photo.jpg');
@@ -87,7 +87,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   log('response cards',JSON.stringify(cards));
   check('both answers visible',cards.includes('Birlikte kahve içmek.')&&cards.includes('Sahilde yürümek.'));
   const thumbs=await page.evaluate(()=>[...document.querySelectorAll('#responseMoments .moment-open img')].map(i=>i.src.slice(0,30)));
-  const songs=await page.evaluate(()=>[...document.querySelectorAll('#responseCards .song-link')].map(a=>a.href+' | '+a.textContent+' | '+a.target+' | '+a.rel));
+  const songs=await page.evaluate(()=>[...document.querySelectorAll('#responseSharing .song-link')].map(a=>a.href+' | '+a.textContent+' | '+a.target+' | '+a.rel));
   log('songs',JSON.stringify(songs));
   check('both songs listed as safe links',songs.length===2&&songs.some(s=>s.startsWith('https://youtu.be/abc123XYZ_- | ♪ YouTube’da aç'))&&songs.some(s=>s.startsWith('https://open.spotify.com/track/'))&&songs.every(s=>s.includes('_blank')&&s.includes('noopener')));
   check('4 moment thumbnails',thumbs.length===4,String(thumbs.length));
@@ -100,6 +100,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('star toggles',true);
   const plans=await page.evaluate(()=>[...document.querySelectorAll('#responsePlans button')].map(b=>b.textContent));
   log('plan suggestions',JSON.stringify(plans));
+  await page.evaluate(()=>{document.getElementById('responseQuizDetails').open=true});
   if(plans.length){await page.click('#responsePlans button >> nth=0');await page.waitForFunction(()=>recordsOf('plan').length===1)}
   // open a sketch from responses
   await page.click('#responseMoments .moment-open >> nth=2');
@@ -123,6 +124,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   // ---- Together tab: capsule, relay, backup
   await page.click('#togetherTab');
   await page.waitForSelector('#togetherPane:not([hidden])');
+  await page.evaluate(()=>{document.getElementById('capsuleCompose').open=true});
   await page.fill('#capsuleNote','Yarın açınca gülümse.');
   await page.setInputFiles('#capsulePhoto','/home/claude/test/photo.jpg');
   await page.click('#capsuleForm button.action');
@@ -175,10 +177,10 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   const parsed=JSON.parse(fs.readFileSync(backupPath,'utf8'));
   check('backup holds journal + records',Object.keys(parsed.journal).length===1&&parsed.records.length>=8,'records='+parsed.records.length+' kinds='+[...new Set(parsed.records.map(r=>r.kind))].join(','));
 
-  // album + weekly polaroid + sketch download on Today
-  await page.click('#todayTab');
+  // album + weekly polaroid (on Anılarımız) + sketch download
+  await page.click('#skyTab');
   log('album:',await text('albumCount'));
-  await page.evaluate(()=>{document.querySelector('.polaroid-tools').open=true});
+  await page.evaluate(()=>{document.querySelector('#personalAlbum .polaroid-tools').open=true});
   dl=page.waitForEvent('download');
   await page.click('#weeklyDownload');
   const weekly=await dl;

@@ -31,14 +31,15 @@ const post=(p,t)=>fetch('http://127.0.0.1:8787'+p,{method:'POST',body:t});
   // ---------------- what is waiting, stars on the album (Ceren: Yaso left a drawing and answered)
   const C=await phone('ceren@test.local');
   await C.waitForFunction(()=>document.querySelectorAll('#waitingList .waiting-item').length>=2,null,{timeout:10000}).catch(()=>{});
-  const waiting=await C.evaluate(()=>({shown:!document.getElementById('waiting').hidden,count:document.getElementById('waitingCount').textContent,items:[...document.querySelectorAll('#waitingList .waiting-item strong')].map(x=>x.textContent),above:document.getElementById('waiting').getBoundingClientRect().top<document.querySelector('.quote').getBoundingClientRect().top}));
-  check('"Seni bekleyenler" is on the first screen, above the quote',waiting.shown&&waiting.above,JSON.stringify(waiting));
+  const waiting=await C.evaluate(()=>({shown:!document.getElementById('waiting').hidden,count:document.getElementById('waitingCount').textContent,items:[...document.querySelectorAll('#waitingList .waiting-item strong')].map(x=>x.textContent),above:document.getElementById('waiting').previousElementSibling.classList.contains('quote')&&document.querySelector('#todayPane .quote').previousElementSibling.classList.contains('hero')}));
+  check('first screen: hero → word of the day → "Seni bekleyenler"',waiting.shown&&waiting.above,JSON.stringify(waiting));
   check('it lists the drawing to finish and the answered question',waiting.items.includes('Partnerin bir çizime başladı')&&waiting.items.includes('Partnerin bugünkü soruyu cevapladı')&&(waiting.count===String(waiting.items.length)||waiting.count===''),JSON.stringify(waiting));
   await C.click('#waitingList .waiting-item:has-text("çizime") button');
   check('"Tamamla" opens the drawing right there',await C.evaluate(()=>document.getElementById('relayDialog').open&&relayDraft.mode==='finish'));
   await C.keyboard.press('Escape');
   await C.click('#waitingList .waiting-item:has-text("soruyu") button');await C.waitForTimeout(500);
   check('"Cevapla" takes you to the question step',await C.evaluate(()=>flowIndex===1&&document.getElementById('dailyFlow').getBoundingClientRect().top<200));
+  await C.click('#skyTab');await C.waitForTimeout(700);
   const star=C.locator('#collage .polaroid .star-toggle').first();
   check('every photo in the album has a star',await C.evaluate(()=>document.querySelectorAll('#collage .polaroid .star-toggle').length===document.querySelectorAll('#collage .polaroid').length&&document.querySelectorAll('#collage .polaroid').length>=8&&parseFloat(getComputedStyle(document.querySelector('#collage .star-toggle')).width)>=40));
   const before=await C.evaluate(()=>recordsOf('star').length);

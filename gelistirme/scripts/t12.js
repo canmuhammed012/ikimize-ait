@@ -20,22 +20,24 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   await p.click('#skyTab');await p.waitForTimeout(900);
   check('and slides to the next one',await pill());
   await p.click('#todayTab');await p.waitForTimeout(500);
-  await p.evaluate(()=>scrollTo(0,900));await p.waitForTimeout(100);
+  await p.evaluate(()=>scrollTo(0,500));await p.waitForTimeout(100);
   await p.click('#togetherTab');await p.waitForTimeout(300);
   check('another tab opens at its top',await p.evaluate(()=>scrollY)<5);
   await p.click('#todayTab');await p.waitForTimeout(400);
-  check('coming back finds Bugün where it was left',Math.abs(await p.evaluate(()=>scrollY)-900)<5,await p.evaluate(()=>scrollY));
+  check('coming back finds Bugün where it was left',Math.abs(await p.evaluate(()=>scrollY)-500)<5,await p.evaluate(()=>scrollY));
   await p.click('#todayTab');await p.waitForFunction(()=>scrollY<5,null,{timeout:3000}).catch(()=>{});
   check('tapping the open tab again goes to the top',await p.evaluate(()=>scrollY)<5);
-  check('the hero says where today stands',await p.evaluate(()=>{const b=document.getElementById('heroCta');return !b.hidden&&b.textContent==='Bugüne başla'&&!b.hasAttribute('aria-label')}),await p.evaluate(()=>document.getElementById('heroCta').textContent));
+  check('the hero says where today stands',await p.evaluate(()=>{const b=document.getElementById('heroCta');return !b.hidden&&b.textContent==='Güne başla ♡'&&!b.hasAttribute('aria-label')}),await p.evaluate(()=>document.getElementById('heroCta').textContent));
   await p.click('#heroCta');await p.waitForTimeout(900);
-  check('and takes you to the daily flow',await p.evaluate(()=>{const r=document.getElementById('dailyFlow').getBoundingClientRect();return r.top>=0&&r.top<160}),await p.evaluate(()=>document.getElementById('dailyFlow').getBoundingClientRect().top));
+  check('and starts the day’s journey, the first step on top',await p.evaluate(()=>{const r=document.getElementById('dailyFlow').getBoundingClientRect();return document.body.classList.contains('journey')&&r.top>=0&&r.top<160}),await p.evaluate(()=>document.getElementById('dailyFlow').getBoundingClientRect().top));
   await p.click('[data-mood="huzurlu"]');await p.waitForFunction(()=>completedTasks()[0]&&!saving);
-  await p.waitForFunction(()=>document.getElementById('heroCta').textContent==='Devam et · 1/7',null,{timeout:3000}).catch(()=>{});
-  check('after a step it offers to continue, with the count',await p.evaluate(()=>document.getElementById('heroCta').textContent)==='Devam et · 1/7',await p.evaluate(()=>document.getElementById('heroCta').textContent));
-  await p.click('#flowNext');
-  await p.waitForFunction(()=>flowIndex===1);await p.waitForTimeout(900);
+  await p.click('#journeyClose');
+  await p.waitForFunction(()=>document.getElementById('heroCta').textContent==='Devam et · Soru',null,{timeout:3000}).catch(()=>{});
+  check('after a break it offers to continue with the next step',await p.evaluate(()=>document.getElementById('heroCta').textContent)==='Devam et · Soru',await p.evaluate(()=>document.getElementById('heroCta').textContent));
+  await p.click('#heroCta');
+  await p.waitForFunction(()=>flowIndex===1&&document.body.classList.contains('journey'));await p.waitForTimeout(900);
   check('the next step slides in and comes to rest fully visible',await p.evaluate(()=>{const a=document.querySelector('#dailyFlow [data-task]:not([hidden])');return getComputedStyle(a).opacity==='1'&&!a.style.transform}));
+  await p.click('#journeyClose');await p.waitForTimeout(300);
   // Yanıtlar: recent days
   await p.click('#responsesTab');await p.waitForTimeout(400);
   const chips=await p.evaluate(()=>[...document.querySelectorAll('#responseChips .day-chip')].map(c=>c.textContent+'|'+c.getAttribute('aria-pressed')+'|'+c.className));
@@ -44,6 +46,7 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   check('tapping a day shows that day',await p.evaluate(()=>document.getElementById('responseDay').value===dayBefore(today)&&document.querySelector('#responseChips .day-chip:nth-child(2)').getAttribute('aria-pressed')==='true'&&document.getElementById('responseCards').textContent.includes('Mutlu')||document.getElementById('responseDay').value===dayBefore(today)));
   // capsule photo picker
   await p.click('#togetherTab');await p.waitForTimeout(300);
+  await p.evaluate(()=>{document.getElementById('capsuleCompose').open=true});
   check('the photo picker is a Turkish button, not the browser control',await p.evaluate(()=>{const i=document.getElementById('capsulePhoto');return i.offsetWidth<=1&&document.getElementById('capsulePick').textContent==='Fotoğraf seç'&&document.getElementById('capsuleFileName').textContent==='Seçilmedi'}));
   const [chooser]=await Promise.all([p.waitForEvent('filechooser'),p.click('#capsulePick')]);
   await chooser.setFiles('/home/claude/test/photo.jpg');
