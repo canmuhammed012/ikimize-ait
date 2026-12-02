@@ -2347,6 +2347,7 @@ $('capsuleLater').onclick=()=>{
 };
 // closed without opening (Sonra açarım, Escape): it waits in "Seni bekleyenler" and asks again tomorrow
 $('capsuleDialog').addEventListener('close',()=>{
+ if($('capsuleDialog').open)return; // already showing the next one
  const shown=capsuleShown;
  if(shown?.mode==='ready'){const later=readStore(capsuleLaterKey);later[shown.item.id]=today;writeStore(capsuleLaterKey,later)}
  capsuleShown=null;
