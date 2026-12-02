@@ -1,0 +1,131 @@
+Bizi en iyi hangi kelime anlatır?|Huzur|Macera|Kahkaha|Ev
+İlişkimiz bir mevsim olsa hangisi olurdu?|İlkbahar|Yaz|Sonbahar|Kış
+Biz bir film türü olsak?|Romantik komedi|Yol filmi|Macera|Animasyon
+Biz bir içecek olsak?|Sıcak çikolata|Demli çay|Limonata|Köpüklü kahve
+Biz bir şarkı olsak temposu nasıl olurdu?|Sakin ve yavaş|Neşeli ve hızlı|Duygusal|Biraz çılgın
+En sevdiğim buluşma türü?|Evde baş başa|Dışarıda yemek|Doğada|Yeni bir yer keşfi
+Sevgiyi en çok nasıl gösteririm?|Sözlerle|Sarılarak|Bir şeyler yaparak|Vakit ayırarak
+Sevgiyi en çok nasıl almak isterim?|Güzel sözlerle|Dokunarak|Küçük jestlerle|Baş başa zamanla
+Bir tartışmadan sonra bana ne iyi gelir?|Hemen konuşmak|Biraz zaman|Sarılmak|Espriyle yumuşatmak
+İdeal hafta sonum?|Dolu dolu plan|Tam tembellik|Yarı plan yarı dinlenme|Sürpriz olsun
+Mesajlaşma tarzım?|Uzun uzun yazarım|Kısa ve net|Sesli mesaj|Aramayı tercih ederim
+En sevdiğim sarılma?|Arkadan sarılma|Uzun ve sıkı|Uyurken|Kapıda karşılama
+El ele yürürken?|Parmaklar kenetli|Avuç içi|Kol kola|Omuzdan sarılarak
+En sevdiğim hitap?|Adımla|Aşkım|Bize özel lakap|Canım
+Sürprizleri sever miyim?|Bayılırım|Küçük olursa|Biraz ipucu isterim|Planlıyı tercih ederim
+Hediye seçerken?|Anlamlı olsun|Kullanışlı olsun|El yapımı olsun|Deneyim olsun
+En güzel hediye?|Bir mektup|Birlikte bir gezi|Uzun süredir istediğim şey|Sürpriz bir gün
+Birlikte yaşlanınca?|Sahil kasabasında|Şehirde|Köyde bahçeli evde|Karavanla yollarda
+Hayalimizdeki ev?|Deniz manzaralı|Bahçeli müstakil|Şehir merkezinde çatı katı|Orman içinde kulübe
+Evimizde olmazsa olmaz?|Büyük bir kitaplık|Kocaman bir kanepe|Güzel bir mutfak|Geniş bir balkon
+Evcil hayvanımız?|Köpek|Kedi|İkisi de|Balık ya da kuş
+Bir günlüğüne nerede uyanalım?|Bir adada|Karlı bir dağ evinde|Büyük bir şehirde|Çölde yıldızların altında
+Bir süper güç seçsem?|Uçmak|Zamanı durdurmak|Işınlanmak|Düşünce okumak
+Zamanda yolculuk yapsak?|Çocukluğumuza|Tanıştığımız güne|Yüz yıl sonrasına|Dinozorlar çağına
+Bir günlüğüne ne olsam?|Kuş|Kedi|Yunus|Tilki
+Piyango çıksa ilk iş?|Dünya turu|Ev|Sevdiklerimize hediyeler|Hayalimizdeki işi kurmak
+Issız adaya yanıma ne alırım?|Kitap|Müzik çalar|Fotoğraf makinesi|Olta
+Dünyanın sonu gelse son yemek?|Annemin yemeği|Pizza|Tatlı tabağı|Büyük bir kahvaltı
+Hangi çağda yaşamak isterdim?|Şimdi iyi|Seksenler|Gelecek|Ortaçağ masalları
+Bir yetenek anında bende olsa?|Çok iyi şarkı söylemek|Her dili konuşmak|Harika resim yapmak|Her enstrümanı çalmak
+Ünlü olsam neyle?|Sanat|Spor|Bilim|Mutfak
+Uzaya tek yön bilet?|Asla|Birlikte olursa belki|Sadece Ay'a kadar|Hemen
+Bir yıl nerede yaşayalım?|İtalya|Japonya|İzlanda|Yeni Zelanda
+Hangi ulaşım bana göre?|Motosiklet|Tren|Uçak|Yürümek
+Tatil anlayışım?|Gez gör|Yat dinlen|Macera|Yarı yarıya
+Tatilde sabah?|Erken kalkar gezerim|Geç kalkarım|Güne göre|Kahvaltı saatine kadar uyurum
+Bavul hazırlama?|Günler öncesinden|Son gece|Son dakika|Liste yaparım ama yine unuturum
+Yol arkadaşlığında?|Şoförüm|Haritacıyım|Müzikçiyim|Uyuyanım
+Kamp mı, otel mi?|Çadır|Bungalov|Otel|Karavan
+Deniz mi, havuz mu?|Deniz|Havuz|İkisi de|Kıyıdan izlerim
+Dağ mı, deniz mi?|Dağ|Deniz|Orman|Şehir
+Gün doğumu mu, gün batımı mı?|Gün doğumu|Gün batımı|Gece yarısı|Öğle güneşi
+Yaz mı, kış mı?|Yaz|Kış|Bahar|Sonbahar
+Yağmur yağınca?|Yürürüm|Pencereden izlerim|Uyurum|Çay demlerim
+Kar yağınca içimdeki çocuk?|Kartopu oynar|Kardan adam yapar|Fotoğraf çeker|Battaniyeye sarılır
+En sevdiğim gökyüzü?|Yıldızlı gece|Pembe gün batımı|Masmavi öğlen|Fırtına bulutları
+Ay'ın hangi hâli?|Dolunay|Hilal|Yarım ay|Gündüz görünen ay
+Yıldızlara bakarken?|Dilek tutarım|Takımyıldız ararım|Susarım|Felsefe yaparım
+Uzaylılar var mı?|Kesin var|Belki|Sanmıyorum|Aramızdalar
+Fotoğrafta nasıl çıkarım?|Poz veririm|Habersiz çekilsin|Komik surat|Kaçarım
+Fotoğrafın en güzeli?|Portre|Manzara|Sokak|Gökyüzü
+Renkli mi, siyah beyaz mı?|Renkli|Siyah beyaz|Soluk tonlar|Duruma göre
+Bir kare çekerken en çok neye bakarım?|Işık|Kadraj|Duygu|Renk
+Çizimde en sevdiğim malzeme?|Karakalem|Sulu boya|Tükenmez kalem|Dijital
+Bir tabloya bakınca?|Renklere dalarım|Hikâyesini merak ederim|Tekniğine bakarım|Hızlıca geçerim
+En sevdiğim renk ailesi?|Pembeler ve morlar|Maviler|Yeşiller|Toprak tonları
+Müzede ben?|Her yazıyı okurum|Hızlı gezerim|Fotoğraf çekerim|Kafesine giderim
+Spor benim için?|Kafa boşaltmak|Güçlenmek|Eğlence|Disiplin
+Spor saatim?|Sabah erken|Öğlen|Akşam|Canım isteyince
+Antrenman arkadaşı?|Tek başıma|Partnerimle|Grupla|Kulaklığımla
+Maç izlerken?|Bağırırım|Sakin izlerim|Telefona bakarım|Atıştırmalıklar için oradayım
+Yürüyüşte tempom?|Hızlı|Yavaş ve keyifli|Durup fotoğraf çekerim|Karşımdakine uyarım
+Oyun oynarken?|Hırs yaparım|Eğlenirim|Kuralları tartışırım|Çabuk sıkılırım
+Oyunda rolüm?|Lider|Destek|Kâşif|Kaos çıkaran
+Kaybedince?|Rövanş isterim|Gülerim|Biraz bozulurum|Bahane bulurum
+En sevdiğim oyun türü?|Macera|Yarış|Strateji|Bulmaca
+Oyunda hikâye mi, aksiyon mu?|Hikâye|Aksiyon|Keşif|Rekabet
+Motosikletin en güzel yanı?|Özgürlük|Rüzgâr|Birlikte olmak|Yolun kendisi
+Motorla ideal sürüş süresi?|Yarım saat|Birkaç saat|Tüm gün|Günlerce
+Yolda en sevdiğim an?|Virajlar|Düz ve uzun yol|Molalar|Varış
+Kask rengi?|Siyah|Beyaz|Renkli|Desenli
+Yeni bir yere gidince ilk?|Yemek ararım|Yürürüm|Fotoğraf çekerim|Haritaya bakarım
+Keşifte ben?|Planlıyım|Akışına bırakırım|Yerel halka sorarım|Rastgele sokağa dalarım
+Kaybolunca?|Paniklerim|Eğlenirim|Hemen haritayı açarım|Birine sorarım
+Gezide hatıra?|Magnet|Fotoğraf|Yerel yiyecek|Hiçbir şey, anı yeter
+En sevdiğim öğün?|Kahvaltı|Öğle|Akşam|Gece atıştırması
+Tatlı mı, tuzlu mu?|Tatlı|Tuzlu|İkisi birlikte|Güne göre
+Kahve mi, çay mı?|Kahve|Çay|İkisi de|Hiçbiri
+Çayım nasıl?|Açık|Demli|Şekerli|Limonlu
+Acı sever miyim?|Çok|Biraz|Hiç|Denerim ama pişman olurum
+Pizzada ananas?|Evet|Asla|Denemedim|Bir dilim olur
+Kahvaltıda olmazsa olmaz?|Peynir|Yumurta|Zeytin|Reçel
+En sevdiğim meyve?|Çilek|Karpuz|Şeftali|Muz
+Dondurma?|Külah|Kâse|Çubukta|Sandviç arası
+Çikolata?|Sütlü|Bitter|Beyaz|Fındıklı
+Gece yarısı açlığı?|Tost|Tatlı|Meyve|Dişimi sıkar uyurum
+Yemek yaparken?|Tarife uyarım|Göz kararı|Doğaçlama|Sipariş veririm
+Mutfakta rolüm?|Şef|Yardımcı|Bulaşıkçı|Tadımcı
+Sofrada?|Hızlı yerim|Yavaş yerim|Çok konuşurum|Herkesin tabağına bakarım
+Müzik zevkim?|Pop|Rock|Rap|Her şeyden biraz
+Şarkı dinlerken?|Sözlere odaklanırım|Ritme|Sese|Anıya
+Arabada müzik?|Bağıra bağıra eşlik|Sakin fon|Podcast|Sessizlik
+Konserde?|En önde|Ortalarda|Arkada rahat|Evden canlı yayın
+Dans?|İlk ben kalkarım|Israr edilirse|Sadece evde|Asla
+Film izlerken?|Sessiz izlerim|Yorum yaparım|Uyuyakalırım|Telefona bakarım
+Film türüm?|Komedi|Dram|Bilim kurgu|Korku
+Dizi izleme tarzım?|Bir oturuşta bitiririm|Günde bir bölüm|Yarım bırakırım|Tekrar tekrar aynı dizi
+Kitap?|Roman|Şiir|Kişisel gelişim|Çizgi roman
+Filmin sonu?|Mutlu son|Hüzünlü son|Açık uçlu|Şaşırtan son
+Sabah ben?|Erkenci ve neşeli|Kahveden önce konuşmayın|Beş dakika daha|Alarmı duymam
+Gece ben?|Erken yatarım|Gece kuşuyum|Yatakta telefon|Kitapla uyurum
+Uyku pozisyonum?|Yan|Sırtüstü|Yüzüstü|Her sabah başka yerde
+Alarm?|Tek alarm yeter|Beş alarm|Alarmsız uyanırım|Biri uyandırsın
+Battaniye?|Tek başıma sarılırım|Paylaşırım|Çekiştiririm|Üstümü açarım
+Stresliyken?|Susarım|Konuşurum|Yürürüm|Yerim
+Mutluyken?|Şarkı söylerim|Herkese anlatırım|Sessizce gülümserim|Dans ederim
+Üzgünken?|Yalnız kalmak isterim|Sarılmak isterim|Anlatmak isterim|Dikkatim dağılsın isterim
+Öfkelenince?|Hemen parlarım, hemen geçer|İçime atarım|Susup uzaklaşırım|Konuşarak çözerim
+Karar verirken?|Mantık|Kalp|Birine danışırım|Yazı tura
+Para harcarken?|Tutumlu|Keyfine|Planlı|Önce harcar sonra düşünürüm
+Alışverişte?|Hızlı karar|Saatlerce gezerim|Listeyle|Çevrim içi
+Telefonumda en çok?|Fotoğraflar|Mesajlar|Oyunlar|Müzik
+Sosyal medyada?|Paylaşırım|Sadece bakarım|Nadiren girerim|Hiç yok
+Kalabalıkta?|Enerji dolarım|Yorulurum|Köşeden izlerim|Tanıdık ararım
+Parti mi, ev mi?|Parti|Ev|Küçük bir grup|Baş başa
+Arkadaş ortamında?|Konuşkan|Dinleyici|Şakacı|Organizatör
+Yeni insanlarla?|Hemen kaynaşırım|Zaman ister|Gözlemlerim|Tanıştırılmayı beklerim
+Randevuya?|Erken giderim|Tam vaktinde|Biraz gecikirim|Yoldayım derim
+Söz verince?|Mutlaka tutarım|Elimden geleni yaparım|Hatırlatmak gerekir|Az söz veririm
+Hata yapınca?|Hemen kabul ederim|Biraz zaman ister|Espriyle geçiştiririm|Telafi ederim
+İltifat alınca?|Utanırım|Teşekkür ederim|İnanmam|Karşılık veririm
+Doğum günümde?|Büyük kutlama|Sakin bir akşam|Sürpriz olsun|Unutulsa da olur
+Yılbaşında?|Evde|Dışarıda|Tatilde|Uyurum
+Bayramda?|Aile|Tatil|Ev|Arkadaşlar
+Hafta içi akşam?|Spor|Dizi|Yemek ve sohbet|Erken uyku
+Boş bir saatim olsa?|Uyurum|Yürürüm|Bir şeyler üretirim|Telefonla oyalanırım
+Evde en sevdiğim yer?|Yatak|Kanepe|Mutfak|Balkon
+Ev işi?|Bulaşık|Ütü|Süpürmek|Yemek
+Düzen?|Her şey yerli yerinde|Düzenli dağınıklık|Haftada bir toplarım|Kaos
+Bitkilerle aram?|Hepsiyle konuşurum|Yaşatmaya çalışırım|Kaktüs bile kurur|Hiç yok
+Hayvanlarla?|Hepsini severim|Kedi insanıyım|Köpek insanıyım|Uzaktan severim

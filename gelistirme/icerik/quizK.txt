@@ -1,0 +1,151 @@
+Sabah gözümü açınca ilk neye uzanırım?|Telefona|Suya|Ona|Battaniyeye geri
+Bir kafede hangi masayı seçerim?|Cam kenarı|En kuytu köşe|Dışarıda|Kalabalığın ortası
+Menüde karar veremezsem?|Her zamankini söylerim|Garsona sorarım|Onun seçtiğini isterim|İki şey birden söylerim
+Bir yere erken varırsam?|Etrafı gezerim|Telefonla oyalanırım|Kahve alırım|Arabada beklerim
+Biri beni fotoğraflarken?|Gülümserim|Elimle yüzümü kapatırım|Komiklik yaparım|Doğal davranmaya çalışırım
+Markette ilk hangi reyona giderim?|Atıştırmalık|Meyve sebze|Kahvaltılık|İçecek
+Uzun bir günün sonunda eve girince?|Ayakkabıları fırlatırım|Duşa girerim|Kanepeye yığılırım|Mutfağa yönelirim
+Canım tatlı çekerse?|Çikolata|Dondurma|Sütlü tatlı|Hamur tatlısı
+Yolda güzel bir köpek ya da kedi görürsem?|Mutlaka severim|Fotoğrafını çekerim|Uzaktan bakarım|Mama alırım
+Yağmura yakalanırsam?|Koşarım|Islanmanın tadını çıkarırım|Bir yere sığınırım|Söylenirim
+Birine hediye alırken?|Aylar önce planlarım|Son gün alırım|Ne istediğini sorarım|El yapımı hazırlarım
+Bir filmi beğenmezsem?|Yine de bitiririm|Kapatırım|Uyurum|Eleştirerek izlerim
+En sevdiğim şarkı çalınca?|Sesi açarım|Eşlik ederim|Dans ederim|Gözlerimi kaparım
+Kötü bir haber alınca ilk?|Susarım|Onu ararım|Ağlarım|Çözüm ararım
+İyi bir haber alınca ilk?|Onu ararım|Zıplarım|Sakin kalırım|Herkese yazarım
+Boş bir kâğıt bulursam?|Bir şey çizerim|Liste yaparım|Uçak yaparım|Katlar kaldırırım
+Biri bana sır verirse?|Kimseye söylemem|Ona söylerim|Unuturum|İçimde tutmakta zorlanırım
+Sinirlendiğimi nasıl anlarsın?|Susarım|Sesim yükselir|Yüzümden okunur|Kısa cevaplar veririm
+Utanınca?|Kızarırım|Gülerim|Konuyu değiştiririm|Kaçarım
+Heyecanlanınca?|Hızlı konuşurum|Ellerim terler|Yerimde duramam|Sessizleşirim
+Bir toplantıya ya da derse geç kalırsam?|Sessizce girerim|Özür dilerim|Hiç gitmem|Bahane uydururum
+Beklenmedik bir tatil günü çıksa?|Uyurum|Hemen plan yaparım|Evi toplarım|Onu kaçırırım
+Telefonumun şarjı yüzde beşe düşünce?|Panik olurum|Umursamam|Hemen şarj ararım|Zaten hep öyle
+Bir mağazada kıyafet denerken?|Fotoğraf atıp fikir sorarım|Hemen karar veririm|Hiçbirini almam|Aynısından iki renk alırım
+Restoranda yemek geç gelince?|Sabırla beklerim|Söylenirim|Ekmeği bitiririm|Garsona sorarım
+Yolda para bulsam?|Sahibini ararım|Bağışlarım|Tatlı alırım|Şans sayarım
+Bir tartışmada haklıysam?|Üstelerim|Susarım|Kanıt gösteririm|Zaman haklı çıkarır derim
+Bir tartışmada haksızsam?|Hemen kabul ederim|Biraz direnirim|Espriye vururum|Sonradan özür dilerim
+Gece yarısı uyanırsam?|Su içerim|Telefona bakarım|Hemen geri uyurum|Ona sokulurum
+Rüyamda onu görürsem?|Hemen anlatırım|Gülümseyerek uyanırım|Unuturum|Kötü rüyaysa trip atarım
+Yeni bir şey öğrenirken?|Video izlerim|Deneyip yanılırım|Birine sorarım|Kılavuzu okurum
+Bir şeyi kaybedince?|Her yeri dağıtırım|Sakin ararım|Ona sorarım|Yenisini alırım
+Evde bir şey bozulursa?|Kendim tamir etmeyi denerim|Usta çağırırım|İdare ederim|Ona söylerim
+Yemek yanarsa?|Gülerim|Üzülürüm|Yine de yerim|Sipariş veririm
+Misafir gelecekse?|Her yeri temizlerim|Yemek hazırlarım|Son dakika toparlarım|Dışarıda buluşalım derim
+Doğum günü pastamda mum üflerken?|Uzun uzun dilek tutarım|Hemen üflerim|Dileği unuturum|Utanırım
+Bir çocukla karşılaşınca?|Oyun oynarım|Gülümserim|Ne yapacağımı bilemem|Komik suratlar yaparım
+Sokak müzisyeni görünce?|Durup dinlerim|Para bırakırım|Eşlik ederim|Yürümeye devam ederim
+Asansörde tanımadığım biriyle?|Selam veririm|Telefona bakarım|Sohbet açarım|Yere bakarım
+Kalabalık bir sofrada?|Hikâye anlatırım|Dinlerim|Herkese servis yaparım|Yemeğe odaklanırım
+En çok hangi konuda inat ederim?|Yol tarifi|Yemek seçimi|Film seçimi|Haklı olduğum her konuda
+Hangi konuda çok titizim?|Temizlik|Zamanlama|Yazım kuralları|Eşyalarımın yeri
+Beni en çabuk ne güldürür?|Onun taklitleri|Komik videolar|Kendi sakarlığım|Saçma kelime oyunları
+Beni en çabuk ne üzer?|Kırıcı bir söz|Haksızlık|Yalnız kalmak|Hayvanların acı çekmesi
+Beni en çok ne sakinleştirir?|Müzik|Sarılmak|Yürümek|Uyumak
+En büyük zaafım?|Tatlı|Uyku|Alışveriş|O
+Hiç bıkmadan yiyebileceğim yemek?|Makarna|Köfte|Pilav üstü bir şey|Kahvaltı
+Asla yemem dediğim şey?|Sakatat|Deniz ürünü|Çiğ sebze|Her şeyi yerim
+En sevdiğim içecek?|Su|Kahve|Çay|Gazlı bir şey
+Kahvem nasıl olsun?|Sade|Sütlü|Şekerli|Kahve içmem
+Sinemada koltuğum?|En arka|Orta|Koridor kenarı|Ön sıralar
+En sevdiğim tatil hatırası türü?|Deniz|Yol|Şehir|Doğa
+Hangi kokuya dayanamam?|Yeni pişmiş ekmek|Yağmur|Onun parfümü|Kahve
+Hangi sesi çok severim?|Yağmur|Dalga|Onun kahkahası|Sessizlik
+Beni en çok ne sinir eder?|Yalan|Gecikmek|Gürültü|Dağınıklık
+Hangi ev işinden kaçarım?|Ütü|Bulaşık|Cam silmek|Çamaşır katlamak
+Hangi konuda saatlerce konuşabilirim?|Hobim|Yemek|Seyahat|Dedikodu
+Hangi dersten hep iyi not alırdım?|Sözel dersler|Sayısal dersler|Resim ya da müzik|Beden eğitimi
+İlk maaşımla ya da harçlığımla?|Aileme hediye|Kendime bir şey|Biriktirdim|Yiyip içtim
+Çocukken en çok neyden korkardım?|Karanlık|Yalnız kalmak|Köpek|Doktor
+Hâlâ korktuğum şey?|Yükseklik|Böcek|Derin su|Karanlık
+En utanç verici özelliğim?|Uykumda konuşmak|Şarkı sözlerini yanlış söylemek|Sakarlık|İsimleri unutmak
+Gizli yeteneğim?|Taklit|Islık|Kulak oynatmak|Çok hızlı yemek
+En kötü olduğum şey?|Yön bulmak|Şarkı söylemek|Erken kalkmak|Sır saklamak
+Bana en çok yakışan renk?|Siyah|Beyaz|Mavi|Pembe ya da kırmızı
+Telefonumun duvar kâğıdı?|İkimizin fotoğrafı|Manzara|Düz renk|Sık sık değişir
+En çok kullandığım emoji?|Kalp|Gülen yüz|Göz deviren yüz|Ağlayarak gülen yüz
+En çok kullandığım kelime?|Tamam|Yani|Aşkım|Bilmem
+Sinirlenince söylediğim şey?|Of|Tamam ya|Neyse|Hiçbir şey demem
+Uykumda?|Konuşurum|Horlarım|Dönüp dururum|Taş gibi uyurum
+Yatağın hangi tarafı?|Sağ|Sol|Ortası|Çaprazı
+Kaç yastık?|Bir|İki|Sarılmak için bir tane daha|Yastıksız
+Sabah kahvaltısı?|Asla atlamam|Sadece kahve|Geç yerim|Hafta sonu yaparım
+Hafta içi öğle yemeği?|Evden getiririm|Dışarıda yerim|Atıştırırım|Unuturum
+Akşam yemeğinden sonra canım ne çeker?|Tatlı|Çay|Meyve|Hiçbir şey
+Gece atıştırmam?|Cips|Çikolata|Meyve|Kuruyemiş
+Su şişem?|Hep yanımda|Unuturum|Onunkinden içerim|Bardak insanıyım
+Çantamda mutlaka?|Şarj aleti|Peçete|Sakız ya da şeker|Kulaklık
+Cüzdanımda?|Fotoğraf|Bir sürü fiş|Sadece kart|Uğurlu bir şey
+Arabada ya da yolda?|Müziği ben seçerim|Navigasyona bakarım|Uyurum|Sohbet ederim
+Yolculukta ilk acıkan?|Ben|Yola çıkmadan yerim|Atıştırmalık taşırım|Molayı beklerim
+Fotoğraf çekilirken hangi tarafım?|Sol profil|Sağ profil|Tam karşıdan|Fark etmez
+Selfie?|Çok severim|Arada|Sadece onunla|Hiç
+Bir fotoğrafımı beğenmezsem?|Sildiririm|Yeniden çektiririm|Umursamam|Filtre atarım
+En sevdiğim fotoğrafım?|Çocukluk fotoğrafım|Onunla bir kare|Tatil karesi|Habersiz çekilmiş bir an
+Spor ayakkabımı giyince?|Koşarım|Yürürüm|Salona giderim|Öylesine giymişimdir
+Spordan sonra?|Enerji dolarım|Uyurum|Çok acıkırım|Ayna karşısına geçerim
+En sevdiğim hareket?|Koşu|Esneme|Ağırlık|Dans
+Antrenmanı atlayınca?|Vicdan yaparım|Ertesi gün telafi ederim|Umursamam|Zaten hep atlarım
+Elime kalem alınca kenara ne karalarım?|Yıldızlar|Çiçekler|Yüzler|Geometrik şekiller
+Resim yaparken?|Müzik dinlerim|Sessizlik isterim|Konuşurum|Zamanı unuturum
+Bitmiş bir çizimime bakınca?|Gurur duyarım|Hata ararım|Hemen gösteririm|Saklarım
+Gökyüzüne en çok ne zaman bakarım?|Gece yatmadan|Gün batımında|Yolda|Balkonda otururken
+Kayan yıldız görürsem?|Dilek tutarım|Ona haber veririm|Fotoğrafını çekmeye çalışırım|Sessizce izlerim
+Dolunayı görünce?|Fotoğrafını çekerim|Ona yollarım|Uzun uzun bakarım|Uykum kaçar
+Oyunda bölümü geçemeyince?|Tekrar tekrar denerim|İnternetten bakarım|Bırakırım|Sinirlenirim
+Oyun oynarken biri konuşursa?|Duymam|Cevap veririm|Durdururum|Bir el daha derim
+Yeni çıkan bir oyun?|İlk gün alırım|İndirim beklerim|Videosunu izlerim|Haberim olmaz
+Oyunda karakterim?|Bana benzer|En güçlü olan|En komik olan|Rastgele
+Motorda arkada otururken?|Sıkı sıkı sarılırım|Etrafı izlerim|Şarkı mırıldanırım|Fotoğraf çekerim
+Motorda en sevdiğim şey?|Rüzgâr|Virajlar|Manzara|Ona yakın olmak
+Uzun yolda mola istersem sebebi?|Çay|Fotoğraf|Bacaklarım|Acıktım
+Kaskı takınca?|Saçım bozulur diye söylenirim|Kendimi havalı hissederim|Hemen hazır olurum|Tokayı bulamam
+Yeni bir şehirde sabah?|Erken kalkıp gezerim|Kahvaltıyı kaçırmam|Geç uyanırım|Plansız çıkarım
+Gezide en çok para harcadığım şey?|Yemek|Hediyelik|Müze ve gezi|Kahve
+Yeni bir yemek denemek?|Her zaman|Bildiğimden şaşmam|Onun tabağından tadarım|Önce koklarım
+Yol tarifi sormak?|Hemen sorarım|Haritaya bakarım|Kaybolana kadar sormam|O sorsun
+Tatil dönüşü?|Hemen yenisini planlarım|Fotoğraflara bakarım|Günlerce uyurum|Valizi bir hafta açmam
+Bir yere bayıldıysam?|Tekrar gitmek isterim|Herkese anlatırım|Fotoğrafını asarım|Kendime saklarım
+Hafta sonu sabahı uyanınca?|Kahvaltı hazırlarım|Yatakta kalırım|Spora giderim|Telefona dalarım
+Pazar akşamı ruh halim?|Huzurlu|Hüzünlü|Hazırlıklı|Fark etmem
+Pazartesi sabahı?|Enerjik|Suratsız|Kahveye muhtaç|Otomatik pilot
+Cuma akşamı?|Dışarı|Ev|Uyku|Sürpriz
+Tatil sabahı?|Erkenden ayakta|Öğlene kadar yatakta|Kahvaltıya son dakika|Denizde
+Kışın en çok?|Battaniye|Sıcak içecek|Kar|Yaz gelsin diye beklemek
+Yazın en çok?|Deniz|Dondurma|Uzun akşamlar|Klima
+Yağmurlu günde ruh halim?|Huzurlu|Hüzünlü|Uykulu|Üretken
+Güneşli günde?|Hemen dışarı|Gölge ararım|Fotoğraf çekerim|Camı açarım yeter
+Rüzgârlı havada?|Severim|Saçlarım yüzünden sevmem|Uçurtma aklıma gelir|Evde kalırım
+Doğum günü hediyesi olarak?|Sürpriz bir gezi|Çoktandır istediğim bir şey|El yapımı bir şey|Sadece onunla bir gün
+Bana çiçek alınsa?|Papatya|Gül|Kır çiçekleri|Saksıda bir bitki
+Bana kitap alınsa?|Roman|Sanat ya da fotoğraf kitabı|Çizgi roman|Okumam ama severim
+Bana bir deneyim hediye edilse?|Macera|Spa|Konser|Atölye
+Sürpriz bir pakette ne bulmak isterim?|Tatlı|Mektup|Küçük bir aksesuar|Bilet
+Bana yapılabilecek en güzel jest?|Yemek yapmak|Not bırakmak|Dinlemek|Planı o yapsın
+Yorgun olduğumda benden ne beklenir?|Sessizlik|Sarılma|Yemek|Rahat bırakılmak
+Hasta olduğumda?|İlgi isterim|Yalnız kalmak isterim|Çorba isterim|Belli etmem
+Mutsuz olduğumda en çok?|Sarılmak iyi gelir|Dışarı çıkmak iyi gelir|Konuşmak iyi gelir|Zaman iyi gelir
+Kararsız kaldığımda?|Ona sorarım|Liste yaparım|İçime bakarım|Ertelerim
+Bir işi bitirince kendimi nasıl ödüllendiririm?|Tatlı|Dizi|Alışveriş|Uyku
+Erteleme huyum?|Hiç yok|Biraz|Son dakikacıyım|Erteleme ustasıyım
+Sabrım?|Çok|İdare eder|Az|Konusuna göre
+Dakiklik?|Erkenciyim|Tam vaktinde|Beş dakika geç|Zaman kavramım yok
+Hafızam?|Her şeyi hatırlarım|Yüzleri hatırlarım|Tarihleri unuturum|Balık hafızası
+Önemli tarihleri?|Asla unutmam|Hatırlatıcı kurarım|Son anda hatırlarım|O hatırlatır
+Para biriktirmek?|İyiyim|Çabalıyorum|Zor|Hiç
+İndirim görünce?|Dayanamam|İhtiyaç varsa|Bakarım geçerim|Fark etmem
+Pazarlık?|Ustasıyım|Utanırım|O yapsın|Denerim
+Yeni tanıştığım birine?|Çok soru sorarım|Dinlerim|Espri yaparım|Mesafeli dururum
+Telefonla konuşmak?|Severim|Mesaj daha iyi|Kısa olsun|Sadece onunla uzun
+Grup sohbetlerinde?|En aktif benim|Okurum yazmam|Sessize alırım|Sadece çıkartma atarım
+Arkadaşlarım beni nasıl tanır?|Komik|Güvenilir|Sakin|Enerjik
+Ailem beni nasıl tanır?|Sorumlu|Şımarık|Sessiz|Neşeli
+İlk izlenimim insanlarda?|Ciddi|Sıcak|Utangaç|Havalı
+Beni en iyi anlatan hayvan?|Kedi|Köpek|Tavşan|Tilki
+Beni en iyi anlatan mevsim?|İlkbahar|Yaz|Sonbahar|Kış
+Beni en iyi anlatan saat?|Sabah yedi|Öğlen on iki|Akşam altı|Gece iki
+İçimdeki çocuk en çok ne ister?|Oyun|Şeker|Sarılmak|Macera
+On yıl sonra kendimi nerede görüyorum?|Kendi evimizde|Başka bir ülkede|Kendi işimin başında|Yollarda
+Emekli olunca?|Sahil kasabası|Dünya turu|Bahçe işleri|Torunlarla oyun
+Hayatımın en güzel yaşı?|Çocukluk|Şimdi|Henüz gelmedi|Üniversite ya da gençlik yılları
