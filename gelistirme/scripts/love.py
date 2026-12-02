@@ -16,7 +16,11 @@ def rep(old, new, count=1):
 rep('<section class="card week-card" id="weekToday"', (
     '<section class="love-card" id="loveCard" aria-labelledby="loveTitle" hidden>'
     '<div class="love-head"><strong id="loveTitle">Sevgiline anlık mesaj 💌</strong><span class="love-wait" id="loveWait"></span></div>'
-    '<div class="love-chips" id="loveChips"></div><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></section>\n'
+    '<div class="love-chips" id="loveChips"></div>'
+    '<form class="love-own" id="loveOwn">'
+    '<input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="120" placeholder="Ya da kendi mesajını yaz…" autocomplete="off" enterkeyhint="send">'
+    '<button type="submit" class="action" id="loveSend">Gönder ♡</button></form>'
+    '<p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></section>\n'
     '<section class="card week-card" id="weekToday"'))
 
 # ------------------------------------------------------------------ the nudge: once an hour instead of once a day
@@ -49,23 +53,27 @@ function renderLove(){
  if(card.hidden)return;
  const chips=$('loveChips');
  if(!chips.children.length)chips.append(...loveLines.map((line,index)=>{
-  const chip=element('button',line,'love-chip');chip.type='button';chip.onclick=()=>sendLove(index,chip);return chip}));
+  const chip=element('button',line,'love-chip');chip.type='button';chip.onclick=()=>sendLove('love:'+(index+1),loveLines[index],chip);return chip}));
  const left=loveLeft();
  for(const chip of chips.children)chip.disabled=loveSending||left>0;
+ $('loveSend').disabled=loveSending||left>0||!$('loveText').value.trim();
+ $('loveText').disabled=loveSending;
  $('loveWait').textContent=left?Math.ceil(left/60000)+' dk sonra yeniden':'Dokun, hemen gitsin';
  clearTimeout(loveTimer);
  if(left)loveTimer=setTimeout(renderLove,Math.min(left+500,60000));
 }
-async function sendLove(index,chip){
+async function sendLove(kind,words,chip){
  if(loveSending||loveLeft())return;
  loveSending=true;renderLove();
  $('loveStatus').textContent='Gönderiliyor…';
  try{
-  const data=await callNotifier({action:'notify',kind:'love:'+(index+1)});
+  if(kind==='love:own')await rpc('ia_love_set',{p_text:words});
+  const data=await callNotifier({action:'notify',kind});
+  if(kind==='love:own'&&data.why!=='already-today')$('loveText').value='';
   try{localStorage.setItem(loveKey,String(Date.now()))}catch{}
   $('loveStatus').textContent=data.why==='already-today'?'Az önce bir mesaj gitti; yarım saatte bir gönderebilirsin.'
    :data.why==='no-device'?'Gönderildi ♡ Sevgilin bildirimleri açmamış; uygulamayı açınca zilde görecek.'
-   :'Gönderildi ♡ “'+loveLines[index]+'” sevgilinin telefonunda.';
+   :'Gönderildi ♡ “'+words+'” sevgilinin telefonunda.';
   if(data.why!=='already-today'){
    const box=chip.getBoundingClientRect();
    confetti(24,{x:box.left+box.width/2,y:box.top+box.height/2});
@@ -74,7 +82,13 @@ async function sendLove(index,chip){
   }
  }catch(e){$('loveStatus').textContent='Gönderilemedi. İnternetini kontrol edip tekrar dene.'}
  loveSending=false;renderLove();
-}""")
+}
+$('loveText').oninput=()=>renderLove();
+$('loveOwn').onsubmit=event=>{
+ event.preventDefault();
+ const words=$('loveText').value.replace(/\s+/g,' ').trim();
+ if(words)sendLove('love:own',words,$('loveSend'));
+};""")
 
 # a love note in the bell (or a tap on its notification) leads to the card, so an answer is one tap away
 rep("const inboxRoutes={capsuleDue:", "const inboxRoutes={love:['todayTab','loveCard'],capsuleDue:")
@@ -99,6 +113,9 @@ css = (
     '.love-chips{display:flex;flex-wrap:wrap;gap:8px}'
     '.love-chip{min-height:44px;padding:9px 13px;border-radius:999px;border:1px solid #efb8d0;background:#fff;color:#7a2d55;font:600 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}'
     '.love-chip:active{transform:scale(.97)}.love-chip:disabled{opacity:.5;cursor:default}'
+    '.love-own{display:flex;gap:8px;margin-top:10px}.love-own input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:14px;border:1px solid #efb8d0;background:#fff;font:16px system-ui,sans-serif;color:var(--ink)}'
+    '.love-own button{flex:none;min-height:44px;padding:9px 14px}.love-own button:disabled{opacity:.55}'
+    ':root[data-theme=dark] .love-own input{background:#1d1620;color:#f6e6ee;border-color:#6b4058}'
     '.love-status{margin:10px 0 0;color:var(--sub);font-size:13px;min-height:1em}.love-status:empty{display:none}'
     ':root[data-theme=dark] .love-card{background:linear-gradient(135deg,#2a1b26,#241d1f);border-color:#5a3a4c}'
     ':root[data-theme=dark] .love-chip{background:#1d1620;color:#f6c6dc;border-color:#6b4058}'

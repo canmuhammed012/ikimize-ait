@@ -570,6 +570,11 @@ begin
     body := 'Sevgilin: ' || (array['Seni çok seviyorum ❤️','Seni çok özlüyorum 🥺','Aklımdasın ♡','Sana sarılmak istiyorum 🤗','Sana bir öpücük gönderdim 😘',
                                   'Seni düşünüyorum 💭','Seninle gurur duyuyorum ✨','Günaydın sevgilim ☀️','İyi geceler sevgilim 🌙','Her şey yolunda mı? Buradayım 🫶'])[substr(p_kind, 6)::int];
   end if;
+  -- love:own — a few words of one's own, written just before (ia_love_set)
+  if p_kind = 'love:own' and m.love_text is not null and m.love_at > now() - interval '5 minutes' then
+    tag := 'love';
+    body := 'Sevgilin: ' || m.love_text;
+  end if;
   -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
   parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');
   if parts is not null and parts[2] in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗') then
@@ -1116,3 +1121,18 @@ begin
 end $$;
 revoke all on function public.ia_inbox_clear() from public, anon;
 grant execute on function public.ia_inbox_clear() to authenticated;
+
+-- a love note in one's own words: kept on the member for a few minutes, the notifier reads it from there
+alter table public.ia_members add column if not exists love_text text;
+alter table public.ia_members add column if not exists love_at timestamptz;
+create or replace function public.ia_love_set(p_text text) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members; t text := btrim(regexp_replace(coalesce(p_text, ''), '\s+', ' ', 'g'));
+begin
+  m := public.ia_member();
+  if char_length(t) < 1 or char_length(t) > 120 then raise exception 'love-text'; end if;
+  update public.ia_members set love_text = t, love_at = now() where user_id = m.user_id;
+  return true;
+end $$;
+revoke all on function public.ia_love_set(text) from public, anon;
+grant execute on function public.ia_love_set(text) to authenticated;

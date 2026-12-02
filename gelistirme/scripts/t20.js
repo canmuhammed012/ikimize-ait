@@ -40,6 +40,19 @@ const uid=email=>`(select id from auth.users where email='${email}')`;
   check('opening it leads to the card, to answer in one tap',await p.evaluate(()=>inboxRoutes.love.join()==='todayTab,loveCard'));
   await p.evaluate(()=>{localStorage.setItem('ikimize-ait-ask',String(Date.now()-31*60*1000));renderLove()});
   check('half an hour later the notes are ready again',await p.evaluate(()=>[...document.querySelectorAll('#loveChips .love-chip')].every(x=>!x.disabled)&&document.getElementById('loveWait').textContent==='Dokun, hemen gitsin'));
+  // ---------------- a note in one's own words
+  await p.evaluate(()=>{localStorage.setItem('ikimize-ait-ask',String(Date.now()-31*60*1000));renderLove()});
+  await post('/__sql',"delete from public.ia_notified where kind like 'love:%'");
+  check('the send button waits for words',await p.evaluate(()=>document.getElementById('loveSend').disabled));
+  await p.fill('#loveText','  Akşam   seni almaya geliyorum 🏍️ ');
+  await p.click('#loveSend');
+  await p.waitForFunction(()=>/^Gönderildi/.test(document.getElementById('loveStatus').textContent),null,{timeout:5000}).catch(()=>{});
+  const own=await q(`select body from public.ia_inbox where kind='love' and user_id=${uid('ceren@test.local')} order by created_at desc limit 1`);
+  check('one’s own words go out: “Sevgilin: Akşam seni almaya geliyorum 🏍️”',own==='Sevgilin: Akşam seni almaya geliyorum 🏍️'&&sent.includes('love:own')&&await p.evaluate(()=>document.getElementById('loveText').value===''),own);
+  const stale=JSON.parse(await q(`update public.ia_members set love_at=now()-interval '10 minutes' where user_id=${uid('yaso@test.local')}; delete from public.ia_notified where kind like 'love:%'; select public.ia_push_plan(${uid('yaso@test.local')},'love:own')::text`));
+  check('old words are never sent again on their own',stale.send===false&&stale.why==='unknown-kind',JSON.stringify(stale));
+  const tooLong=await q(`select public.ia_love_set(repeat('a',121))`).catch(()=>'error');
+  check('more than 120 letters is refused',tooLong!=='true',tooLong);
   // ---------------- every notification says "Sevgilin"
   const words=await q(`select string_agg(public.ia_push_plan(${uid('ceren@test.local')},k)->>'body',' | ') from unnest(array['flow','note','capsule','relay','song','nudge','react:photo:😍:2026-12-02']) k`);
   check('all notifications say “Sevgilin”, never “Partnerin”',!/[Pp]artner/.test(words),words);
