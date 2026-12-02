@@ -93,8 +93,10 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('4 moment thumbnails',thumbs.length===4,String(thumbs.length));
   const starLabels=await page.evaluate(()=>[...document.querySelectorAll('#responseStars button')].map(b=>b.textContent));
   log('stars',JSON.stringify(starLabels));
+  await page.click('#starPick');
   await page.click('#responseStars button >> nth=0');
   await page.waitForFunction(()=>document.querySelector('#responseStars button').getAttribute('aria-pressed')==='true');
+  await page.click('#starDone');
   check('star toggles',true);
   const plans=await page.evaluate(()=>[...document.querySelectorAll('#responsePlans button')].map(b=>b.textContent));
   log('plan suggestions',JSON.stringify(plans));

@@ -202,8 +202,10 @@ const PASS='deneme-parola-1';
   await A.click('#responsesTab');
   const cards=await A.evaluate(()=>[...document.querySelectorAll('#responseCards dd')].map(d=>d.textContent));
   check('A reads both answers',cards.includes('Tilkinin cevabı')&&cards.includes('Tavşanın cevabı'),JSON.stringify(cards));
+  await A.click('#starPick');
   await A.click('#responseStars button >> nth=1');
   await A.waitForFunction(()=>recordsOf('star').length===1);
+  await A.click('#starDone');
   if(await A.locator('#responsePlans button').count()){await A.click('#responsePlans button >> nth=0');await A.waitForFunction(()=>recordsOf('plan').length===1)}
   await sync(B);
   check('star and plan reach B',await B.evaluate(()=>recordsOf('star').length===1&&recordsOf('plan').length===1));

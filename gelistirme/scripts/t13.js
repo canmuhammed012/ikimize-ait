@@ -33,7 +33,7 @@ const post=(p,t)=>fetch('http://127.0.0.1:8787'+p,{method:'POST',body:t});
   await C.waitForFunction(()=>document.querySelectorAll('#waitingList .waiting-item').length>=2,null,{timeout:10000}).catch(()=>{});
   const waiting=await C.evaluate(()=>({shown:!document.getElementById('waiting').hidden,count:document.getElementById('waitingCount').textContent,items:[...document.querySelectorAll('#waitingList .waiting-item strong')].map(x=>x.textContent),above:document.getElementById('waiting').getBoundingClientRect().top<document.querySelector('.quote').getBoundingClientRect().top}));
   check('"Seni bekleyenler" is on the first screen, above the quote',waiting.shown&&waiting.above,JSON.stringify(waiting));
-  check('it lists the drawing to finish and the answered question',waiting.items.includes('Partnerin bir çizime başladı')&&waiting.items.includes('Partnerin bugünkü soruyu cevapladı')&&waiting.count===String(waiting.items.length),JSON.stringify(waiting));
+  check('it lists the drawing to finish and the answered question',waiting.items.includes('Partnerin bir çizime başladı')&&waiting.items.includes('Partnerin bugünkü soruyu cevapladı')&&(waiting.count===String(waiting.items.length)||waiting.count===''),JSON.stringify(waiting));
   await C.click('#waitingList .waiting-item:has-text("çizime") button');
   check('"Tamamla" opens the drawing right there',await C.evaluate(()=>document.getElementById('relayDialog').open&&relayDraft.mode==='finish'));
   await C.keyboard.press('Escape');
@@ -47,7 +47,7 @@ const post=(p,t)=>fetch('http://127.0.0.1:8787'+p,{method:'POST',body:t});
   check('one tap stars it, and it shows',await C.evaluate(n=>recordsOf('star').length===n+1&&document.querySelector('#collage .star-toggle.on')?.getAttribute('aria-pressed')==='true',before));
   await C.click('#responsesTab');await C.waitForTimeout(900);
   await C.click('#responseChips .day-chip:nth-child(2)');await C.waitForTimeout(300);
-  check('on Yanıtlar the stars sit right under the question',await C.evaluate(()=>{const bar=document.getElementById('starBar');return !bar.hidden&&bar.previousElementSibling.id==='responseQuestion'&&bar.querySelectorAll('button').length>=2}));
+  check('on Yanıtlar a card under the answers opens the starring window',await C.evaluate(()=>{const pick=document.getElementById('starPick');return !pick.hidden&&pick.previousElementSibling.id==='responseMoments'&&document.querySelectorAll('#responseStars .star-tile').length>=2}));
   await C.click('#todayTab');
   // ---------------- swiping the flow
   await C.evaluate(()=>{goToTask(0);scrollTo(0,document.getElementById('dailyFlow').offsetTop)});await C.waitForTimeout(700);

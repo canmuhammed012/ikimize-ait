@@ -49,8 +49,12 @@ self.addEventListener('fetch', event => {
 });
 
 // The number on the app icon: the page writes the exact count when it is open;
-// while it is closed, every notification adds one.
+// while it is closed (or in the background), every notification adds one.
 async function bumpBadge() {
+  // the journal is open on screen: it fetches the news itself and counts only what is unseen
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const open = windows.filter(client => client.visibilityState === 'visible');
+  if (open.length) { for (const client of open) client.postMessage({ fresh: true }); return; }
   if (!('setAppBadge' in self.navigator)) return;
   try {
     const store = await caches.open('ikimize-ait-rozet');

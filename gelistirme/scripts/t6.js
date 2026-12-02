@@ -116,8 +116,12 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await daily('partner',{mood:'huzurlu',answer:'Sahilde yürümek.',quiz:[0,1,3,2],note:'Seni özledim.',caption:'Akşam'});
   await tap('#responsesTab');
   await overflow('responses');
-  await page.locator('#responseStars').scrollIntoViewIfNeeded();
+  await page.locator('#starPick').scrollIntoViewIfNeeded();
+  await tap('#starPick');
   await tap('#responseStars button');
+  await page.waitForFunction(()=>document.querySelector('#responseStars button').getAttribute('aria-pressed')==='true');
+  await snap('responses-star-window');
+  await tap('#starDone');
   if(await page.locator('#responsePlans button').count()){await tap('#responsePlans button');await page.waitForFunction(()=>recordsOf('plan').length===1)}
   await snap('responses-stars');
 
