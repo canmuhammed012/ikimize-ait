@@ -21,7 +21,7 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   await p.waitForSelector('#saveDialog[open]');
   await p.waitForFunction(()=>document.getElementById('savePreview').complete&&document.getElementById('savePreview').naturalWidth>0,null,{timeout:5000}).catch(()=>{});
   const pv=await p.evaluate(()=>({w:document.getElementById('savePreview').naturalWidth,box:document.getElementById('savePreview').getBoundingClientRect().height,name:saveFile?.name,title:document.getElementById('saveTitle').textContent,download:!document.getElementById('saveDownload').hidden}));
-  check('“Telefona kaydet” shows the photo itself as a preview first',pv.w>0&&pv.box>80&&/^ikimize-ait-.*\.(jpg|png)$/.test(pv.name)&&pv.title==='Fotoğrafı kaydet'&&pv.download,JSON.stringify(pv));
+  check('“Kart olarak kaydet” shows the photo card as a preview first',pv.w>0&&pv.box>80&&/^ikimize-ait-kart-.*\.jpg$/.test(pv.name)&&pv.title==='Fotoğraf kartı'&&pv.download,JSON.stringify(pv));
   const dl=p.waitForEvent('download');await p.click('#saveDownload');const file=await dl;
   check('and it downloads as a picture file',/\.(jpg|png)$/.test(file.suggestedFilename()),file.suggestedFilename());
   await p.click('#saveClose');await p.evaluate(()=>document.getElementById('photoViewer').close());

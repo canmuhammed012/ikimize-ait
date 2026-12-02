@@ -18,6 +18,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
     await p.waitForTimeout(800);return p;
   }
   const sync=p=>p.evaluate(async()=>{await refresh(false,true);await new Promise(r=>setTimeout(r,80));while(pulling)await new Promise(r=>setTimeout(r,30));cloudPull();await new Promise(r=>setTimeout(r,120));while(pulling)await new Promise(r=>setTimeout(r,30))});
+  await require('./finishday.js')('ceren@test.local'); // Ceren's own page is done, so Yaso's day is open to her
   const Y=await phone('yaso@test.local'),C=await phone('ceren@test.local');
   // ---------------- Yaso leaves a note; Ceren reacts to it right from "Seni bekleyenler"
   await Y.evaluate(()=>save('note','Bugün seni çok düşündüm'));await Y.waitForFunction(()=>!saving);

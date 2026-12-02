@@ -253,20 +253,28 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'day', to_char(e.day, 'YYYY-MM-DD'),
            'mine', e.person = m.person,
-           'mood', e.mood,
-           'note', e.note,
-           'song', e.song,
+           -- from 3 December 2026 everything the other one wrote that day is a surprise:
+           -- it opens only once you have finished your own page for that day too
+           'mood', case when e.person = m.person or e.day < date '2026-12-03' or done.ok then e.mood else '' end,
+           'note', case when e.person = m.person or e.day < date '2026-12-03' or done.ok then e.note else '' end,
+           'song', case when e.person = m.person or e.day < date '2026-12-03' or done.ok then e.song else '' end,
+           'hasMood', e.mood <> '',
+           'hasNote', e.note <> '',
+           'hasSong', e.song <> '',
            'hasAnswer', e.answer <> '',
-           -- the other person's answer unlocks only after you have answered that day
-           'answer', case when e.person = m.person or coalesce(mine.answer, '') <> '' then e.answer else '' end,
+           -- before that: the other person's answer unlocks once you have answered that day
+           'answer', case when e.person = m.person or (e.day < date '2026-12-03' and coalesce(mine.answer, '') <> '') or done.ok then e.answer else '' end,
            'hasQuiz', e.choice ~ '^[0-3]{3,4}$',
            'legacyQuiz', e.choice ~ '^[0-3]{3}$',
+           -- the quiz is its own little game: the answers open as soon as you have played it too
            'choice', case when e.person = m.person or coalesce(mine.choice, '') ~ '^[0-3]{3,4}$' then e.choice else '' end
          ) order by e.day desc, e.person), '[]'::jsonb)
     into result
     from public.ia_entries e
     left join public.ia_entries mine
       on mine.space_id = e.space_id and mine.day = e.day and mine.person = m.person
+    cross join lateral (select e.person <> m.person and e.day >= date '2026-12-03'
+                               and public.ia_page_done(m.space_id, m.person, e.day) as ok) done
    where e.space_id = m.space_id;
   return jsonb_build_object('today', to_char(public.ia_today(), 'YYYY-MM-DD'), 'person', m.person, 'rows', result,
     'days', plans, 'bank', coalesce((select (value->>'rev')::integer from public.ia_config where key = 'bank'), 0),
@@ -569,6 +577,14 @@ begin
     tag := 'love';
     body := 'Sevgilin: ' || (array['Seni çok seviyorum ❤️','Seni çok özlüyorum 🥺','Aklımdasın ♡','Sana sarılmak istiyorum 🤗','Sana bir öpücük gönderdim 😘',
                                   'Seni düşünüyorum 💭','Seninle gurur duyuyorum ✨','Günaydın sevgilim ☀️','İyi geceler sevgilim 🌙','Her şey yolunda mı? Buradayım 🫶'])[substr(p_kind, 6)::int];
+  end if;
+  -- quiz: the other one has played today's quiz; if you have too, the results are waiting
+  if p_kind = 'quiz' then
+    tag := 'quiz';
+    body := case when exists (select 1 from public.ia_entries o where o.space_id = m.space_id and o.day = public.ia_today()
+                                 and o.person <> m.person and o.choice ~ '^[0-3]{3,4}$')
+                 then 'Quiz sonuçlarınız hazır! Cevaplarınıza bakın 💞'
+                 else 'Sevgilin bugünün quizini çözdü. Sıra sende 🎯' end;
   end if;
   -- love:own — a few words of one's own, written just before (ia_love_set)
   if p_kind = 'love:own' and m.love_text is not null and m.love_at > now() - interval '5 minutes' then
@@ -1016,9 +1032,22 @@ end $$;
 create or replace function public.ia_special_plan() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare d date := public.ia_today(); s record; m record; n integer; yrs integer; body text; targets jsonb;
-        plans jsonb := '[]'::jsonb; fresh boolean;
+        plans jsonb := '[]'::jsonb; fresh boolean; cfg jsonb;
         morning boolean := extract(hour from now() at time zone 'Europe/Istanbul') >= 6;
 begin
+  -- a new version of the app is out (ia_version_check saw it): both of you hear it once
+  select value into cfg from public.ia_config where key = 'version';
+  if cfg ? 'pending' then
+    update public.ia_config set value = (value - 'pending' - 'notes') || jsonb_build_object('announced', cfg->>'pending') where key = 'version';
+    body := 'Yeni güncelleme geldi ✨ ' || coalesce(nullif(cfg->>'notes', '') || ' ', '') || 'Görmek için uygulamayı kapatıp yeniden aç ♡';
+    for m in select user_id from public.ia_members loop
+      insert into public.ia_inbox(user_id, kind, body) values (m.user_id, 'update', body);
+      select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
+        into targets from public.ia_push where user_id = m.user_id;
+      continue when jsonb_array_length(targets) = 0;
+      plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'update', 'targets', targets, 'body', body);
+    end loop;
+  end if;
   -- the run just after midnight is for the envelopes only; anniversaries and birthdays wait for the morning
   if morning then
   for s in select id, since from public.ia_spaces where since is not null and since < d loop
@@ -1136,3 +1165,36 @@ begin
 end $$;
 revoke all on function public.ia_love_set(text) from public, anon;
 grant execute on function public.ia_love_set(text) to authenticated;
+
+-- every ten minutes: has a new version of the page been published? (version.json on the site)
+-- The answer to the previous check is read now; a change is announced through ia_special_plan.
+create or replace function public.ia_version_check() returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare cfg jsonb; code integer; body text; v text; notes text;
+begin
+  select value into cfg from public.ia_config where key = 'version';
+  cfg := coalesce(cfg, '{}'::jsonb);
+  if cfg ? 'req' then
+    select r.status_code, r.content into code, body from net._http_response r where r.id = (cfg->>'req')::bigint;
+    if code = 200 then
+      begin
+        v := left(btrim((body::jsonb)->>'v'), 40);
+        notes := left(btrim(coalesce((body::jsonb)->>'not', '')), 120);
+      exception when others then v := null;
+      end;
+      if coalesce(v, '') <> '' and v ~ '^[0-9]{8,14}$' and v > coalesce(cfg->>'seen', '') then
+        if cfg ? 'seen' then cfg := cfg || jsonb_build_object('pending', v, 'notes', notes); end if;
+        cfg := cfg || jsonb_build_object('seen', v);
+      end if;
+    end if;
+  end if;
+  cfg := cfg || jsonb_build_object('req', net.http_get(url := 'https://canmuhammed012.github.io/ikimize-ait/version.json?t=' || extract(epoch from now())::bigint));
+  insert into public.ia_config(key, value) values ('version', cfg) on conflict (key) do update set value = excluded.value;
+  if cfg ? 'pending' then
+    perform net.http_post(url := 'https://olobltglmbeazloffydf.supabase.co/functions/v1/ia-notify',
+      headers := '{"Content-Type":"application/json"}'::jsonb,
+      body := jsonb_build_object('action', 'special', 'secret', (select value->>'secret' from public.ia_config where key = 'cron')));
+  end if;
+  return coalesce(cfg->>'seen', '');
+end $$;
+revoke all on function public.ia_version_check() from public, anon, authenticated;

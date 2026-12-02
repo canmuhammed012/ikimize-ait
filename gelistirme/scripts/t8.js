@@ -173,12 +173,12 @@ const PASS='deneme-parola-1';
   // ---- the shared day
   await daily(A,{mood:'mutlu',answer:'Tilkinin cevabı',quiz:[0,1,2,3],note:'Tilkiden not',caption:'Tilkinin karesi',song:'https://youtu.be/tilkiSarki1'});
   await A.waitForFunction(()=>document.querySelector('.finish-hearts')!==null).catch(()=>{});
-  for(let i=0;i<40&&pushed.length<3;i++)await new Promise(r=>setTimeout(r,100));
+  for(let i=0;i<40&&pushed.length<4;i++)await new Promise(r=>setTimeout(r,100));
   log('pushes Tavşan received:',JSON.stringify(pushed));
-  check('Tavşan is told about the note, the finished page and the song',pushed.length===3&&pushed[2].body==='Sevgilin bugünün şarkısını paylaştı ♪'&&pushed[0].body==='Sevgilin sana küçük bir not bıraktı ♡'&&pushed[1].body==='Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'&&pushed[1].title==='İkimize Ait');
+  {const bodies=pushed.map(x=>x.body);check('Tavşan is told about the quiz, the note, the finished page and the song',pushed.length===4&&bodies.includes('Sevgilin bugünün quizini çözdü. Sıra sende 🎯')&&bodies.includes('Sevgilin bugünün şarkısını paylaştı ♪')&&bodies.includes('Sevgilin sana küçük bir not bıraktı ♡')&&bodies.includes('Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡')&&pushed.every(x=>x.title==='İkimize Ait'),JSON.stringify(bodies))}
   await sync(B);
-  const bView=await B.evaluate(()=>({rows:rows.map(r=>[r.mine,r.mood,r.answer,r.hasAnswer,r.choice,r.note]),media:[...media.keys()].sort(),album:document.getElementById('albumCount').textContent}));
-  check('B sees A mood+note, answer and quiz locked',bView.rows.length===1&&bView.rows[0][1]==='mutlu'&&bView.rows[0][2]===''&&bView.rows[0][3]===true&&bView.rows[0][4]===''&&bView.rows[0][5]==='Tilkiden not',JSON.stringify(bView.rows));
+  const bView=await B.evaluate(()=>({rows:rows.map(r=>[r.mine,r.mood,r.answer,r.hasAnswer,r.choice,r.note,r.hasMood,r.hasNote,r.hasSong]),media:[...media.keys()].sort(),album:document.getElementById('albumCount').textContent}));
+  check('B knows A shared mood, note, answer and quiz, but every word is a surprise until B finishes',bView.rows.length===1&&bView.rows[0][1]===''&&bView.rows[0][2]===''&&bView.rows[0][3]===true&&bView.rows[0][4]===''&&bView.rows[0][5]===''&&bView.rows[0][6]===true&&bView.rows[0][7]===true&&bView.rows[0][8]===true,JSON.stringify(bView.rows));
   {
    const shown=page=>page.evaluate(()=>({quote:document.getElementById('quote').textContent,question:document.getElementById('question').textContent,plan:plans[today],rev:bank.rev}));
    const a=await shown(A),b=await shown(B);
@@ -190,8 +190,8 @@ const PASS='deneme-parola-1';
    await A.waitForFunction(()=>document.getElementById('quote').textContent==='“Sunucudan güncellenen söz.”',null,{timeout:8000}).catch(()=>{});
    check('a newer set on the server reaches the page by itself',await A.evaluate(()=>document.getElementById('quote').textContent==='“Sunucudan güncellenen söz.”'&&bank.rev===2&&JSON.parse(localStorage.getItem(bankKey)).rev===2));
   }
-  check('B sees A song as a link on the song step',await B.evaluate(()=>{const a=document.querySelector('#partnerSong a');return !!a&&a.href==='https://youtu.be/tilkiSarki1'&&a.textContent.includes('Partnerinin bugünkü şarkısı')}));
-  check('B received A photo and sketch',bView.media.length===2&&bView.album.startsWith('1 kare'),bView.album);
+  check('B does not see A song yet',await B.evaluate(()=>!document.querySelector('#partnerSong a')));
+  check('B received A photo and sketch, kept out of the album until B finishes',bView.media.length===2&&bView.album.startsWith('0 kare'),bView.album);
   {
    const where=await (await fetch('http://127.0.0.1:8787/__q',{method:'POST',body:"select count(*) filter (where path is not null) || ' in storage, ' || count(*) filter (where blob is not null) || ' in rows, ' || (select count(*) from storage.objects) || ' files' from public.ia_records where kind='photo' and not deleted"})).json();
    check('pictures taken in the daily flow are kept in file storage',/^[1-9]\d* in storage, 0 in rows, [1-9]\d* files$/.test(where.value),where.value);
@@ -238,8 +238,8 @@ const PASS='deneme-parola-1';
   await A.click('#closeRelay').catch(()=>{});
   await sync(B);
   check('finished drawing reaches B',await B.evaluate(()=>!!recordsOf('relay')[0].added));
-  for(let i=0;i<30&&pushed.length<5;i++)await new Promise(r=>setTimeout(r,100));
-  check('capsule and finished drawing are announced too, once each',pushed.length===5&&pushed[3].tag==='capsule'&&pushed[4].tag==='relayDone',JSON.stringify(pushed.map(p=>p.tag)));
+  for(let i=0;i<30&&pushed.length<6;i++)await new Promise(r=>setTimeout(r,100));
+  check('capsule and finished drawing are announced too, once each',pushed.length===6&&pushed[4].tag==='capsule'&&pushed[5].tag==='relayDone',JSON.stringify(pushed.map(p=>p.tag)));
 
   // ---- Tilki changes the password, Tavşan switches notifications off
   await A.click('#profileTab');

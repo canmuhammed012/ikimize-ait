@@ -22,6 +22,8 @@ python3 -I scripts/bond.py build/cloud-test10.html build/cloud-test11.html >/dev
 python3 -I scripts/seen.py build/cloud-test11.html build/cloud-test.html >/dev/null
 python3 -I scripts/live.py build/cloud-test.html build/live-cloud.html work/scenes >/dev/null
 # what Codex changed straight in index.html (kept as a patch), then the rounds made on top of it
+APPV=$(TZ=Europe/Istanbul date +%Y%m%d%H%M)
+python3 -I -c "import json,sys;print(json.dumps({'v':sys.argv[1],'not':open('scripts/notes.txt',encoding='utf-8').read().strip()[:120]},ensure_ascii=False))" "$APPV" > site/version.json
 for name in site private cloud; do
   patch -s --no-backup-if-mismatch -r - build/live-$name.html < work/codex.patch
   python3 -I scripts/flow.py build/live-$name.html build/flow-$name.html >/dev/null
@@ -31,10 +33,16 @@ for name in site private cloud; do
   python3 -I scripts/capsule.py build/lock-$name.html build/capsule-$name.html >/dev/null
   python3 -I scripts/sound.py build/capsule-$name.html build/sound-$name.html >/dev/null
   python3 -I scripts/love.py build/sound-$name.html build/love-$name.html >/dev/null
-  python3 -I scripts/save.py build/love-$name.html build/final-$name.html >/dev/null
+  python3 -I scripts/save.py build/love-$name.html build/save-$name.html >/dev/null
+  python3 -I scripts/surprise.py build/save-$name.html build/surprise-$name.html >/dev/null
+  python3 -I scripts/quiz.py build/surprise-$name.html build/quiz-$name.html >/dev/null
+  python3 -I scripts/cards.py build/quiz-$name.html build/cards-$name.html >/dev/null
+  python3 -I scripts/keep.py build/cards-$name.html build/keep-$name.html >/dev/null
+  python3 -I scripts/update.py build/keep-$name.html build/final-$name.html >/dev/null
+  sed -i "s/__APP_VERSION__/$APPV/" build/final-$name.html
 done
 cp build/final-site.html site/index.html; cp build/final-private.html out/ikimize-ait.html; cp build/final-cloud.html test/www/cloud.html
-cp out/ikimize-ait.html test/www/fixed.html; cp site/index.html test/www/live.html; cp build/bank.json site/icerik.json; cp /tmp/npmx/node_modules/gsap/dist/gsap.min.js site/gsap.min.js; cp site/gsap.min.js site/sw.js test/www/
+cp out/ikimize-ait.html test/www/fixed.html; cp site/index.html test/www/live.html; cp build/bank.json site/icerik.json; cp /tmp/npmx/node_modules/gsap/dist/gsap.min.js site/gsap.min.js; cp site/gsap.min.js site/sw.js site/version.json test/www/
 python3 -I -c "
 s=open('/home/claude/site/index.html',encoding='utf-8').read()
 open('/home/claude/work/app.js','w',encoding='utf-8').write(s[s.rindex('<script>')+8:s.rindex('</script>')])"

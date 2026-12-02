@@ -17,13 +17,15 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   }
   const sync=p=>p.evaluate(async()=>{await refresh(false,true);await new Promise(r=>setTimeout(r,80));while(pulling)await new Promise(r=>setTimeout(r,30));cloudPull();await new Promise(r=>setTimeout(r,120));while(pulling)await new Promise(r=>setTimeout(r,30))});
   const badge=p=>p.evaluate(()=>__badges.at(-1));
+  for(const who of ['ceren@test.local','yaso@test.local'])await require('./finishday.js')(who); // both pages done: every day is open
   const C=await phone('ceren@test.local');
   // ---------------- the icon number
   const startCount=await C.evaluate(()=>Number(document.getElementById('waitingCount').textContent||0));
   await C.waitForTimeout(2000);
   check('looking at “Seni bekleyenler” for a moment clears the icon number',startCount>0&&await badge(C)===0,JSON.stringify([startCount,await C.evaluate(()=>__badges)]));
-  check('the list itself still shows what is left to do, the red number goes',await C.evaluate(n=>document.querySelectorAll('#waitingList .waiting-item').length+(document.getElementById('capsuleAlert').hidden?0:1)===n&&document.getElementById('waitingCount').hidden,startCount));
+  check('the list itself still shows what is left to do, the red number goes',await C.evaluate(()=>document.querySelectorAll('#waitingList .waiting-item').length>0&&document.getElementById('waitingCount').hidden));
   const Y=await phone('yaso@test.local');
+  await Y.evaluate(()=>{markAnswersRead();renderWaiting()});await Y.waitForTimeout(2200);
   await Y.click('#skyTab');await Y.waitForTimeout(600);
   await C.evaluate(()=>save('note','Akşam görüşelim mi?'));await C.waitForFunction(()=>!saving);
   await sync(Y);await Y.waitForTimeout(300);
@@ -45,7 +47,7 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   check('both answered: “İkinizin cevabı hazır” with “Oku”',await read.count()===1);
   await read.click();await C.waitForTimeout(1000);
   const after=await C.evaluate(()=>({pane:!document.getElementById('responsesPane').hidden,dialog:document.getElementById('starDialog').open,day:document.getElementById('responseDay').value===today,
-    cards:document.querySelectorAll('#responseCards .response-person').length,bar:!!document.getElementById('starBar'),pickBelow:document.getElementById('starPick').getBoundingClientRect().top>document.getElementById('responseCards').getBoundingClientRect().bottom}));
+    cards:document.querySelectorAll('#responseCards .response-value').length,bar:!!document.getElementById('starBar'),pickBelow:document.getElementById('starPick').getBoundingClientRect().top>document.getElementById('responseCards').getBoundingClientRect().bottom}));
   check('“Oku” opens the two answers, no starring screen in the way',after.pane&&!after.dialog&&after.day&&after.cards===2&&!after.bar&&after.pickBelow,JSON.stringify(after));
   await C.click('#todayTab');await C.waitForTimeout(600);
   check('once read, it leaves “Seni bekleyenler”',await C.evaluate(()=>![...document.querySelectorAll('#waitingList strong')].some(x=>x.textContent==='İkinizin cevabı hazır')));

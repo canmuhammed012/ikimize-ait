@@ -74,7 +74,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('banner names partner',(await text('demoText')).includes('partnerin (Tavşan)'),await text('demoText'));
   check('partner flow restarts at step 1',await page.evaluate(()=>flowIndex===0));
   check('partner canvas empty',await page.evaluate(()=>strokes.length===0));
-  check('locked answer hint',(await page.evaluate(()=>{flowIndex=1;renderFlow();return document.getElementById('partnerAnswer').textContent})).includes('Kendi cevabını kaydedince'),await text('partnerAnswer'));
+  check('locked answer hint',(await page.evaluate(()=>{flowIndex=1;renderFlow();return document.getElementById('partnerAnswer').textContent})).includes('bugünün adımlarını bitirince'),await text('partnerAnswer'));
   await page.evaluate(()=>{flowIndex=0;renderFlow()});
 
   await daily('partner',{mood:'huzurlu',answer:'Sahilde yürümek.',quiz:[0,1,3,2],note:'Seni özledim.',caption:'Akşam',song:'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC?si=x'});
@@ -116,9 +116,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('one star lit today',(await text('skyCount')).startsWith('Son 7 günde 1 / 7'));
   let dl=page.waitForEvent('download');
   await page.click('#downloadMonth');
-  await page.waitForSelector('#saveDialog[open]');await page.click('#saveDownload');
   let file1=await dl;
-  await page.click('#saveClose');
   check('month card downloads',file1.suggestedFilename().startsWith('ayin-ani-haritasi-'),file1.suggestedFilename()+' | '+await text('monthStatus'));
   await file1.saveAs('/home/claude/test/shots/'+which+'-month-card.png');
   await page.screenshot({path:shots+which+'-03-sky.png',fullPage:true});
@@ -166,9 +164,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await page.waitForFunction(()=>recordsOf('photo').length===3);
   dl=page.waitForEvent('download');
   await page.click('#downloadRelay');
-  await page.waitForSelector('#saveDialog[open]');await page.click('#saveDownload');
   const relayFile=await dl;
-  await page.click('#saveClose');
   check('relay png downloads',relayFile.suggestedFilename().startsWith('ortak-cizim-'),await text('relayDialogStatus'));
   await page.click('#closeRelay');
   log('capsules as self:',await page.evaluate(()=>document.getElementById('capsuleList').innerText.replace(/\n/g,' / ')));
@@ -188,9 +184,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await page.evaluate(()=>{document.querySelector('#personalAlbum .polaroid-tools').open=true});
   dl=page.waitForEvent('download');
   await page.click('#weeklyDownload');
-  await page.waitForSelector('#saveDialog[open]');await page.click('#saveDownload');
   const weekly=await dl;
-  await page.click('#saveClose');
   await weekly.saveAs(shots+which+'-weekly.png');
   check('weekly polaroid downloads',weekly.suggestedFilename().startsWith('haftanin-polaroidi-'),await text('weeklyStatus'));
   // caption edit + delete in viewer
