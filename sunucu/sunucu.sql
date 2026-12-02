@@ -1038,6 +1038,24 @@ begin
     continue when jsonb_array_length(targets) = 0;
     plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'birthday', 'targets', targets, 'body', body);
   end loop;
+  -- time capsules: on the morning an envelope may be opened, the one it was written for hears it
+  for m in select r.space_id, o.user_id as other, o.person as other_person, count(*) as n
+             from public.ia_records r join public.ia_members o on o.space_id = r.space_id and o.person <> r.person
+            where r.kind = 'capsule' and not r.deleted and r.data->>'release' = to_char(d, 'YYYY-MM-DD')
+              and coalesce(r.data->>'opened', 'false') <> 'true'
+            group by r.space_id, o.user_id, o.person loop
+    body := case when m.n > 1 then m.n || ' zaman kapsülünün açılma günü geldi ✉ Bugün açabilirsin.'
+                 else 'Zamanı geldi ✉ Partnerinin kapattığı zaman kapsülü bugün açılabilir.' end;
+    insert into public.ia_notified(space_id, person, kind, day) values (m.space_id, m.other_person, 'capsuleDue', d)
+    on conflict do nothing;
+    get diagnostics fresh = row_count;
+    continue when not fresh;
+    insert into public.ia_inbox(user_id, kind, body) values (m.other, 'capsuleDue', body);
+    select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
+      into targets from public.ia_push where user_id = m.other;
+    continue when jsonb_array_length(targets) = 0;
+    plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'capsuleDue', 'targets', targets, 'body', body);
+  end loop;
   return plans;
 end $$;
 
@@ -1068,3 +1086,15 @@ revoke all on function public.ia_inbox() from public, anon;
 grant execute on function public.ia_inbox() to authenticated;
 revoke all on function public.ia_inbox_read() from public, anon;
 grant execute on function public.ia_inbox_read() to authenticated;
+
+-- Clearing the bell: the signed-in person's own list only.
+create or replace function public.ia_inbox_clear() returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members;
+begin
+  m := public.ia_member();
+  delete from public.ia_inbox where user_id = m.user_id;
+  return true;
+end $$;
+revoke all on function public.ia_inbox_clear() from public, anon;
+grant execute on function public.ia_inbox_clear() to authenticated;

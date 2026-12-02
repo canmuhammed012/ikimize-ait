@@ -12,6 +12,8 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   await p.goto('http://gunluk.example:8765/cloud.html');await p.waitForFunction(()=>mediaReady);
   await p.fill('#authEmail','ceren@test.local');await p.fill('#authPassword','deneme-parola-1');await p.click('#authSubmit');
   await p.waitForFunction(()=>ready&&cloudStatus?.member&&document.getElementById('gate').hidden,null,{timeout:15000});
+  // an envelope sealed for later is announced first; this test is about the welcome
+  await p.waitForFunction(()=>document.getElementById('capsuleDialog').open,null,{timeout:4000}).then(()=>p.click('#capsuleMain')).catch(()=>{});
   await p.waitForFunction(()=>document.getElementById('dayWelcome').open,null,{timeout:8000}).catch(()=>{});
   await p.waitForTimeout(900);
   const w=await p.evaluate(()=>({open:document.getElementById('dayWelcome').open,title:document.getElementById('welcomeTitle').textContent,quote:document.getElementById('welcomeQuote').textContent,same:document.getElementById('welcomeQuote').textContent==='“'+quoteFor(today)+'”',
@@ -25,6 +27,7 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   await p.reload();await p.waitForFunction(()=>ready&&cloudStatus?.member&&mediaReady,null,{timeout:15000});await p.waitForTimeout(1500);
   check('it comes once a day, not on every open',await p.evaluate(()=>!document.getElementById('dayWelcome').open));
   // ---------------- the journey
+  for(let i=0;i<3;i++){if(await p.evaluate(()=>document.getElementById('capsuleDialog').open)){await p.click('#capsuleMain');await p.waitForTimeout(500)}}
   await p.evaluate(()=>{badgeQueue=[];if(document.getElementById('badgeDialog').open)document.getElementById('badgeDialog').close()});
   await p.click('#heroCta');await p.waitForTimeout(700);
   const j=await p.evaluate(()=>({on:document.body.classList.contains('journey'),bar:!document.getElementById('journeyBar').hidden,hero:getComputedStyle(document.querySelector('.hero')).display,nav:getComputedStyle(document.querySelector('.top')).display,

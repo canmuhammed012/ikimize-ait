@@ -27,7 +27,8 @@ for name in site private cloud; do
   python3 -I scripts/flow.py build/live-$name.html build/flow-$name.html >/dev/null
   python3 -I scripts/journey.py build/flow-$name.html build/journey-$name.html >/dev/null
   python3 -I scripts/collection.py build/journey-$name.html build/collection-$name.html >/dev/null
-  python3 -I scripts/lock.py build/collection-$name.html build/final-$name.html >/dev/null
+  python3 -I scripts/lock.py build/collection-$name.html build/lock-$name.html >/dev/null
+  python3 -I scripts/capsule.py build/lock-$name.html build/final-$name.html >/dev/null
 done
 cp build/final-site.html site/index.html; cp build/final-private.html out/ikimize-ait.html; cp build/final-cloud.html test/www/cloud.html
 cp out/ikimize-ait.html test/www/fixed.html; cp site/index.html test/www/live.html; cp build/bank.json site/icerik.json; cp /tmp/npmx/node_modules/gsap/dist/gsap.min.js site/gsap.min.js; cp site/gsap.min.js site/sw.js test/www/

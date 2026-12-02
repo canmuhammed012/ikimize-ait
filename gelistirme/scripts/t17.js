@@ -15,6 +15,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
     await p.goto('http://gunluk.example:8765/cloud.html');await p.waitForFunction(()=>mediaReady);
     await p.fill('#authEmail',email);await p.fill('#authPassword','deneme-parola-1');await p.click('#authSubmit');
     await p.waitForFunction(()=>ready&&cloudStatus?.member&&document.getElementById('gate').hidden,null,{timeout:15000});
+    if(human){await p.waitForFunction(()=>document.getElementById('capsuleDialog').open,null,{timeout:4000}).then(()=>p.click('#capsuleMain')).catch(()=>{});}
     await p.waitForTimeout(1200);return p;
   }
   // ---------------- the collection opens with a summary, then each new one gets its moment

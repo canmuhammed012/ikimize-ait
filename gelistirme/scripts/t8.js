@@ -263,9 +263,12 @@ const PASS='deneme-parola-1';
   await B.click('#todayTab');
   check('B gets the capsule alert next day',await B.evaluate(()=>!document.getElementById('capsuleAlert').hidden));
   await B.click('#capsuleAlert');
-  await B.click('#capsuleList button');
-  await B.waitForFunction(()=>recordsOf('capsule')[0].opened);
-  check('B reads note and photo after opening',await B.evaluate(()=>document.getElementById('capsuleList').textContent.includes('Yarın açınca gülümse.')&&recordsOf('capsule')[0].blob?.size>500));
+  await B.waitForSelector('#capsuleDialog[open]');
+  await B.click('#capsuleMain');
+  await B.waitForFunction(()=>recordsOf('capsule')[0].opened&&!document.getElementById('capsuleLetter').hidden);
+  await B.waitForFunction(()=>!document.getElementById('capsuleLetterPhoto').hidden,null,{timeout:8000}).catch(()=>{});
+  check('B reads note and photo after opening, in the window',await B.evaluate(()=>document.getElementById('capsuleLetterText').textContent==='Yarın açınca gülümse.'&&!document.getElementById('capsuleLetterPhoto').hidden&&recordsOf('capsule')[0].blob?.size>500));
+  await B.click('#capsuleMain');
 
   // ---- session upkeep
   const before=await A.evaluate(()=>session.access_token);

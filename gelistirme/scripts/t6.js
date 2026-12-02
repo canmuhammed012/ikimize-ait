@@ -160,12 +160,15 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   check('capsule alert appears next day',await page.evaluate(()=>!document.getElementById('capsuleAlert').hidden),await text('capsuleAlert'));
   await snap('capsule-alert');
   await tap('#capsuleAlert');
-  await page.waitForSelector('#togetherPane:not([hidden])');
-  await tap('#capsuleList button');
-  await page.waitForFunction(()=>recordsOf('capsule')[0].opened);
-  await page.locator('#capsuleList').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#capsuleDialog[open]');
+  check('the alert opens the capsule window',(await page.textContent('#capsuleMain'))==='Zarfı aç ♡');
+  await tap('#capsuleMain');
+  await page.waitForFunction(()=>recordsOf('capsule')[0].opened&&!document.getElementById('capsuleLetter').hidden);
+  await page.waitForTimeout(900);
   await snap('capsule-open');
-  check('opened capsule shows note and photo',await page.evaluate(()=>document.getElementById('capsuleList').textContent.includes('Yarın açınca gülümse.')&&!!document.querySelector('#capsuleList img')));
+  check('opened capsule shows note and photo right in the window',await page.evaluate(()=>document.getElementById('capsuleLetterText').textContent==='Yarın açınca gülümse.'&&!document.getElementById('capsuleLetterPhoto').hidden));
+  await tap('#capsuleMain');
+  check('and it is kept in Birlikte',await page.evaluate(()=>!document.getElementById('capsuleDialog').open&&document.getElementById('capsuleList').textContent.includes('Yarın açınca gülümse.')&&!!document.querySelector('#capsuleList img')));
   check('new day starts a fresh flow',await page.evaluate(()=>completedTasks().every(done=>!done)));
 
   // ---- sample history → sky, streak, month map, day picker
