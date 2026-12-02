@@ -41,7 +41,7 @@
 @media(max-width:480px){.task-track li{font-size:9px}.personal-album{padding:15px}.collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .collage .polaroid .photo-open{display:block;width:100%;height:auto;padding:0;background:none;border-radius:5px;color:inherit;text-align:center}.photo-open:hover img{filter:brightness(1.06)}.photo-open .polaroid-caption{display:block;padding:7px 3px 5px;font:italic 16px var(--serif);overflow-wrap:anywhere}.photo-viewer{width:min(690px,calc(100% - 24px));text-align:left;padding:17px}.photo-viewer header{display:flex;justify-content:space-between;align-items:center;gap:10px}.photo-viewer h3{font-size:25px}.photo-viewer img{display:block;width:100%;height:auto;max-height:48dvh;object-fit:contain;border-radius:12px;background:#f1dce9;margin-top:8px}.photo-viewer .photo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.photo-actions button{margin:0}.photo-delete{color:#922941}.photo-confirm{background:#f8e0e6;border-radius:12px;margin-top:12px;padding:10px}.photo-confirm .action{background:#932e49}.photo-viewer .creative-small{min-height:1.4em}
 .responses-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;color:#684259}.responses-filter select{max-width:100%;background:#fff9fd;color:#572942;border:1px solid #e6cadc;padding:8px 11px;border-radius:11px;font:inherit}.responses-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.response-person{background:#fff9fd}.response-person h3{font-size:24px}.response-person dt{margin-top:9px;font-weight:650;color:#79385c;font-size:13px}.response-person dd{margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}.responses-quiz .archive-quiz{margin-bottom:10px}
-@media(max-width:560px){.top{height:auto;min-height:67px;align-items:flex-start;flex-direction:column;gap:2px;padding:7px 0}.top nav{width:100%;justify-content:space-between}.top nav button{padding:6px 4px;white-space:nowrap}.responses-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.top{height:auto;min-height:67px;align-items:flex-start;flex-direction:column;gap:2px;padding:7px 0}.top nav{width:100%;justify-content:space-between}.top nav button{padding:6px 4px;white-space:nowrap}.top nav button[hidden]{display:none}@media(max-width:400px){.top nav{gap:2px}.top nav button{font-size:12px;padding:6px 3px}}.responses-grid{grid-template-columns:1fr}}
 .response-moments{margin:16px 0}.response-moment{margin:0 0 10px;padding:13px;background:#faedf6;border:1px solid #ead4e3;border-radius:14px}.response-moment h3{margin:0 0 8px;font:normal 22px var(--serif);color:#68304f}.moment-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moment-pair>div{min-width:0}.moment-person{display:block;margin:0 0 5px;color:#79385c;font-size:13px}.moment-open{display:block;width:100%;padding:6px;border:1px solid #e6cddd;background:#fffbfd;color:#573248;border-radius:9px;text-align:left}.moment-open:hover{border-color:#a75983}.moment-open img{width:100%;aspect-ratio:2/1;object-fit:contain;background:#f5e7ee;border-radius:5px;display:block}.moment-open span{display:block;margin:4px 2px 0;font-size:13px;overflow-wrap:anywhere}.moment-empty{padding:9px 7px;border:1px dashed #e0bdd3;border-radius:9px;color:#744763;font-size:13px}
 .extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.extras-card{margin:13px 0}.extras-card h3{margin-bottom:8px}.extras-card label{display:block;margin:8px 0;color:#684459;font-size:13px}.extras-card input:not([type=file]),.extras-card select,.extras-card textarea{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid #e4cddd;border-radius:9px;background:#fffafd;color:#512d43;font:inherit}.extras-card textarea{resize:vertical;min-height:58px}.extra-list{display:grid;gap:8px;margin-top:9px}.extra-item{background:#f9eaf3;border-radius:11px;padding:9px 11px;overflow-wrap:anywhere}.extra-item p{white-space:pre-wrap}.extra-item img{display:block;width:100%;max-height:220px;object-fit:contain;margin-top:8px}.star-actions,.extra-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.star-actions button[aria-pressed=true]{background:#f1d8a9;color:#66471b}.capsule-alert{margin:0 0 10px;background:#f8e2ee;border:1px solid #ebcddd;border-radius:13px;padding:9px 13px;color:#712c56;text-align:left;font:inherit;font-weight:700;width:100%}.polaroid-tools{margin:10px 0 0}.polaroid-tools summary{cursor:pointer;color:#74335a;font-weight:650}.backup-info{max-width:650px}.extras-card input[type=file]{display:block;max-width:100%;margin-top:5px;font:inherit;font-size:13px}
 @media(max-width:650px){.extras-grid{grid-template-columns:1fr}}
@@ -80,7 +80,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 </head>
 <body><div class="shell">
 <div id="startupNotice" class="notice" role="status">Bu ekran yalnızca görüntü olarak açılıyorsa HTML dosyasını cihazına indirip Chrome, Edge veya Safari ile aç. Uygulamanın düğmeleri için JavaScript çalışmalıdır.</div>
-<header class="top"><div class="brand"><span aria-hidden="true">♡</span> İkimize Ait</div><nav role="tablist" aria-label="Günlük sayfaları"><button id="todayTab" role="tab" aria-controls="todayPane" aria-selected="true">Bugün</button><button id="responsesTab" role="tab" aria-controls="responsesPane" aria-selected="false" tabindex="-1">Yanıtlarımız</button><button id="skyTab" role="tab" aria-controls="skyPane" aria-selected="false" tabindex="-1">Gökyüzümüz</button><button id="togetherTab" role="tab" aria-controls="togetherPane" aria-selected="false" tabindex="-1">Birlikte</button></nav></header>
+<header class="top"><div class="brand"><span aria-hidden="true">♡</span> İkimize Ait</div><nav role="tablist" aria-label="Günlük sayfaları"><button id="todayTab" role="tab" aria-controls="todayPane" aria-selected="true">Bugün</button><button id="responsesTab" role="tab" aria-controls="responsesPane" aria-selected="false" tabindex="-1">Yanıtlarımız</button><button id="skyTab" role="tab" aria-controls="skyPane" aria-selected="false" tabindex="-1">Gökyüzümüz</button><button id="togetherTab" role="tab" aria-controls="togetherPane" aria-selected="false" tabindex="-1">Birlikte</button><button id="profileTab" role="tab" aria-controls="profilePane" aria-selected="false" tabindex="-1" hidden>Profilim</button></nav></header>
 <section id="gate" class="card gate" hidden>
  <div class="step" id="gateStep">Ortak günlük</div>
  <h3 id="gateTitle" tabindex="-1">Günlüğüne giriş yap</h3>
@@ -113,7 +113,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 </section>
 <div id="demoBanner" class="banner" hidden><span id="demoText"><b>Deneme modu.</b> Kayıtlar bu tarayıcıda kalır.</span><button id="switch" type="button">Partner olarak dene</button><button id="openGate" type="button" hidden>Giriş yap · Kayıt ol</button></div>
 <div class="banner" id="cloudBanner" hidden><span id="cloudText"></span><button id="profileOpen" type="button">Profilim</button><button id="signOut" type="button">Çıkış yap</button></div>
-<div class="invite" id="inviteBox" hidden><b>Partnerin henüz katılmadı.</b> Ona bu kodu ya da bağlantıyı gönder; kayıt olunca doğrudan bu günlüğe katılır.<br>Davet kodu: <code id="inviteCode"></code><input id="inviteLink" type="text" readonly aria-label="Davet bağlantısı"><div class="extra-actions"><button type="button" class="quiz-back" id="copyInvite">Bağlantıyı kopyala</button><button type="button" class="quiz-back" id="copyCode">Kodu kopyala</button></div><span id="inviteStatus" role="status"></span></div>
+<div class="invite" id="inviteBox" hidden><b>Partnerin henüz katılmadı.</b> Ona bu kodu gönder; kayıt olduktan sonra kodu yazarak günlüğe katılır.<br>Davet kodu: <code id="inviteCode"></code><div class="extra-actions"><button type="button" class="quiz-back" id="copyCode">Kodu kopyala</button></div><span id="inviteStatus" role="status"></span></div>
 <details id="testTools" class="test-tools" hidden><summary>Test araçları · günü değiştir, örnek kayıt ekle, sıfırla</summary>
  <p id="testDay"></p>
  <div class="extra-actions"><button type="button" class="quiz-back" id="dayBack">← Önceki gün</button><button type="button" class="quiz-back" id="dayNext">Sonraki gün →</button><button type="button" class="quiz-back" id="dayReset">Gerçek güne dön</button></div>
@@ -218,7 +218,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
   <section class="card extras-card"><div class="step">✦ Quizden randevuya</div><h3>Birlikte yapalım</h3><p class="muted">Quizde aynı etkinliği seçtiğiniz günlerde Yanıtlarımız’dan buraya bir fikir ekleyin.</p><div id="planList" class="extra-list"></div></section>
   <section class="card extras-card"><div class="step">✎ İki el, bir çizim</div><h3>Çizimi tamamla</h3><p class="muted">Birkaç çizgiyle başla, gerisini partnerine bırak.</p><button type="button" id="startRelay" class="action">Yeni çizim başlat</button><p id="relayStatus" class="creative-small" role="status"></p><div id="relayList" class="extra-list relay-list"></div></section>
  </div>
- <section class="card extras-card backup-info" id="accountCard" hidden><div class="step">♡ Profilim</div><h3 id="profileTitle" tabindex="-1">Profil ve bildirimler</h3>
+ <section class="card extras-card backup-info" id="accountCard" hidden><div class="step">♡ Sen</div><h3 id="profileTitle" tabindex="-1">Bilgilerin ve bildirimler</h3>
   <p class="muted" id="accountInfo"></p>
   <form id="profileForm" class="profile-form"><label>Adın<input id="profileName" type="text" maxlength="40" autocomplete="given-name" placeholder="Partnerinin seni gördüğü ad"></label><label>Doğum tarihin<input id="profileBirthday" type="date" min="1900-01-01"></label><button class="action" id="profileSave">Profili kaydet</button></form>
   <p class="creative-small" id="partnerInfo"></p>
@@ -231,6 +231,9 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
   <div class="account-row"><div><strong>Oturum</strong><p class="creative-small">Bu cihazdaki oturumu kapatır; günlüğünüz hesabında durur.</p></div><button type="button" class="quiz-back" id="profileSignOut">Çıkış yap</button></div>
  </section>
  <section class="card extras-card backup-info"><div class="step">♡ Anılar yanınızda</div><h3>Yedekle ve geri yükle</h3><p class="muted">Günlüğü fotoğrafları, çizimleri ve anılarıyla tek dosyaya kaydet. Yedeği geri yüklerken mevcut kayıtlar korunur.</p><div class="extra-actions"><button type="button" id="exportJournal" class="quiz-back">Yedeği indir</button><button type="button" id="importJournal" class="quiz-back">Yedekten ekle</button><input id="journalFile" class="sr" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true"></div><p class="creative-small" id="backupStatus" role="status"></p></section>
+</section>
+<section id="profilePane" role="tabpanel" aria-labelledby="profileTab" hidden>
+ <div class="responses-head"><div class="kicker">♡ Hesabın</div><h2>Profilim</h2></div>
 </section>
 <dialog id="relayDialog" class="quiz-dialog photo-viewer" aria-labelledby="relayTitle">
  <header><h3 id="relayTitle">Çizimi tamamla</h3><button type="button" id="closeRelay" class="quiz-back" aria-label="Çizimi kapat" autofocus>✕</button></header>
@@ -1524,13 +1527,12 @@ function useLocalMode(){demo=true;ready=true;$('demoBanner').hidden=$('testTools
 function renderBanner(){
  if(cloudMode){
   renderAccount();
-  $('cloudBanner').hidden=!ready;
+  $('cloudBanner').hidden=true;
   $('cloudText').replaceChildren(element('b',cloudStatus?.name||roleName(role)),session.user.email?' · '+session.user.email:'');
   const code=cloudStatus?.invite||'';
   $('inviteBox').hidden=!ready||!code;
   if(code){
    $('inviteCode').textContent=prettyCode(code);
-   $('inviteLink').value=inviteUrl(code);
   }
  }
  $('switch').textContent=role==='self'?'Partner olarak dene':'Kendin olarak dene';
@@ -1600,7 +1602,9 @@ async function advanceQuiz(){
 }
 $('openQuizResult').onclick=()=>$('quizDialog').showModal();
 $('quizDialog').addEventListener('close',()=>{if(!$('openQuizResult').hidden)$('openQuizResult').focus({preventScroll:true})});
-const tabs=[$('todayTab'),$('responsesTab'),$('skyTab'),$('togetherTab')];
+$('profilePane').append($('accountCard'));
+$('profileTab').hidden=!cloudMode;
+const tabs=[$('todayTab'),$('responsesTab'),$('skyTab'),$('togetherTab'),...(cloudMode?[$('profileTab')]:[])];
 function tab(i){tabs.forEach((b,k)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1;$(b.getAttribute('aria-controls')).hidden=i!==k});if(!saving)refresh()}
 tabs.forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+tabs.length+(e.key==='ArrowLeft'?-1:1))%tabs.length;tab(next);tabs[next].focus()}}});
 $('switch').onclick=()=>{role=role==='self'?'partner':'self';$('status').textContent='';refresh(true)};
@@ -2684,7 +2688,7 @@ $('joinForm').onsubmit=async event=>{
  catch(e){$('gateStatus').textContent=e.message;setGateBusy(false)}
 };
 $('gateSignOut').onclick=$('signOut').onclick=$('profileSignOut').onclick=()=>signOut();
-$('profileOpen').onclick=()=>{$('togetherTab').click();$('accountCard').scrollIntoView({block:'start'});$('profileTitle').focus({preventScroll:true})};
+$('profileOpen').onclick=()=>$('profileTab').click();
 $('profileForm').onsubmit=async event=>{
  event.preventDefault();
  const birthday=$('profileBirthday').value;
@@ -2748,9 +2752,8 @@ $('tryDemo').onclick=()=>{stash.set(demoChoiceKey,'1');hideGate()};
 $('openGate').onclick=()=>{registering=false;showGate('auth');$('gateTitle').focus()};
 async function copyText(text,done){
  try{await navigator.clipboard.writeText(text);$('inviteStatus').textContent=done}
- catch{$('inviteLink').select();$('inviteStatus').textContent='Kopyalanamadı; bağlantıyı seçip elle kopyala.'}
+ catch{$('inviteStatus').textContent='Kopyalanamadı; kodu elle yaz.'}
 }
-$('copyInvite').onclick=()=>copyText($('inviteLink').value,'Bağlantı kopyalandı.');
 $('copyCode').onclick=()=>copyText($('inviteCode').textContent,'Kod kopyalandı.');
 $('openGate').hidden=hosted;
 if(!cloudMode&&!hosted){
