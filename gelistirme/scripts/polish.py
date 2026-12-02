@@ -151,7 +151,7 @@ function syncHeroCta(){
  button.hidden=!ready;
  button.dataset.go=finished?'responses':'flow';
  button.textContent=finished?'Yanıtlara bak':done?'Devam et · '+done+'/7':'Bugüne başla';
- button.setAttribute('aria-label',finished?'Bugünün sayfası tamam. Yanıtlara bak':done?'Bugünün sayfasına devam et, '+done+' / 7 görev tamam':'Bugünün sayfasına başla');
+
 }
 new MutationObserver(syncHeroCta).observe($('progressText'),{childList:true,characterData:true,subtree:true});
 new MutationObserver(syncHeroCta).observe($('flowFinish'),{attributes:true,attributeFilter:['hidden']});

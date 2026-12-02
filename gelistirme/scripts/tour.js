@@ -13,7 +13,7 @@ const W=Number(process.argv[3]||390),H=Number(process.argv[4]||844);
   await sql('select public.ia_bank_apply($bank$'+fs.readFileSync('/home/claude/build/bank.json','utf8')+'$bank$::jsonb)');
   const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--host-resolver-rules=MAP gunluk.example 127.0.0.1','--no-proxy-server']});
   const errors=[];
-  const ctx=async()=>browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,locale:'tr-TR',timezoneId:'Europe/Istanbul',hasTouch:true,isMobile:W<600});
+  const ctx=async()=>browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,locale:'tr-TR',timezoneId:'Europe/Istanbul',hasTouch:true,isMobile:W<600,colorScheme:process.argv[5]||'light'});
   const open=async(c,name)=>{const p=await c.newPage();p.on('pageerror',e=>errors.push(name+' '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(name+' '+m.text())});await p.goto(site);await p.waitForFunction(()=>typeof mediaReady!=='undefined'&&mediaReady);return p};
   const inApp=p=>p.waitForFunction(()=>ready&&cloudStatus?.member&&document.getElementById('gate').hidden,null,{timeout:15000});
   const sign=async(p,email,reg)=>{if(reg!==await p.evaluate(()=>registering))await p.click('#authToggle');await p.fill('#authEmail',email);await p.fill('#authPassword','deneme-parola-1');await p.click('#authSubmit')};

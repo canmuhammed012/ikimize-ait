@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const axe=fs.readFileSync('/tmp/npmx/node_modules/axe-core/axe.min.js','utf8');
 (async()=>{
   const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--host-resolver-rules=MAP gunluk.example 127.0.0.1','--no-proxy-server']});
-  const p=await (await b.newContext({viewport:{width:390,height:844},locale:'tr-TR',hasTouch:true,isMobile:true})).newPage();
+  const p=await (await b.newContext({viewport:{width:390,height:844},locale:'tr-TR',hasTouch:true,isMobile:true,colorScheme:process.argv[2]||'light'})).newPage();
   await p.goto('http://gunluk.example:8765/cloud.html');await p.waitForFunction(()=>mediaReady);
   const scan=async label=>{await p.addScriptTag({content:axe}).catch(()=>{});await p.waitForTimeout(400);
     const r=await p.evaluate(async()=>{const res=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},resultTypes:['violations']});

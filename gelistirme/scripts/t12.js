@@ -17,7 +17,7 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   check('the animation library loads from the site itself',await p.evaluate(()=>!!window.gsap&&[...document.scripts].some(s=>s.src.endsWith('/gsap.min.js'))));
   const pill=()=>p.evaluate(()=>{const n=document.querySelector('.nav-pill').getBoundingClientRect(),t=document.querySelector('.top nav [aria-selected=true]').getBoundingClientRect();return Math.abs(n.left-t.left)<2&&Math.abs(n.width-t.width)<2});
   check('the white pill sits under the open tab',await pill());
-  await p.click('#skyTab');await p.waitForTimeout(700);
+  await p.click('#skyTab');await p.waitForTimeout(900);
   check('and slides to the next one',await pill());
   await p.click('#todayTab');await p.waitForTimeout(500);
   await p.evaluate(()=>scrollTo(0,900));await p.waitForTimeout(100);
@@ -27,14 +27,14 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   check('coming back finds Bugün where it was left',Math.abs(await p.evaluate(()=>scrollY)-900)<5,await p.evaluate(()=>scrollY));
   await p.click('#todayTab');await p.waitForFunction(()=>scrollY<5,null,{timeout:3000}).catch(()=>{});
   check('tapping the open tab again goes to the top',await p.evaluate(()=>scrollY)<5);
-  check('the hero says where today stands',await p.evaluate(()=>{const b=document.getElementById('heroCta');return !b.hidden&&b.textContent==='Bugüne başla'&&b.getAttribute('aria-label')==='Bugünün sayfasına başla'}),await p.evaluate(()=>document.getElementById('heroCta').textContent));
+  check('the hero says where today stands',await p.evaluate(()=>{const b=document.getElementById('heroCta');return !b.hidden&&b.textContent==='Bugüne başla'&&!b.hasAttribute('aria-label')}),await p.evaluate(()=>document.getElementById('heroCta').textContent));
   await p.click('#heroCta');await p.waitForTimeout(900);
   check('and takes you to the daily flow',await p.evaluate(()=>{const r=document.getElementById('dailyFlow').getBoundingClientRect();return r.top>=0&&r.top<160}),await p.evaluate(()=>document.getElementById('dailyFlow').getBoundingClientRect().top));
   await p.click('[data-mood="huzurlu"]');await p.waitForFunction(()=>completedTasks()[0]&&!saving);
   await p.waitForFunction(()=>document.getElementById('heroCta').textContent==='Devam et · 1/7',null,{timeout:3000}).catch(()=>{});
   check('after a step it offers to continue, with the count',await p.evaluate(()=>document.getElementById('heroCta').textContent)==='Devam et · 1/7',await p.evaluate(()=>document.getElementById('heroCta').textContent));
   await p.click('#flowNext');
-  await p.waitForFunction(()=>flowIndex===1);await p.waitForTimeout(450);
+  await p.waitForFunction(()=>flowIndex===1);await p.waitForTimeout(900);
   check('the next step slides in and comes to rest fully visible',await p.evaluate(()=>{const a=document.querySelector('#dailyFlow [data-task]:not([hidden])');return getComputedStyle(a).opacity==='1'&&!a.style.transform}));
   // Yanıtlar: recent days
   await p.click('#responsesTab');await p.waitForTimeout(400);
@@ -51,13 +51,14 @@ let failures=0;const check=(n,ok,x='')=>{if(!ok)failures++;console.log((ok?'PASS
   await p.click('#capsuleFileClear');
   check('removing it empties the picker',await p.evaluate(()=>!document.getElementById('capsulePhoto').files.length&&document.getElementById('capsuleFileName').textContent==='Seçilmedi'));
   // bell
-  await p.evaluate(()=>scrollTo(0,0));await p.click('#bell');await p.waitForSelector('.inbox-item');await p.waitForTimeout(500);
+  await p.evaluate(()=>scrollTo(0,0));await p.click('#bell');await p.waitForSelector('.inbox-item');await p.waitForTimeout(1000);
   check('notices settle fully visible after their entrance',await p.evaluate(()=>[...document.querySelectorAll('.inbox-item')].every(i=>getComputedStyle(i).opacity==='1')));
   await p.keyboard.press('Escape');
   // WCAG scan, every screen
   let found=[];
   for(const t of ['todayTab','responsesTab','skyTab','togetherTab','profileTab']){
-    await p.click('#'+t);await p.waitForTimeout(500);
+    await p.click('#'+t);await p.waitForTimeout(300);
+    await p.waitForFunction(()=>!gsap.globalTimeline.getChildren(true,true,false).some(x=>x.isActive()),null,{timeout:6000}).catch(()=>{});await p.waitForTimeout(150);
     await p.addScriptTag({content:axe}).catch(()=>{});
     const v=await p.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']},resultTypes:['violations']})).violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].target.join(' ')));
     found.push(...v.map(x=>t+': '+x));

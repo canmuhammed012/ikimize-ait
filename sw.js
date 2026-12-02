@@ -1,9 +1,52 @@
 // İkimize Ait · service worker
-// Its only job is notifications: show the one that arrives, and bring the
-// journal to the front, at the right page, when it is tapped. It caches nothing, so
-// the page you open is always the current one.
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+// Two jobs. Notifications: show the one that arrives, and bring the journal to the
+// front, at the right page, when it is tapped. And the page itself: it is always
+// fetched fresh when there is a connection (so updates arrive at once) and the last
+// copy is kept on the phone, so the journal still opens without internet.
+const CACHE = 'ikimize-ait-sayfa-1';
+const SHELL = ['./', 'index.html', 'gsap.min.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(SHELL.map(path => cache.add(new Request(path, { cache: 'reload' }))));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) if (name.startsWith('ikimize-ait-sayfa-') && name !== CACHE) await caches.delete(name);
+    await self.clients.claim();
+  })());
+});
+
+// Network first; the kept copy only when the network fails or takes too long.
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const scope = new URL(self.registration.scope);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const page = request.mode === 'navigate';
+  const name = url.pathname.slice(scope.pathname.length);
+  if (!page && !SHELL.includes(name)) return;
+  const key = page ? scope.href : url.origin + url.pathname;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const network = fetch(request).then(response => {
+      if (response.ok && response.type === 'basic') cache.put(key, response.clone());
+      return response;
+    });
+    event.waitUntil(network.catch(() => {}));
+    const kept = await cache.match(key, { ignoreSearch: true });
+    if (!kept) return network;
+    return Promise.race([
+      network.catch(() => kept),
+      new Promise(resolve => setTimeout(() => resolve(kept), 4000)),
+    ]);
+  })());
+});
 
 self.addEventListener('push', event => {
   let data = {};
