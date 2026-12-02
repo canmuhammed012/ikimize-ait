@@ -15,7 +15,7 @@
 <style>
 :root{--paper:#faf6ed;--ink:#322a29;--sub:#6e5756;--line:#e8d9ce;--wine:#803747;--rose:#f5e2dd;--white:#fffcf7;--sage:#e4e9dc;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}.shell{max-width:1120px;padding:0 30px;margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font:bold 23px var(--serif);white-space:nowrap}.brand span{width:36px;height:36px;display:grid;place-items:center;background:var(--rose);color:var(--wine);border-radius:50%;font:23px var(--serif)}nav{display:flex;gap:6px}nav button{border:0;background:transparent;color:var(--sub);padding:8px 13px;border-radius:30px}nav button[aria-selected=true]{background:var(--rose);color:#682c3d;font-weight:650}.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#efe8d7;border-radius:12px;padding:9px 14px;margin-top:14px;color:#57473d;font-size:13px}.banner button{border:1px solid #a88f80;border-radius:20px;background:var(--white);padding:4px 10px;white-space:nowrap}.hero{margin:28px 0 34px;background:#f3e0d9;border:1px solid #ecd6ce;border-radius:25px;overflow:hidden;display:grid;grid-template-columns:1.18fr 1fr;min-height:282px;align-items:center}.hero-copy{padding:37px 0 37px 43px;z-index:1}.kicker,.step{font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--wine)}h1,h2,h3,p{margin:0}h1{font:normal clamp(41px,6vw,75px)/.99 var(--serif);letter-spacing:-.048em;margin:14px 0}h1 em{color:var(--wine);font-weight:normal}.hero p{color:#614b4c;max-width:370px}.art{width:100%;max-height:300px;display:block}.sectionline{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 13px}.sectionline h2,.responses-head h2{font:normal 35px var(--serif);letter-spacing:-.035em}.progress{color:var(--sub);font-size:13px;text-align:right}.dots{display:inline-flex;gap:4px;margin-left:6px}.dots i{height:7px;width:7px;background:var(--line);border-radius:50%}.dots .on{background:var(--wine)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:23px;min-width:0}.card h3{font:normal 28px/1.1 var(--serif);letter-spacing:-.025em;margin:7px 0 9px}.muted{color:var(--sub);font-size:14px}.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:18px 0}.moods button{min-width:0;border:1px solid var(--line);background:#fcf6ed;border-radius:12px;padding:9px 2px;color:var(--ink);font-size:clamp(10px,1.3vw,13px);line-height:1.4}.moods button:hover,.moods button[aria-pressed=true]{background:#f4dedb;border-color:#a75967}.moods span{display:block;font-size:24px;margin-bottom:3px}.pill{display:flex;align-items:center;gap:9px;color:#43513e;background:#eaf0e5;padding:9px 12px;border-radius:10px;font-size:13px}.question{font:italic 24px/1.24 var(--serif);color:var(--wine);margin:13px 0}.form textarea{display:block;resize:vertical;width:100%;min-height:76px;border:1px solid var(--line);background:#fbf7ef;border-radius:11px;padding:10px 12px;color:var(--ink)}.form textarea::placeholder{color:#745f5d}.action{margin-top:10px;background:var(--wine);border:0;color:white;padding:8px 14px;border-radius:22px;font-weight:650}.action:hover{background:#632537}.partner{margin-top:12px;font-size:13px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}.note{grid-column:1/-1;background:#f3eee0;display:grid;grid-template-columns:1fr 1.15fr;gap:20px}.note .form textarea{background:#fffcf5}.note h3{margin-bottom:6px}.responses-head{margin:30px 0 14px}.notice{background:#f7e3dd;color:#652d39;padding:10px 14px;margin:12px 0;border-radius:11px}.success{min-height:20px;color:#45583e;font-size:13px;margin-top:9px}footer{text-align:center;padding:28px 0;color:var(--sub);font-size:12px}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:720px){.shell{padding:0 15px}.top{height:64px}.brand{font-size:20px}.brand span{width:30px;height:30px}nav button{padding:7px 8px;font-size:13px}.hero{margin:18px 0 24px;grid-template-columns:1fr 34%;min-height:192px;border-radius:19px}.hero-copy{padding:24px 0 24px 17px}.hero p{font-size:13px}.art{width:155%;margin-left:-46%;opacity:.88}.grid{grid-template-columns:1fr;gap:11px}.card{padding:18px}.note{grid-template-columns:1fr;gap:12px}.sectionline h2,.responses-head h2{font-size:29px}.moods button{font-size:12px}.banner{align-items:flex-start}.progress{font-size:11px}}@media(max-width:360px){.art{opacity:.45}.moods button{font-size:10px}.brand{gap:5px}}
-.hero{background:radial-gradient(ellipse at 78% 57%,#f1a9d5 0%,#b66fa9 29%,transparent 58%),linear-gradient(110deg,#48294d 0%,#653962 55%,#4c3767 100%);border-color:#784f76;isolation:isolate;color:#fff6ff;min-height:319px}.hero .kicker,.hero p{color:#fbe2f1}.hero h1 em{color:#ffc3e2}.art{max-height:340px;align-self:end}.quote{margin:-15px 0 27px;display:flex;align-items:center;gap:15px;background:#f8e2ee;border:1px solid #ebcddd;padding:16px 20px;border-radius:17px}.quote-icon{flex:none;font-size:25px;color:var(--wine)}.quote p{font:italic 22px/1.27 var(--serif);color:#64294c;margin-top:4px}.card{box-shadow:0 4px 18px #5a254b06}.game{grid-column:1/-1;background:linear-gradient(115deg,#fde6f0,#f3e7fa);border-color:#ebcddd}.game-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.streak{white-space:nowrap;border-radius:40px;background:#fffbfd;border:1px solid #ebcddd;padding:5px 10px;color:#692a52;font-size:12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.choices button{min-height:47px;border:1px solid #ddbdd4;background:#fff8fc;color:#572742;border-radius:13px;padding:9px 10px;font-weight:650}.choices button:not(:disabled):hover,.choices button[aria-pressed=true]{background:#f4cde4;border-color:#9b4d78}.choices button[aria-pressed=true]:disabled{opacity:1}.choices button:disabled{cursor:default}.note{background:#f8ecf2}.top{border-color:#ebd8e4}.brand span,.dots .on{background:#f1c4dc}.dots .on{background:#a34276}.dots i{height:auto;width:auto;font:normal 12px/1 system-ui;color:#90677f;background:none}.dots .on{background:none;color:#a34276}
+.hero{background:radial-gradient(ellipse at 78% 57%,#f1a9d5 0%,#b66fa9 29%,transparent 58%),linear-gradient(110deg,#48294d 0%,#653962 55%,#4c3767 100%);border-color:#784f76;isolation:isolate;color:#fff6ff;min-height:319px}.hero .kicker,.hero p{color:#fbe2f1}.hero h1 em{color:#ffc3e2}.art{max-height:340px;align-self:end}.quote{margin:-15px 0 27px;display:flex;align-items:center;gap:15px;background:#f8e2ee;border:1px solid #ebcddd;padding:16px 20px;border-radius:17px}.quote-icon{flex:none;font-size:25px;color:var(--wine)}.together{margin:-12px 0 27px;display:flex;align-items:center;gap:15px;background:#fff7fb;border:1px solid #ebcddd;padding:14px 20px;border-radius:17px;animation:ia-rise .5s both}.together[hidden],.together-form[hidden]{display:none}.together-text{flex:1;min-width:0}.together p{margin:2px 0 0}#togetherCount{font:600 19px/1.3 var(--serif);color:#64294c}.together.party{background:linear-gradient(115deg,#fde6f0,#f3e7fa)}.together button{flex:none}@media(max-width:420px){.together{flex-wrap:wrap}.together button{margin-left:40px}}.together-form{margin:-12px 0 27px;background:#fff7fb;border:1px solid #ebcddd;padding:16px 20px;border-radius:17px}.together-form label{display:block;color:#684459;font-size:13px}.together-form input{display:block;width:100%;max-width:260px;margin:6px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit}.quote p{font:italic 22px/1.27 var(--serif);color:#64294c;margin-top:4px}.card{box-shadow:0 4px 18px #5a254b06}.game{grid-column:1/-1;background:linear-gradient(115deg,#fde6f0,#f3e7fa);border-color:#ebcddd}.game-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.streak{white-space:nowrap;border-radius:40px;background:#fffbfd;border:1px solid #ebcddd;padding:5px 10px;color:#692a52;font-size:12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.choices button{min-height:47px;border:1px solid #ddbdd4;background:#fff8fc;color:#572742;border-radius:13px;padding:9px 10px;font-weight:650}.choices button:not(:disabled):hover,.choices button[aria-pressed=true]{background:#f4cde4;border-color:#9b4d78}.choices button[aria-pressed=true]:disabled{opacity:1}.choices button:disabled{cursor:default}.note{background:#f8ecf2}.top{border-color:#ebd8e4}.brand span,.dots .on{background:#f1c4dc}.dots .on{background:#a34276}.dots i{height:auto;width:auto;font:normal 12px/1 system-ui;color:#90677f;background:none}.dots .on{background:none;color:#a34276}
 :root{--paper:#fff6fa;--ink:#392637;--sub:#6e5266;--line:#ead9e4;--wine:#88365e;--rose:#f7ddeb;--white:#fffcfe}.pill{background:#f1e8f5;color:#5d3d66}.moods button,.form textarea,.note .form textarea{background:#fdf6fa}.moods button:hover,.moods button[aria-pressed=true]{background:#f9ddea;border-color:#b56491}.success{color:#6b3d64}
 @media(max-width:720px){.hero{min-height:220px;grid-template-columns:1fr 36%}.art{width:175%;margin-left:-66%;opacity:1}.quote{margin:-10px 0 22px;padding:12px 14px;gap:9px}.quote p{font-size:19px}.streak{font-size:11px}.choices button{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.choices button,.moods button{transition:background .18s,border-color .18s}.dots .on{animation:bloom .28s ease-out}@keyframes bloom{from{scale:.7}to{scale:1}}}
@@ -71,7 +71,7 @@ button:active:not(:disabled){transform:scale(.96)}
 textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}textarea:focus,input:focus,select:focus{box-shadow:0 0 0 3px #b5649126}
 .flow-finish{position:relative;overflow:hidden}.finish-hearts{position:absolute;inset:0;pointer-events:none}.finish-hearts i{position:absolute;bottom:8px;font-style:normal;color:#c2558d;opacity:0;animation:ia-float 1.9s ease-out both}
 .banner{flex-wrap:wrap}.banner span{flex:1 1 180px;min-width:0}.banner button{flex:none}
-.account-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.account-row>div{min-width:0}@media(max-width:480px){.account-row{flex-wrap:wrap}}.account-row p{margin:2px 0 0}.account-row button{flex:none}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:10px 0 6px}.profile-form label{display:block;color:#684459;font-size:13px}.profile-form input{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit}.profile-form button{grid-column:1/-1;justify-self:start}@media(max-width:480px){.profile-form{grid-template-columns:1fr}}.account-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.account-row>div{min-width:0}@media(max-width:480px){.account-row{flex-wrap:wrap}}.account-row p{margin:2px 0 0}.account-row button{flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .task-track{grid-template-columns:repeat(7,1fr);gap:4px}.task-track li{overflow:hidden;white-space:nowrap}@media(max-width:420px){.task-track li{font-size:9.5px}}
 #song{display:block;width:100%;border:1px solid var(--line);background:#fdf6fa;border-radius:11px;padding:11px 12px;color:var(--ink);font:inherit}
@@ -90,6 +90,16 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
   <label>Şifre<input id="authPassword" type="password" autocomplete="current-password" minlength="8" maxlength="72" required></label>
   <button class="action" id="authSubmit">Giriş yap</button>
   <button type="button" class="quiz-back" id="authToggle">Hesabın yok mu? Kayıt ol</button>
+  <button type="button" class="quiz-back" id="authForgot">Şifremi unuttum</button>
+ </form>
+ <form id="recoverForm" hidden>
+  <label>E-posta<input id="recoverEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+  <button class="action" id="recoverSubmit">Sıfırlama bağlantısı gönder</button>
+  <button type="button" class="quiz-back" id="recoverBack">Girişe dön</button>
+ </form>
+ <form id="resetForm" hidden>
+  <label>Yeni şifre<input id="resetPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+  <button class="action" id="resetSubmit">Şifreyi kaydet ve devam et</button>
  </form>
  <div id="joinBox" hidden>
   <button type="button" class="action" id="createSpace">Yeni günlük başlat</button>
@@ -102,7 +112,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
  <button type="button" class="quiz-back" id="tryDemo">Önce tek başıma denemek istiyorum</button>
 </section>
 <div id="demoBanner" class="banner" hidden><span id="demoText"><b>Deneme modu.</b> Kayıtlar bu tarayıcıda kalır.</span><button id="switch" type="button">Partner olarak dene</button><button id="openGate" type="button" hidden>Giriş yap · Kayıt ol</button></div>
-<div class="banner" id="cloudBanner" hidden><span id="cloudText"></span><button id="signOut" type="button">Çıkış yap</button></div>
+<div class="banner" id="cloudBanner" hidden><span id="cloudText"></span><button id="profileOpen" type="button">Profilim</button><button id="signOut" type="button">Çıkış yap</button></div>
 <div class="invite" id="inviteBox" hidden><b>Partnerin henüz katılmadı.</b> Ona bu kodu ya da bağlantıyı gönder; kayıt olunca doğrudan bu günlüğe katılır.<br>Davet kodu: <code id="inviteCode"></code><input id="inviteLink" type="text" readonly aria-label="Davet bağlantısı"><div class="extra-actions"><button type="button" class="quiz-back" id="copyInvite">Bağlantıyı kopyala</button><button type="button" class="quiz-back" id="copyCode">Kodu kopyala</button></div><span id="inviteStatus" role="status"></span></div>
 <details id="testTools" class="test-tools" hidden><summary>Test araçları · günü değiştir, örnek kayıt ekle, sıfırla</summary>
  <p id="testDay"></p>
@@ -131,6 +141,8 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 </g><path d="M85 117v19m-9-10h18m293-24v19m-9-10h18m-24 113v13m-6-7h12M106 159v13m-6-7h12M227 31v15m-7-7h14" stroke="#fff2fa" stroke-width="2" stroke-linecap="round"/><circle cx="401" cy="158" r="4" fill="#ffd6ed"/><circle cx="73" cy="186" r="3" fill="#ffd6ed"/>
 </svg></div>
 <div class="quote"><span class="quote-icon" aria-hidden="true">✧</span><div><div class="step">Günün sözü</div><p id="quote"></p></div></div>
+<div class="together" id="together" hidden><span class="quote-icon" aria-hidden="true">♡</span><div class="together-text"><div class="step">Birlikte</div><p id="togetherCount"></p><p class="creative-small" id="togetherNext"></p></div><button type="button" class="quiz-back" id="togetherEdit">Düzenle</button></div>
+<form id="togetherForm" class="together-form" hidden><label for="togetherDay">Birlikte olduğunuz ilk gün</label><input id="togetherDay" type="date" min="1950-01-01" required><div class="extra-actions"><button class="action" id="togetherSave">Kaydet</button><button type="button" class="quiz-back" id="togetherCancel">Vazgeç</button><button type="button" class="quiz-back" id="togetherClear" hidden>Sayacı kaldır</button></div><p class="creative-small" id="togetherStatus" role="status"></p></form>
 <section class="daily-flow" id="dailyFlow" aria-labelledby="flowTitle">
 <div class="sectionline"><h2 id="flowTitle">Günlük akışımız</h2><div class="progress"><span id="progressText">0 / 7 görev</span><span class="dots" id="dots" aria-hidden="true"></span></div></div>
 <ol class="task-track" id="taskTrack" aria-label="Günlük görevler"></ol>
@@ -206,13 +218,17 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
   <section class="card extras-card"><div class="step">✦ Quizden randevuya</div><h3>Birlikte yapalım</h3><p class="muted">Quizde aynı etkinliği seçtiğiniz günlerde Yanıtlarımız’dan buraya bir fikir ekleyin.</p><div id="planList" class="extra-list"></div></section>
   <section class="card extras-card"><div class="step">✎ İki el, bir çizim</div><h3>Çizimi tamamla</h3><p class="muted">Birkaç çizgiyle başla, gerisini partnerine bırak.</p><button type="button" id="startRelay" class="action">Yeni çizim başlat</button><p id="relayStatus" class="creative-small" role="status"></p><div id="relayList" class="extra-list relay-list"></div></section>
  </div>
- <section class="card extras-card backup-info" id="accountCard" hidden><div class="step">♡ Hesap ve bildirimler</div><h3>Bu cihaz</h3>
+ <section class="card extras-card backup-info" id="accountCard" hidden><div class="step">♡ Profilim</div><h3 id="profileTitle" tabindex="-1">Profil ve bildirimler</h3>
   <p class="muted" id="accountInfo"></p>
+  <form id="profileForm" class="profile-form"><label>Adın<input id="profileName" type="text" maxlength="40" autocomplete="given-name" placeholder="Partnerinin seni gördüğü ad"></label><label>Doğum tarihin<input id="profileBirthday" type="date" min="1900-01-01"></label><button class="action" id="profileSave">Profili kaydet</button></form>
+  <p class="creative-small" id="partnerInfo"></p>
   <div class="account-row"><div><strong>Bildirimler</strong><p class="creative-small" id="pushInfo"></p></div><button type="button" class="quiz-back" id="pushToggle">Bildirimleri aç</button></div>
   <div class="account-row"><div><strong>Akşam hatırlatması</strong><p class="creative-small" id="remindInfo"></p></div><button type="button" class="quiz-back" id="remindToggle">Kapat</button></div>
   <div class="account-row" id="installRow" hidden><div><strong>Ana ekrana ekle</strong><p class="creative-small" id="installInfo"></p></div><button type="button" class="quiz-back" id="installButton" hidden>Uygulamayı yükle</button></div>
+  <details class="polaroid-tools"><summary>E-postayı değiştir</summary><form id="emailForm"><label>Yeni e-posta<input id="newEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required></label><button class="action">E-postayı güncelle</button></form></details>
   <details class="polaroid-tools"><summary>Şifreyi değiştir</summary><form id="passwordForm"><label>Yeni şifre<input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><button class="action">Şifreyi güncelle</button></form></details>
   <p class="creative-small" id="accountStatus" role="status"></p>
+  <div class="account-row"><div><strong>Oturum</strong><p class="creative-small">Bu cihazdaki oturumu kapatır; günlüğünüz hesabında durur.</p></div><button type="button" class="quiz-back" id="profileSignOut">Çıkış yap</button></div>
  </section>
  <section class="card extras-card backup-info"><div class="step">♡ Anılar yanınızda</div><h3>Yedekle ve geri yükle</h3><p class="muted">Günlüğü fotoğrafları, çizimleri ve anılarıyla tek dosyaya kaydet. Yedeği geri yüklerken mevcut kayıtlar korunur.</p><div class="extra-actions"><button type="button" id="exportJournal" class="quiz-back">Yedeği indir</button><button type="button" id="importJournal" class="quiz-back">Yedekten ekle</button><input id="journalFile" class="sr" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true"></div><p class="creative-small" id="backupStatus" role="status"></p></section>
 </section>
@@ -556,7 +572,29 @@ const normalSession=data=>data?.access_token&&data.refresh_token&&data.user?.id?
 function readSession(){try{return normalSession(JSON.parse(localStorage.getItem(sessionKey)||'null'))}catch{return null}}
 function writeSession(value){try{if(value)localStorage.setItem(sessionKey,JSON.stringify(value));else localStorage.removeItem(sessionKey)}catch{}}
 const stash={get(name){try{return sessionStorage.getItem(name)||''}catch{return ''}},set(name,value){try{if(value)sessionStorage.setItem(name,value);else sessionStorage.removeItem(name)}catch{}}};
-let session=hosted?null:readSession();
+// Coming back from the link in a password mail: the address carries a short-lived sign-in.
+const resetKey='ikimize-ait-yeni-sifre';
+const liveSite=!hosted&&/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname);
+let arriving=false;
+if(!hosted&&/(^|[#&])(type=recovery|error_code=)/.test(location.hash)){
+ const link=new URLSearchParams(location.hash.slice(1));
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(link.get('type')==='recovery'&&link.get('access_token')&&link.get('refresh_token')){
+  arriving=true;
+  (async()=>{
+   try{
+    const user=await authCall('user',undefined,link.get('access_token'),'GET');
+    const next=normalSession({access_token:link.get('access_token'),refresh_token:link.get('refresh_token'),expires_in:link.get('expires_in'),user});
+    if(!next)throw Error();
+    writeSession(next);
+    stash.set(resetKey,'1');
+    stash.set(demoChoiceKey,'');
+   }catch{stash.set(noticeKey,'Sıfırlama bağlantısı geçersiz ya da süresi dolmuş. “Şifremi unuttum” ile yenisini iste.')}
+   location.reload();
+  })();
+ }else if(link.get('error_code'))stash.set(noticeKey,'Sıfırlama bağlantısı geçersiz ya da süresi dolmuş. “Şifremi unuttum” ile yenisini iste.');
+}
+let session=hosted||arriving?null:readSession();
 const invitedByLink=/^#davet=([A-Za-z0-9-]{12,20})$/.exec(location.hash)?.[1]||'';
 if(invitedByLink&&!hosted){stash.set(inviteKey,invitedByLink);try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
 let pendingInvite=hosted?'':(invitedByLink||stash.get(inviteKey));
@@ -567,7 +605,7 @@ const sentBlobs=new WeakSet();
 let cloudRev=0,pulling=false,pullAgain=false,cloudStatus=null,entering=false,refreshing=null;
 try{if(cloudMode)cloudRev=Number(localStorage.getItem('ikimize-ait-rev-'+cloudTag))||0}catch{}
 function noteRev(rev){cloudRev=rev;try{localStorage.setItem('ikimize-ait-rev-'+cloudTag,String(rev))}catch{}}
-const authMessages={invalid_credentials:'E-posta ya da şifre hatalı.',user_already_exists:'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.',email_exists:'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.',weak_password:'Şifre çok zayıf. En az 8 karakterli, tahmini zor bir şifre seç.',email_address_invalid:'E-posta adresi geçersiz görünüyor.',signup_disabled:'Şu an yeni kayıt alınmıyor.',over_request_rate_limit:'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',over_email_send_rate_limit:'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',email_not_confirmed:'Bu hesabın e-postası henüz doğrulanmamış.',same_password:'Yeni şifre eskisiyle aynı olamaz.',reauthentication_needed:'Güvenlik için çıkış yapıp tekrar giriş yap, sonra yeniden dene.'};
+const authMessages={invalid_credentials:'E-posta ya da şifre hatalı.',user_already_exists:'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.',email_exists:'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.',weak_password:'Şifre çok zayıf. En az 8 karakterli, tahmini zor bir şifre seç.',email_address_invalid:'E-posta adresi geçersiz görünüyor.',signup_disabled:'Şu an yeni kayıt alınmıyor.',over_request_rate_limit:'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',over_email_send_rate_limit:'Kısa sürede çok fazla posta istendi. Bir saat kadar sonra tekrar dene.',email_address_not_authorized:'Sıfırlama postası şu an bu adrese gönderilemiyor. Günlüğü kuran kişiye haber ver.',otp_expired:'Bağlantının süresi dolmuş. Yeniden iste.',email_not_confirmed:'Bu hesabın e-postası henüz doğrulanmamış.',same_password:'Yeni şifre eskisiyle aynı olamaz.',reauthentication_needed:'Güvenlik için çıkış yapıp tekrar giriş yap, sonra yeniden dene.'};
 async function authCall(path,body,bearer,method='POST'){
  let response;
  try{response=await fetch(cloud.url+'/auth/v1/'+path,{method,headers:{'Content-Type':'application/json',apikey:cloud.key,...(bearer?{Authorization:'Bearer '+bearer}:{})},body:JSON.stringify(body)})}
@@ -611,11 +649,50 @@ async function rpc(name,args={},retry=true){
  if(!response.ok)throw Object.assign(Error(data?.code==='P0001'&&data.message?data.message:'Sunucu isteği tamamlayamadı. Tekrar dene.'),{api:true});
  return data;
 }
+// Pictures live in file storage (bucket ia-media, one folder per journal). The record
+// only says where; older records that still carry the picture inside are moved over.
+const blobExt={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+const storeBase=()=>cloud.url+'/storage/v1/object/';
+async function storePut(blob){
+ const ext=blobExt[blob?.type],space=cloudStatus?.space;
+ if(!ext||!/^[0-9a-f-]{36}$/.test(space||''))return null;
+ const path=space+'/'+newId()+'.'+ext;
+ try{
+  const response=await fetch(storeBase()+'ia-media/'+path,{method:'POST',headers:{apikey:cloud.key,Authorization:'Bearer '+await freshToken(),'Content-Type':blob.type,'x-upsert':'false','cache-control':'max-age=31536000'},body:blob});
+  return response.ok?'store:'+path:null;
+ }catch{return null}
+}
+async function storeGet(path){
+ let response;
+ try{response=await fetch(storeBase()+'authenticated/ia-media/'+path,{headers:{apikey:cloud.key,Authorization:'Bearer '+await freshToken()}})}
+ catch{throw Object.assign(Error('Sunucuya ulaşılamadı. İnternetini kontrol edip tekrar dene.'),{api:true})}
+ if(!response.ok)throw Object.assign(Error('Fotoğraf alınamadı. Tekrar dene.'),{api:true});
+ const kind=Object.keys(blobExt).find(type=>path.endsWith('.'+blobExt[type]));
+ const blob=await response.blob();
+ return blob.type===kind?blob:new Blob([blob],{type:kind});
+}
+async function cloudBlob(id){
+ const value=await rpc('ia_blob',{p_id:id});
+ return typeof value==='string'&&value.startsWith('store:')?storeGet(value.slice(6)):decodeBackupPhoto(value);
+}
+let movedOld=false;
+async function moveOldPictures(){
+ if(movedOld||!cloudStatus?.space)return;
+ movedOld=true;
+ try{
+  for(const id of await rpc('ia_blobs_inrow')){
+   const blob=media.get(id)?.blob||decodeBackupPhoto(await rpc('ia_blob',{p_id:id}));
+   const stored=await storePut(blob);
+   if(!stored)break;
+   await rpc('ia_blob_move',{p_id:id,p_path:stored.slice(6)});
+  }
+ }catch{}
+}
 async function fromCloud(remote,known){
  const record={...remote.data};
  if(remote.hasBlob){
   const cached=media.get(remote.id);
-  record.blob=known||(cached?.blob&&cached.blobRev===remote.blobRev?cached.blob:decodeBackupPhoto(await rpc('ia_blob',{p_id:remote.id})));
+  record.blob=known||(cached?.blob&&cached.blobRev===remote.blobRev?cached.blob:await cloudBlob(remote.id));
   record.blobRev=remote.blobRev;
   sentBlobs.add(record.blob);
  }
@@ -624,7 +701,11 @@ async function fromCloud(remote,known){
 async function cloudPut(item,keep=false,retried=false){
  const {blob,blobRev,sealed,...data}=item;
  const send=!!blob&&!sentBlobs.has(blob);
- const result=await rpc('ia_put',{p_record:data,p_blob:send?(await recordToBackup({blob})).blob:null,p_keep:keep});
+ const stored=send?await storePut(blob):null;
+ let result;
+ if(stored)try{result=await rpc('ia_put',{p_record:data,p_blob:stored,p_keep:keep})}catch{}
+ // file storage did not take it: the picture travels inside the record, as before
+ if(!result)result=await rpc('ia_put',{p_record:data,p_blob:send?(await recordToBackup({blob})).blob:null,p_keep:keep});
  const remote=result.record;
  if(result.stored&&remote.rev===cloudRev+1)noteRev(remote.rev);
  if(blob&&result.stored&&!send&&!remote.hasBlob&&!remote.data.sealed&&!retried){sentBlobs.delete(blob);return cloudPut(item,keep,true)}
@@ -879,6 +960,46 @@ async function refreshBank(){
   }
  }catch{}
  finally{bankBusy=false}
+}
+// the day they count from: 'YYYY-MM-DD' or ''
+const sinceKey='ikimize-ait-ilk-gun';
+let since='',sinceLoaded=false;
+const dayNumber=day=>{const [y,m,d]=day.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/86400000)};
+// the anniversary inside a given year; 29 February is kept on 28 February in short years
+const anniversary=(year,start)=>{const [,m,d]=start.split('-').map(Number);return Math.round(Date.UTC(year,m-1,Math.min(d,new Date(Date.UTC(year,m,0)).getUTCDate()))/86400000)};
+function togetherInfo(start,now){
+ const days=dayNumber(now)-dayNumber(start),startYear=Number(start.slice(0,4));
+ let year=Number(now.slice(0,4));
+ if(anniversary(year,start)<dayNumber(now))year++;
+ if(year===startYear)year++;
+ const hundred=(Math.floor(days/100)+1)*100;
+ return {days,years:year-startYear,yearIn:anniversary(year,start)-dayNumber(now),hundred,hundredIn:hundred-days,hundredToday:days>0&&days%100===0};
+}
+const longDay=day=>new Date(day+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+function renderTogether(){
+ if(!$('togetherForm').hidden)return;
+ if(demo&&!sinceLoaded){sinceLoaded=true;try{const saved=localStorage.getItem(sinceKey)||'';if(dayIsValid(saved))since=saved}catch{}}
+ const known=dayIsValid(since)&&since<=today;
+ $('together').hidden=false;
+ $('togetherEdit').textContent=known?'Düzenle':'Tarihi ekle';
+ if(!known){
+  $('together').classList.remove('party');
+  $('togetherCount').textContent='Kaç gündür birliktesiniz?';
+  $('togetherNext').textContent='İlk gününüzü ekleyin; günleri, yıl dönümünü ve yuvarlak günleri birlikte sayalım.';
+  return;
+ }
+ const info=togetherInfo(since,today);
+ const party=info.yearIn===0||info.hundredToday;
+ $('together').classList.toggle('party',party);
+ $('togetherCount').textContent=info.days===0?'Bugün ilk gününüz ♡':info.days+' gündür birliktesiniz ♡';
+ $('togetherNext').textContent=info.yearIn===0?'Bugün '+info.years+'. yıl dönümünüz. İyi ki ♡':info.hundredToday?'Bugün birlikte '+info.days+'. gününüz. '+info.years+'. yıl dönümüne '+info.yearIn+' gün.':longDay(since)+'’den beri · '+info.years+'. yıl dönümüne '+info.yearIn+' gün · '+info.hundred+'. güne '+info.hundredIn+' gün';
+}
+let profileBusy=false;
+const birthdayIn=(day,now)=>{let year=Number(now.slice(0,4));if(anniversary(year,day)<dayNumber(now))year++;return anniversary(year,day)-dayNumber(now)};
+function closeTogetherForm(){$('togetherForm').hidden=true;$('togetherStatus').textContent='';renderTogether()}
+async function saveSince(value){
+ if(cloudMode){const status=await rpc('ia_set_since',{p_day:value});since=status.since||'';if(cloudStatus)cloudStatus.since=status.since}
+ else{since=value;try{if(value)localStorage.setItem(sinceKey,value);else localStorage.removeItem(sinceKey)}catch{}}
 }
 const quoteFor=day=>bankText(planOf(day)?.[0],'quote')??byDay(quotes,day);
 const questionFor=day=>bankText(planOf(day)?.[1],'question')??byDay(questions,day);
@@ -1203,7 +1324,8 @@ $('responseDay').onchange=renderResponses;
 function render(sync=false){const mine=rows.find(r=>r.day===today&&r.mine)||{};const other=rows.find(r=>r.day===today&&!r.mine)||{};if(sync){$('answer').value=mine.answer||'';$('note').value=mine.note||'';$('song').value=mine.song||''}
  $('dateLabel').textContent=format(today);$('question').textContent='“'+questionFor(today)+'”';
  const completed=jointDays();renderSky(completed);
- $('quote').textContent='“'+quoteFor(today)+'”';$('streak').textContent='✦ '+streak(completed)+' günlük seri';
+ $('quote').textContent='“'+quoteFor(today)+'”';
+ renderTogether();$('streak').textContent='✦ '+streak(completed)+' günlük seri';
  renderQuiz(mine,other);
  document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mood===moodCode(mine.mood))));
  $('partnerMood').textContent=other.mood?'Partnerin bugün: '+moodName(other.mood):'♡ Partnerin henüz ruh halini paylaşmadı.';
@@ -1385,6 +1507,7 @@ async function fetchData(body){
   if(isPerson(data.person))role=data.person;
   if(data.days&&typeof data.days==='object'&&!Array.isArray(data.days)){plans=data.days;plansLoaded=true}
   if(Number.isInteger(data.bank)&&data.bank>bank.rev)refreshBank();
+  if('since' in data)since=dayIsValid(data.since)?data.since:'';
   return data;
  }
  const options=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'};
@@ -1402,7 +1525,7 @@ function renderBanner(){
  if(cloudMode){
   renderAccount();
   $('cloudBanner').hidden=!ready;
-  $('cloudText').replaceChildren(element('b','Ortak günlük.'),' '+roleName(role)+' olarak bağlısın'+(session.user.email?' ('+session.user.email+')':'')+'. Yazdıkların partnerinle paylaşılır.');
+  $('cloudText').replaceChildren(element('b',cloudStatus?.name||roleName(role)),session.user.email?' · '+session.user.email:'');
   const code=cloudStatus?.invite||'';
   $('inviteBox').hidden=!ready||!code;
   if(code){
@@ -1871,7 +1994,7 @@ function mergeJournal(incoming,current){
  return merged;
 }
 async function exportBackup(){
- const data={type:backupType,version:1,days:plans,journal:restoreJournal(cloudMode?cloudJournal():demoData()),records:await Promise.all([...media.values()].filter(item=>!item.sealed).map(({blobRev,...item})=>recordToBackup(item)))};
+ const data={type:backupType,version:1,days:plans,since,journal:restoreJournal(cloudMode?cloudJournal():demoData()),records:await Promise.all([...media.values()].filter(item=>!item.sealed).map(({blobRev,...item})=>recordToBackup(item)))};
  return new Blob([JSON.stringify(data)],{type:'application/json'});
 }
 async function importBackup(file){
@@ -1889,6 +2012,7 @@ async function importBackup(file){
   for(const [day,plan] of Object.entries(backup.days))if(dayIsValid(day)&&validPlan(plan)&&!planOf(day))plans[day]=plan;
   storePlans();
  }
+ if(demo&&!since&&dayIsValid(backup.since)){since=backup.since;try{localStorage.setItem(sinceKey,since)}catch{}}
  creativeContext='';
  await refresh(true);
  renderAlbum();
@@ -2274,6 +2398,8 @@ $('resetAll').onclick=async()=>{
   storeJournal({});
   plans={};
   storePlans();
+  since='';
+  try{localStorage.removeItem(sinceKey)}catch{}
   dayShift=0;
   try{localStorage.removeItem(shiftKey)}catch{}
   role='self';
@@ -2338,7 +2464,14 @@ async function saveSubscription(subscription){
 async function renderAccount(){
  if(!cloudMode)return;
  $('accountCard').hidden=!ready;
- $('accountInfo').textContent=(session.user.email||'Hesabın')+' · '+roleName(role)+' olarak bağlısın.';
+ $('accountInfo').textContent='E-posta: '+(session.user.email||'—')+' · Günlükteki yerin: '+roleName(role);
+ if(document.activeElement!==$('profileName')&&document.activeElement!==$('profileBirthday')&&!profileBusy){
+  $('profileName').value=cloudStatus?.name||'';
+  $('profileBirthday').value=cloudStatus?.birthday||'';
+  $('profileBirthday').max=today||'';
+ }
+ const other=cloudStatus?.partner;
+ $('partnerInfo').textContent=!other?'':'Partnerin: '+(other.name||'adını henüz yazmadı')+(dayIsValid(other.birthday)&&today?' · doğum günü '+new Date(other.birthday+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+(birthdayIn(other.birthday,today)===0?' (bugün 🎂)':' ('+birthdayIn(other.birthday,today)+' gün kaldı)'):' · doğum gününü henüz yazmadı')+'. Doğum günü yaklaşınca ikinize de haber veririz.';
  const needsInstall=isApple&&!installed();
  $('installRow').hidden=!(needsInstall||installPrompt);
  $('installInfo').textContent=needsInstall?'Safari’de Paylaş düğmesine dokun ve “Ana Ekrana Ekle”yi seç. Sonra günlüğü ana ekrandaki simgeden açıp orada bir kez giriş yap.':'Günlüğü kendi penceresinde, bir uygulama gibi aç.';
@@ -2434,10 +2567,19 @@ function showGate(mode,message=''){
  $('gate').hidden=false;
  $('authForm').hidden=mode!=='auth';
  $('joinBox').hidden=mode!=='join';
- $('tryDemo').hidden=mode!=='auth';
- if(mode==='auth'){
+ $('recoverForm').hidden=mode!=='recover';
+ $('resetForm').hidden=mode!=='reset';
+ $('tryDemo').hidden=mode!=='auth'||liveSite;
+ $('authForgot').hidden=registering;
+ if(mode==='recover'){
+  $('gateTitle').textContent='Şifreni sıfırla';
+  $('gateHint').textContent='Kayıt olduğun e-postayı yaz; sana yeni şifre belirleyeceğin bir bağlantı gönderelim.';
+ }else if(mode==='reset'){
+  $('gateTitle').textContent='Yeni şifreni belirle';
+  $('gateHint').textContent='Bağlantı doğrulandı'+(session?.user.email?' ('+session.user.email+')':'')+'. En az 8 karakterli yeni bir şifre seç.';
+ }else if(mode==='auth'){
   $('gateTitle').textContent=registering?'Hesap oluştur':'Günlüğüne giriş yap';
-  $('gateHint').textContent=pendingInvite?'Bir günlüğe davet edildin. '+(registering?'Kayıt olunca':'Giriş yapınca')+' doğrudan o günlüğe katılacaksın.':registering?'E-postan yalnızca giriş için kullanılır; doğrulama postası gönderilmez. Şifreni unutursan e-postayla sıfırlanamaz, iyi sakla.':'İki kişilik günlüğünüz her cihazda sizi bekler.';
+  $('gateHint').textContent=pendingInvite?'Bir günlüğe davet edildin. '+(registering?'Kayıt olunca':'Giriş yapınca')+' doğrudan o günlüğe katılacaksın.':registering?'E-postanı doğru yazdığından emin ol: doğrulama postası gönderilmez, ama şifreni unutursan sıfırlama bağlantısı bu adrese gelir.':'İki kişilik günlüğünüz her cihazda sizi bekler.';
   $('authSubmit').textContent=registering?'Kayıt ol':'Giriş yap';
   $('authToggle').textContent=registering?'Zaten hesabın var mı? Giriş yap':'Hesabın yok mu? Kayıt ol';
   $('authPassword').autocomplete=registering?'new-password':'current-password';
@@ -2460,6 +2602,7 @@ function setGateBusy(busy){
 }
 async function enterCloud(){
  if(entering)return;
+ if(stash.get(resetKey)){if($('resetForm').hidden){showGate('reset');$('resetPassword').focus()}return}
  entering=true;
  try{
   let status=await rpc('ia_status');
@@ -2474,7 +2617,7 @@ async function enterCloud(){
   hideGate();
   error('');
   await refresh(true);
-  cloudPull();
+  Promise.resolve(cloudPull()).then(moveOldPictures,()=>{});
   keepPushFresh();
  }catch(e){error(e.message)}
  finally{entering=false}
@@ -2487,6 +2630,28 @@ async function signOut(){
  try{localStorage.removeItem('ikimize-ait-rev-'+cloudTag)}catch{}
  endSession('');
 }
+$('togetherEdit').onclick=()=>{
+ $('togetherDay').max=today;
+ $('togetherDay').value=dayIsValid(since)?since:'';
+ $('togetherClear').hidden=!since;
+ $('togetherStatus').textContent='';
+ $('together').hidden=true;
+ $('togetherForm').hidden=false;
+ $('togetherDay').focus();
+};
+$('togetherCancel').onclick=closeTogetherForm;
+$('togetherClear').onclick=async()=>{
+ try{await saveSince('');closeTogetherForm()}catch(e){$('togetherStatus').textContent=e.message}
+};
+$('togetherForm').onsubmit=async event=>{
+ event.preventDefault();
+ const value=$('togetherDay').value;
+ if(!dayIsValid(value)||value>today){$('togetherStatus').textContent='Bugünden ileri olmayan bir gün seç.';return}
+ $('togetherSave').disabled=true;
+ try{await saveSince(value);closeTogetherForm()}
+ catch(e){$('togetherStatus').textContent=e.message}
+ finally{$('togetherSave').disabled=false}
+};
 $('authToggle').onclick=()=>{registering=!registering;showGate('auth')};
 $('authForm').onsubmit=async event=>{
  event.preventDefault();
@@ -2518,7 +2683,67 @@ $('joinForm').onsubmit=async event=>{
  try{await rpc('ia_join',{p_code:$('joinCode').value});location.reload()}
  catch(e){$('gateStatus').textContent=e.message;setGateBusy(false)}
 };
-$('gateSignOut').onclick=$('signOut').onclick=()=>signOut();
+$('gateSignOut').onclick=$('signOut').onclick=$('profileSignOut').onclick=()=>signOut();
+$('profileOpen').onclick=()=>{$('togetherTab').click();$('accountCard').scrollIntoView({block:'start'});$('profileTitle').focus({preventScroll:true})};
+$('profileForm').onsubmit=async event=>{
+ event.preventDefault();
+ const birthday=$('profileBirthday').value;
+ if(birthday&&(!dayIsValid(birthday)||birthday>today)){$('accountStatus').textContent='Doğum tarihi bugünden ileri olamaz.';return}
+ profileBusy=true;
+ $('profileSave').disabled=true;
+ $('accountStatus').textContent='';
+ try{
+  const status=await rpc('ia_profile_set',{p_name:$('profileName').value,p_birthday:birthday});
+  cloudStatus={...cloudStatus,...status};
+  $('accountStatus').textContent='Profilin kaydedildi.';
+ }catch(e){$('accountStatus').textContent=e.message}
+ finally{profileBusy=false;$('profileSave').disabled=false;renderBanner()}
+};
+$('authForgot').onclick=()=>{$('recoverEmail').value=$('authEmail').value.trim();showGate('recover');$('recoverEmail').focus()};
+$('recoverBack').onclick=()=>showGate('auth');
+$('recoverForm').onsubmit=async event=>{
+ event.preventDefault();
+ if(gateBusy)return;
+ setGateBusy(true);
+ $('gateStatus').textContent='';
+ try{
+  await authCall('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:$('recoverEmail').value.trim()});
+  $('authEmail').value=$('recoverEmail').value.trim();
+  showGate('auth','Bu adresle bir hesap varsa sıfırlama bağlantısı yola çıktı. Gelen kutuna (ve spam klasörüne) bak; bağlantıyı bu cihazda aç.');
+ }catch(e){$('gateStatus').textContent=e.message}
+ finally{setGateBusy(false)}
+};
+$('resetForm').onsubmit=async event=>{
+ event.preventDefault();
+ if(gateBusy)return;
+ setGateBusy(true);
+ $('gateStatus').textContent='';
+ try{
+  await authCall('user',{password:$('resetPassword').value},await freshToken(),'PUT');
+  $('resetPassword').value='';
+  stash.set(resetKey,'');
+  setGateBusy(false);
+  await enterCloud();
+ }catch(e){$('gateStatus').textContent=e.code==='same_password'?'Bu zaten şimdiki şifren. Başka bir şifre seç.':e.message;setGateBusy(false)}
+};
+$('emailForm').onsubmit=async event=>{
+ event.preventDefault();
+ const button=$('emailForm').querySelector('button'),email=$('newEmail').value.trim();
+ button.disabled=true;
+ $('accountStatus').textContent='';
+ try{
+  const data=await authCall('user',{email},await freshToken(),'PUT');
+  if(String(data?.email||'').toLowerCase()===email.toLowerCase()){
+   const stored=readSession();
+   if(stored&&stored.user.id===session.user.id){stored.user.email=data.email;writeSession(stored)}
+   session.user.email=data.email;
+   $('newEmail').value='';
+   renderAccount();
+   $('accountStatus').textContent='E-postan güncellendi. Bundan sonra bu adresle giriş yap.';
+  }else $('accountStatus').textContent='Yeni adrese bir onay postası gönderildi. Postadaki bağlantıyı açınca e-postan değişir.';
+ }catch(e){$('accountStatus').textContent=e.message}
+ finally{button.disabled=false}
+};
 $('tryDemo').onclick=()=>{stash.set(demoChoiceKey,'1');hideGate()};
 $('openGate').onclick=()=>{registering=false;showGate('auth');$('gateTitle').focus()};
 async function copyText(text,done){
@@ -2532,7 +2757,7 @@ if(!cloudMode&&!hosted){
  const notice=stash.get(noticeKey);
  stash.set(noticeKey,'');
  const onTheWeb=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname);
- if(pendingInvite||notice||(onTheWeb&&!stash.get(demoChoiceKey))){registering=!!pendingInvite;showGate('auth',notice)}
+ if(pendingInvite||notice||liveSite||(onTheWeb&&!stash.get(demoChoiceKey))){registering=!!pendingInvite;showGate('auth',notice)}
 }
 render();controls();refresh(true);loadMedia();
 $('startupNotice').hidden=true;
