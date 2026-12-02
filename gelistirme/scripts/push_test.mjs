@@ -98,13 +98,13 @@ check('browser pre-flight allowed',pre.status===204&&pre.headers.get('Access-Con
 [s,j]=await ask({action:'notify',kind:'flow'},A);
 check('Tilki finishing notifies Tavşan\'s device',s===200&&j.sent===1&&j.devices===2,JSON.stringify(j));
 const got=received[0]||{};
-check('the phone can decrypt it and reads the right words',got.message?.body==='Partnerin bugünün sayfasını tamamladı. Sıra sende ♡'&&got.message?.title==='İkimize Ait'&&got.message?.tag==='flow',JSON.stringify(got));
+check('the phone can decrypt it and reads the right words',got.message?.body==='Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'&&got.message?.title==='İkimize Ait'&&got.message?.tag==='flow',JSON.stringify(got));
 check('the sender proves itself with the published key',got.signed===true&&got.key===publicKey&&got.claims?.aud==='http://127.0.0.1:8799'&&got.claims?.sub.startsWith('mailto:')&&got.claims.exp-Date.now()/1000<24*3600&&got.claims.exp>Date.now()/1000,JSON.stringify(got.claims));
 check('standard push headers present',got.headers?.['content-encoding']==='aes128gcm'&&got.headers?.ttl==='86400');
 const left=await fetch('http://127.0.0.1:8787/__sql',{method:'POST',body:"do $$ begin if (select count(*) from public.ia_push)<>1 then raise exception 'expected 1'; end if; end $$"});
 check('a device that reports "gone" is forgotten',(await left.json()).ok===true);
 [s,j]=await ask({action:'notify',kind:'flow'},A); check('same kind again today sends nothing',j.sent===0&&j.why==='already-today',JSON.stringify(j));
-[s,j]=await ask({action:'notify',kind:'note'},A); check('a different kind still goes out',j.sent===1&&received[1]?.message.body==='Partnerin sana küçük bir not bıraktı ♡',JSON.stringify(j));
+[s,j]=await ask({action:'notify',kind:'note'},A); check('a different kind still goes out',j.sent===1&&received[1]?.message.body==='Sevgilin sana küçük bir not bıraktı ♡',JSON.stringify(j));
 [s,j]=await ask({action:'notify',kind:'flow'},B); check('Tavşan finishing with no Tilki device: nothing to send',j.sent===0&&j.why==='no-device',JSON.stringify(j));
 // ---- evening reminder
 await sql("insert into public.ia_config(key,value) values ('cron','{\"secret\":\"deneme-zamanlayici-sirri\"}') on conflict (key) do update set value=excluded.value");
@@ -128,7 +128,7 @@ const finish=async token=>{const who=(await post('/rest/v1/rpc/ia_status',{},tok
 await finish(A);
 received.length=0;
 [s,j]=await round('deneme-zamanlayici-sirri');
-check('the reminder mentions that the partner has finished',j.sent===1&&received[0]?.message.body==='Partnerin bugünün sayfasını tamamladı; seninki seni bekliyor ♡',JSON.stringify([j,received[0]?.message]));
+check('the reminder mentions that the partner has finished',j.sent===1&&received[0]?.message.body==='Sevgilin bugünün sayfasını tamamladı; seninki seni bekliyor ♡',JSON.stringify([j,received[0]?.message]));
 await sql("delete from public.ia_notified where kind='remind'");
 await finish(B);
 [s,j]=await round('deneme-zamanlayici-sirri'); check('a finished page gets no reminder (the song is optional)',j.people===0,JSON.stringify(j));

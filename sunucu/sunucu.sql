@@ -556,19 +556,25 @@ begin
   select * into m from public.ia_members where user_id = p_user;
   if not found then return jsonb_build_object('send', false, 'why', 'no-journal'); end if;
   body := case p_kind
-    when 'flow' then 'Partnerin bugünün sayfasını tamamladı. Sıra sende ♡'
-    when 'note' then 'Partnerin sana küçük bir not bıraktı ♡'
-    when 'capsule' then 'Partnerin senin için bir zaman kapsülü kapattı ✉'
-    when 'relay' then 'Partnerin bir çizime başladı; tamamlamak sende ✎'
+    when 'flow' then 'Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'
+    when 'note' then 'Sevgilin sana küçük bir not bıraktı ♡'
+    when 'capsule' then 'Sevgilin senin için bir zaman kapsülü kapattı ✉'
+    when 'relay' then 'Sevgilin bir çizime başladı; tamamlamak sende ✎'
     when 'relayDone' then 'Ortak çiziminiz tamamlandı ♡'
-    when 'song' then 'Partnerin bugünün şarkısını paylaştı ♪'
-    when 'nudge' then 'Partnerin seni bekliyor ♡ Bugünün sayfasını birlikte dolduralım.'
+    when 'song' then 'Sevgilin bugünün şarkısını paylaştı ♪'
+    when 'nudge' then 'Sevgilin seni bekliyor ♡ Bugünün sayfasını birlikte dolduralım.'
   end;
+  -- love:<n> — one of the ready little messages, sent at a tap (one per half hour)
+  if p_kind ~ '^love:([1-9]|10)$' then
+    tag := 'love';
+    body := 'Sevgilin: ' || (array['Seni çok seviyorum ❤️','Seni çok özlüyorum 🥺','Aklımdasın ♡','Sana sarılmak istiyorum 🤗','Sana bir öpücük gönderdim 😘',
+                                  'Seni düşünüyorum 💭','Seninle gurur duyuyorum ✨','Günaydın sevgilim ☀️','İyi geceler sevgilim 🌙','Her şey yolunda mı? Buradayım 🫶'])[substr(p_kind, 6)::int];
+  end if;
   -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
   parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');
   if parts is not null and parts[2] in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗') then
     tag := 'react';
-    body := 'Partnerin ' || case parts[1] when 'answer' then 'cevabına' when 'note' then 'notuna' when 'photo' then 'fotoğrafına'
+    body := 'Sevgilin ' || case parts[1] when 'answer' then 'cevabına' when 'note' then 'notuna' when 'photo' then 'fotoğrafına'
                                        when 'sketch' then 'çizimine' else 'şarkına' end || ' ' || parts[2] || ' bıraktı';
   end if;
   if body is null then return jsonb_build_object('send', false, 'why', 'unknown-kind'); end if;
@@ -577,6 +583,8 @@ begin
   -- a note or an envelope rings every time (one per ten minutes, so fixing a typo stays quiet); a nudge once an hour
   if p_kind in ('note', 'capsule') then
     once := p_kind || ':' || to_char(now() at time zone 'Europe/Istanbul', 'HH24') || ':' || (extract(minute from now())::int / 10);
+  elsif tag = 'love' then
+    once := 'love:' || to_char(now() at time zone 'Europe/Istanbul', 'HH24') || ':' || (extract(minute from now())::int / 30);
   elsif p_kind = 'nudge' then
     once := p_kind || ':' || to_char(now() at time zone 'Europe/Istanbul', 'HH24');
   end if;
@@ -635,7 +643,7 @@ begin
     continue when not fresh;
     partner_done := public.ia_page_done(m.space_id, case m.person when 'self' then 'partner' else 'self' end, d);
     plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'remind', 'targets', targets,
-      'body', case when partner_done then 'Partnerin bugünün sayfasını tamamladı; seninki seni bekliyor ♡'
+      'body', case when partner_done then 'Sevgilin bugünün sayfasını tamamladı; seninki seni bekliyor ♡'
                    else 'Bugünün sayfası seni bekliyor ♡' end);
   end loop;
   return plans;
@@ -819,9 +827,9 @@ begin
              from public.ia_members b join public.ia_members o on o.space_id = b.space_id and o.user_id <> b.user_id
             where b.birthday is not null loop
     body := case public.ia_next_day(m.birthday, d) - d
-              when 0 then 'Bugün partnerinin doğum günü 🎂'
-              when 1 then 'Yarın partnerinin doğum günü 🎁'
-              when 7 then 'Partnerinin doğum gününe bir hafta kaldı 🎁' end;
+              when 0 then 'Bugün sevgilinin doğum günü 🎂'
+              when 1 then 'Yarın sevgilinin doğum günü 🎁'
+              when 7 then 'Sevgilinin doğum gününe bir hafta kaldı 🎁' end;
     continue when body is null;
     select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
       into targets from public.ia_push where user_id = m.other;
@@ -989,7 +997,7 @@ begin
     get diagnostics fresh = row_count;
     continue when not fresh;
     body := case when public.ia_page_done(m.space_id, case m.person when 'self' then 'partner' else 'self' end, d)
-                 then 'Partnerin bugünün sayfasını tamamladı; seninki seni bekliyor ♡'
+                 then 'Sevgilin bugünün sayfasını tamamladı; seninki seni bekliyor ♡'
                  else 'Bugünün sayfası seni bekliyor ♡' end;
     insert into public.ia_inbox(user_id, kind, body) values (m.user_id, 'remind', body);
     select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
@@ -1033,9 +1041,9 @@ begin
              from public.ia_members b join public.ia_members o on o.space_id = b.space_id and o.user_id <> b.user_id
             where b.birthday is not null loop
     body := case public.ia_next_day(m.birthday, d) - d
-              when 0 then 'Bugün partnerinin doğum günü 🎂'
-              when 1 then 'Yarın partnerinin doğum günü 🎁'
-              when 7 then 'Partnerinin doğum gününe bir hafta kaldı 🎁' end;
+              when 0 then 'Bugün sevgilinin doğum günü 🎂'
+              when 1 then 'Yarın sevgilinin doğum günü 🎁'
+              when 7 then 'Sevgilinin doğum gününe bir hafta kaldı 🎁' end;
     continue when body is null;
     insert into public.ia_notified(space_id, person, kind, day) values (m.space_id, m.other_person, 'birthday', d)
     on conflict do nothing;
@@ -1055,7 +1063,7 @@ begin
               and coalesce(r.data->>'opened', 'false') <> 'true'
             group by r.space_id, o.user_id, o.person loop
     body := case when m.n > 1 then m.n || ' zaman kapsülünün açılma günü geldi ✉ Bugün açabilirsin.'
-                 else 'Zamanı geldi ✉ Partnerinin kapattığı zaman kapsülü bugün açılabilir.' end;
+                 else 'Zamanı geldi ✉ Sevgilinin kapattığı zaman kapsülü bugün açılabilir.' end;
     insert into public.ia_notified(space_id, person, kind, day) values (m.space_id, m.other_person, 'capsuleDue', d)
     on conflict do nothing;
     get diagnostics fresh = row_count;

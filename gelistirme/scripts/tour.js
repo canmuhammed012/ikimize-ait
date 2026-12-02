@@ -65,9 +65,9 @@ const W=Number(process.argv[3]||390),H=Number(process.argv[4]||844);
     const day=n=>new Date(Date.parse(today+'T12:00:00Z')-n*86400000).toISOString().slice(0,10);
     for(let n=1;n<=5;n++)await cloudPut({id:mediaKey('photo',day(n),'partner'),kind:'photo',day:day(n),person:'partner',caption:'Benim karem '+n,blob:await pic(200+n*25,'Kare '+n)});
   });
-  await sql(`insert into public.ia_inbox(user_id,kind,body,created_at) select id,'capsule','Partnerin senin için bir zaman kapsülü kapattı ✉',now()-interval '3 hours' from auth.users where email='ceren@test.local';
-             insert into public.ia_inbox(user_id,kind,body,created_at) select id,'relay','Partnerin bir çizime başladı; tamamlamak sende ✎',now()-interval '2 hours' from auth.users where email='ceren@test.local';
-             insert into public.ia_inbox(user_id,kind,body,created_at,read_at) select id,'flow','Partnerin bugünün sayfasını tamamladı. Sıra sende ♡',now()-interval '1 day',now() from auth.users where email='ceren@test.local'`);
+  await sql(`insert into public.ia_inbox(user_id,kind,body,created_at) select id,'capsule','Sevgilin senin için bir zaman kapsülü kapattı ✉',now()-interval '3 hours' from auth.users where email='ceren@test.local';
+             insert into public.ia_inbox(user_id,kind,body,created_at) select id,'relay','Sevgilin bir çizime başladı; tamamlamak sende ✎',now()-interval '2 hours' from auth.users where email='ceren@test.local';
+             insert into public.ia_inbox(user_id,kind,body,created_at,read_at) select id,'flow','Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡',now()-interval '1 day',now() from auth.users where email='ceren@test.local'`);
   // today: Yaso is half way through, Ceren has not started
   await A.reload();await inApp(A);
   await A.click('[data-mood="mutlu"]');await A.waitForFunction(()=>completedTasks()[0]&&!saving);

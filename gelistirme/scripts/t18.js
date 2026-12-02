@@ -63,7 +63,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
   // ---------------- the morning it is due, the server sends a notification
   await post('/__sql',"delete from public.ia_notified where kind='capsuleDue'");
   await post('/__sql',"select public.ia_special_plan()");
-  const inbox=await q("select count(*)::int from public.ia_inbox i join auth.users u on u.id=i.user_id where u.email='ceren@test.local' and i.kind='capsuleDue' and i.body='Zamanı geldi ✉ Partnerinin kapattığı zaman kapsülü bugün açılabilir.'");
+  const inbox=await q("select count(*)::int from public.ia_inbox i join auth.users u on u.id=i.user_id where u.email='ceren@test.local' and i.kind='capsuleDue' and i.body='Zamanı geldi ✉ Sevgilinin kapattığı zaman kapsülü bugün açılabilir.'");
   check('the morning it is due, the one it was written for is told (once)',inbox===1,inbox);
   await post('/__sql',"select public.ia_special_plan()");
   check('and only once that day',await q("select count(*)::int from public.ia_inbox i join auth.users u on u.id=i.user_id where u.email='ceren@test.local' and i.kind='capsuleDue'")===1);

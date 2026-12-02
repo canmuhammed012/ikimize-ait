@@ -101,7 +101,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
   await Y.click('#nudgeBtn');await Y.waitForTimeout(500);
   check('one tap sends it, once a day',notified.includes('yaso@test.local nudge')&&await Y.evaluate(()=>document.getElementById('nudgeBtn').disabled&&document.getElementById('nudgeBtn').textContent==='Gönderildi ✓'&&document.getElementById('nudgeText').textContent.startsWith('Dürttün')));
   const body=JSON.parse(await q("select public.ia_push_plan((select m.user_id from public.ia_members m join auth.users u on u.id=m.user_id where u.email='yaso@test.local'),'nudge')::text"));
-  check('the partner reads “Partnerin seni bekliyor ♡ …”, and it opens today’s steps',(body.body==='Partnerin seni bekliyor ♡ Bugünün sayfasını birlikte dolduralım.'||body.why==='already-today')&&await Y.evaluate(()=>inboxRoutes.nudge[1]==='dailyFlow'),JSON.stringify(body));
+  check('the partner reads “Sevgilin seni bekliyor ♡ …”, and it opens today’s steps',(body.body==='Sevgilin seni bekliyor ♡ Bugünün sayfasını birlikte dolduralım.'||body.why==='already-today')&&await Y.evaluate(()=>inboxRoutes.nudge[1]==='dailyFlow'),JSON.stringify(body));
   check('no script errors',errors.length===0,errors.join(' | '));
   await b.close();
   console.log(failures?failures+' FAILURES':'ALL PASSED');

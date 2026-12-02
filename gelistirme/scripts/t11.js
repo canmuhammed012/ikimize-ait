@@ -127,7 +127,7 @@ const PASS='deneme-parola-1';
   check('new notices show as a count on the bell',await B.evaluate(()=>!document.getElementById('bellCount').hidden&&document.getElementById('bellCount').textContent==='2'));
   await B.click('#bell');
   await B.waitForSelector('#inboxList .inbox-item');
-  check('the list shows them newest first, marked new, with when',await B.evaluate(()=>{const rows=[...document.querySelectorAll('#inboxList .inbox-item')];return rows.length===2&&rows[0].textContent.startsWith('Partnerin bugünün sayfasını tamamladı. Sıra sende ♡')&&rows[0].textContent.endsWith('az önce')&&rows.every(r=>r.classList.contains('new'))&&document.getElementById('bell').getAttribute('aria-expanded')==='true'}),await text(B,'inboxList'));
+  check('the list shows them newest first, marked new, with when',await B.evaluate(()=>{const rows=[...document.querySelectorAll('#inboxList .inbox-item')];return rows.length===2&&rows[0].textContent.startsWith('Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡')&&rows[0].textContent.endsWith('az önce')&&rows.every(r=>r.classList.contains('new'))&&document.getElementById('bell').getAttribute('aria-expanded')==='true'}),await text(B,'inboxList'));
   await B.waitForFunction(()=>document.getElementById('bellCount').hidden);
   check('opening the list clears the count',(await q("select count(*)::int from public.ia_inbox where read_at is null"))===0);
   await B.click('#inboxList .inbox-item:nth-child(2)');

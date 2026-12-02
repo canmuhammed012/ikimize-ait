@@ -33,7 +33,7 @@ const post=(p,t)=>fetch('http://127.0.0.1:8787'+p,{method:'POST',body:t});
   await C.waitForFunction(()=>document.querySelectorAll('#waitingList .waiting-item').length>=2,null,{timeout:10000}).catch(()=>{});
   const waiting=await C.evaluate(()=>({shown:!document.getElementById('waiting').hidden,count:document.getElementById('waitingCount').textContent,items:[...document.querySelectorAll('#waitingList .waiting-item strong')].map(x=>x.textContent),above:document.getElementById('waiting').previousElementSibling.classList.contains('quote')&&document.querySelector('#todayPane .quote').previousElementSibling.classList.contains('hero')}));
   check('first screen: hero → word of the day → "Seni bekleyenler"',waiting.shown&&waiting.above,JSON.stringify(waiting));
-  check('it lists the drawing to finish and the answered question',waiting.items.includes('Partnerin bir çizime başladı')&&waiting.items.includes('Partnerin bugünkü soruyu cevapladı')&&(waiting.count===String(waiting.items.length)||waiting.count===''),JSON.stringify(waiting));
+  check('it lists the drawing to finish and the answered question',waiting.items.includes('Sevgilin bir çizime başladı')&&waiting.items.includes('Sevgilin bugünkü soruyu cevapladı')&&(waiting.count===String(waiting.items.length)||waiting.count===''),JSON.stringify(waiting));
   await C.click('#waitingList .waiting-item:has-text("çizime") button');
   check('"Tamamla" opens the drawing right there',await C.evaluate(()=>document.getElementById('relayDialog').open&&relayDraft.mode==='finish'));
   await C.keyboard.press('Escape');

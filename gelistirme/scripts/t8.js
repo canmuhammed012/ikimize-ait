@@ -175,7 +175,7 @@ const PASS='deneme-parola-1';
   await A.waitForFunction(()=>document.querySelector('.finish-hearts')!==null).catch(()=>{});
   for(let i=0;i<40&&pushed.length<3;i++)await new Promise(r=>setTimeout(r,100));
   log('pushes Tavşan received:',JSON.stringify(pushed));
-  check('Tavşan is told about the note, the finished page and the song',pushed.length===3&&pushed[2].body==='Partnerin bugünün şarkısını paylaştı ♪'&&pushed[0].body==='Partnerin sana küçük bir not bıraktı ♡'&&pushed[1].body==='Partnerin bugünün sayfasını tamamladı. Sıra sende ♡'&&pushed[1].title==='İkimize Ait');
+  check('Tavşan is told about the note, the finished page and the song',pushed.length===3&&pushed[2].body==='Sevgilin bugünün şarkısını paylaştı ♪'&&pushed[0].body==='Sevgilin sana küçük bir not bıraktı ♡'&&pushed[1].body==='Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'&&pushed[1].title==='İkimize Ait');
   await sync(B);
   const bView=await B.evaluate(()=>({rows:rows.map(r=>[r.mine,r.mood,r.answer,r.hasAnswer,r.choice,r.note]),media:[...media.keys()].sort(),album:document.getElementById('albumCount').textContent}));
   check('B sees A mood+note, answer and quiz locked',bView.rows.length===1&&bView.rows[0][1]==='mutlu'&&bView.rows[0][2]===''&&bView.rows[0][3]===true&&bView.rows[0][4]===''&&bView.rows[0][5]==='Tilkiden not',JSON.stringify(bView.rows));

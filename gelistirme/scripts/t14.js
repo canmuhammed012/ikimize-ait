@@ -32,8 +32,8 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
   check('it is saved on the server as a reaction',await q("select count(*)::int from public.ia_records where kind='react' and not deleted and data->>'emoji'='😂'")===1);
   const today=await C.evaluate(()=>today);
   check('and the partner is told: react:note:😂:'+today,notified.includes('ceren@test.local react:note:😂:'+today),JSON.stringify(notified));
-  check('the notification reads “Partnerin notuna 😂 bıraktı”',await q("select public.ia_push_plan((select m.user_id from public.ia_members m join auth.users u on u.id=m.user_id where u.email='ceren@test.local'),'react:note:😂:"+today+"')::text").then(t=>{const j=JSON.parse(t);return j.body==='Partnerin notuna 😂 bıraktı'&&(j.tag==='react'||j.why==='no-device')}));
-  check('and it lands in the bell, leading to the waiting list',await q("select count(*)::int from public.ia_inbox where kind='react' and body='Partnerin notuna 😂 bıraktı'")>=1&&await C.evaluate(()=>inboxRoutes.react[0]==='todayTab'));
+  check('the notification reads “Sevgilin notuna 😂 bıraktı”',await q("select public.ia_push_plan((select m.user_id from public.ia_members m join auth.users u on u.id=m.user_id where u.email='ceren@test.local'),'react:note:😂:"+today+"')::text").then(t=>{const j=JSON.parse(t);return j.body==='Sevgilin notuna 😂 bıraktı'&&(j.tag==='react'||j.why==='no-device')}));
+  check('and it lands in the bell, leading to the waiting list',await q("select count(*)::int from public.ia_inbox where kind='react' and body='Sevgilin notuna 😂 bıraktı'")>=1&&await C.evaluate(()=>inboxRoutes.react[0]==='todayTab'));
   const bad=await C.evaluate(async()=>{const out=[];
     for(const r of [{emoji:'abc'},{person:otherRole()},{owner:role},{type:'mood'}]){
       const base={id:reactId(today,otherRole(),'note'),kind:'react',day:today,person:role,owner:otherRole(),type:'note',emoji:'❤️',...r};
@@ -44,7 +44,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
   // ---------------- Yaso sees it: on the first screen, on his card, on the app icon
   await sync(Y);await Y.waitForTimeout(500);
   const yWait=await Y.evaluate(()=>({items:[...document.querySelectorAll('#waitingList .waiting-item strong')].map(x=>x.textContent),count:document.getElementById('waitingCount').textContent,badge:__badges.at(-1)}));
-  check('Yaso’s “Seni bekleyenler” says “Partnerin notuna 😂 bıraktı”',yWait.items[0]==='Partnerin notuna 😂 bıraktı',JSON.stringify(yWait));
+  check('Yaso’s “Seni bekleyenler” says “Sevgilin notuna 😂 bıraktı”',yWait.items[0]==='Sevgilin notuna 😂 bıraktı',JSON.stringify(yWait));
   check('the app icon shows the same number as the list',String(yWait.badge)===yWait.count&&yWait.badge>0,JSON.stringify(yWait));
   await Y.click('#waitingList .waiting-item:has-text("😂") button');await Y.waitForTimeout(900);
   check('“Gör” opens that day, with 😂 under his note',await Y.evaluate(()=>!document.getElementById('responsesPane').hidden&&document.getElementById('responseDay').value===today&&document.querySelector('#responseTopic-note .response-value .react-badge')?.textContent==='😂'));
