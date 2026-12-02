@@ -142,6 +142,9 @@ rep("  items.push(waitingItem('♪','Sevgilin bugünün şarkısını seçti',so
     "  songMeta(song).then(meta=>{const line=songItem.querySelector('p, small, .waiting-detail');if(meta?.title&&line)line.textContent=meta.title+(meta.artist?' · '+meta.artist:'')});\n"
     "  items.push(songItem);")
 
+# a love note in the bell says who it is from (the notification's title says it on the phone)
+rep("   words.append(item.body,element('small',ago(item.at)));", "   words.append(item.kind==='love'?'💌 Sevgilinden: '+item.body:item.body,element('small',ago(item.at)));")
+
 # ------------------------------------------------------------------ one tap: straight to the share sheet
 rep("async function offerCard(make,name,title,status,alt){\n try{offerImage(await make(),name,title,alt)}\n catch{if(status)status.textContent='Kart hazırlanamadı. Tekrar dene.'}\n}",
     r"""// a save button: make the picture, then hand it to the phone (share sheet → "Resmi Kaydet");
@@ -193,6 +196,10 @@ css = (
     '.song-artist{font:500 12.5px/1.3 system-ui,sans-serif;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song-artist:empty{display:none}'
     '.song-service{flex:none;font:700 10.5px system-ui,sans-serif;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:#ffffffaa;color:#9a4b6e}'
     ':root[data-theme=dark] .song-rich{background:#2a1b26;border-color:#5a3a4c;color:#f6e6ee}:root[data-theme=dark] .song-service{background:#ffffff1a;color:#f6c6dc}'
+    '.capsule-letter,.archive-letter{background-image:none!important}'
+    '.capsule-letter p{background-image:repeating-linear-gradient(transparent 0 27px,#ecd3de 27px 28px)}'
+    '.archive-note{background-image:repeating-linear-gradient(transparent 0 25px,#ecd3de 25px 26px)}'
+    '.letter-crease{opacity:0}.capsule-letter.folded .letter-crease{opacity:1}'
     '.photo-saves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.photo-saves .photo-save{margin:0;width:100%;min-height:44px}'
 )
 i = s.rindex('</style>')

@@ -119,7 +119,7 @@ async function capsuleImage(item){
  context.save();context.shadowColor='rgba(0,0,0,.28)';context.shadowBlur=40;context.shadowOffsetY=16;
  round(pad,paperTop,W-2*pad,paperH,36);context.fillStyle='#fffaf3';context.fill();context.restore();
  context.strokeStyle='rgba(217,185,200,.55)';context.lineWidth=2;
- for(const f of [1/3,2/3]){const y=paperTop+paperH*f;context.beginPath();context.moveTo(pad+20,y);context.lineTo(W-pad-20,y);context.stroke()}
+ for(let i=0;i<lines.length;i++){const y=paperTop+96+44+i*64+16;context.beginPath();context.moveTo(pad+48,y);context.lineTo(W-pad-48,y);context.stroke()}
  // the wax seal, broken open
  context.fillStyle='#c8324d';context.beginPath();context.arc(W/2,paperTop,46,0,Math.PI*2);context.fill();
  context.fillStyle='#ffe3ea';context.font='40px system-ui, sans-serif';context.fillText('♥',W/2,paperTop+2);

@@ -50,7 +50,7 @@ function cardCanvas(theme,seedText){
   const glow=context.createRadialGradient(x,y,0,x,y,r);glow.addColorStop(0,c);glow.addColorStop(1,'rgba(255,255,255,0)');
   context.fillStyle=glow;context.fillRect(0,0,W,H);
  }
- if(theme==='paper'){context.strokeStyle='rgba(160,130,110,.12)';context.lineWidth=2;for(let y=120;y<H;y+=58){context.beginPath();context.moveTo(60,y);context.lineTo(W-60,y);context.stroke()}}
+ if(theme==='paper'){context.strokeStyle='rgba(160,130,110,.12)';context.lineWidth=2;for(let y=330;y<H-140;y+=58){context.beginPath();context.moveTo(60,y);context.lineTo(W-60,y);context.stroke()}}
  let seed=[...String(seedText||theme)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,11);
  const rand=()=>((seed=seed*1103515245+12345>>>0)%1000)/1000;
  context.textAlign='center';context.textBaseline='middle';

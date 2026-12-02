@@ -98,7 +98,7 @@ check('browser pre-flight allowed',pre.status===204&&pre.headers.get('Access-Con
 [s,j]=await ask({action:'notify',kind:'flow'},A);
 check('Tilki finishing notifies Tavşan\'s device',s===200&&j.sent===1&&j.devices===2,JSON.stringify(j));
 const got=received[0]||{};
-check('the phone can decrypt it and reads the right words',got.message?.body==='Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'&&got.message?.title==='İkimize Ait'&&got.message?.tag==='flow',JSON.stringify(got));
+check('the phone can decrypt it and reads the right words',got.message?.body==='Sevgilin bugünün sayfasını tamamladı. Sıra sende ♡'&&got.message?.title==='Sayfası tamam ✨'&&got.message?.tag==='flow',JSON.stringify(got));
 check('the sender proves itself with the published key',got.signed===true&&got.key===publicKey&&got.claims?.aud==='http://127.0.0.1:8799'&&got.claims?.sub.startsWith('mailto:')&&got.claims.exp-Date.now()/1000<24*3600&&got.claims.exp>Date.now()/1000,JSON.stringify(got.claims));
 check('standard push headers present',got.headers?.['content-encoding']==='aes128gcm'&&got.headers?.ttl==='86400');
 const left=await fetch('http://127.0.0.1:8787/__sql',{method:'POST',body:"do $$ begin if (select count(*) from public.ia_push)<>1 then raise exception 'expected 1'; end if; end $$"});

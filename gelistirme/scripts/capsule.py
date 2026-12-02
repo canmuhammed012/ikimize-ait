@@ -137,9 +137,9 @@ function unfoldLetter(){
  const full=letter.scrollHeight;
  g.timeline()
   .to(letter,{y:0,height:Math.round(full*2/3),duration:.45,ease:'power2.inOut'})
-  .fromTo(letter.querySelector('.letter-crease.one'),{opacity:1},{opacity:.25,duration:.45},'<')
+  .fromTo(letter.querySelector('.letter-crease.one'),{opacity:1},{opacity:0,duration:.45},'<')
   .to(letter,{height:()=>letter.scrollHeight,duration:.45,ease:'power2.inOut',clearProps:'height,overflow,transform,opacity'})
-  .fromTo(letter.querySelector('.letter-crease.two'),{opacity:1},{opacity:.25,duration:.45},'<')
+  .fromTo(letter.querySelector('.letter-crease.two'),{opacity:1},{opacity:0,duration:.45},'<')
   .add(()=>{
    const words=[...$('capsuleLetterText').querySelectorAll('.letter-word')];
    const tops=[...new Set(words.map(word=>word.offsetTop))].sort((a,b)=>a-b);

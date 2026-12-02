@@ -575,7 +575,7 @@ begin
   -- love:<n> — one of the ready little messages, sent at a tap (one per half hour)
   if p_kind ~ '^love:([1-9]|10)$' then
     tag := 'love';
-    body := 'Sevgilin: ' || (array['Seni çok seviyorum ❤️','Seni çok özlüyorum 🥺','Aklımdasın ♡','Sana sarılmak istiyorum 🤗','Sana bir öpücük gönderdim 😘',
+    body := (array['Seni çok seviyorum ❤️','Seni çok özlüyorum 🥺','Aklımdasın ♡','Sana sarılmak istiyorum 🤗','Sana bir öpücük gönderdim 😘',
                                   'Seni düşünüyorum 💭','Seninle gurur duyuyorum ✨','Günaydın sevgilim ☀️','İyi geceler sevgilim 🌙','Her şey yolunda mı? Buradayım 🫶'])[substr(p_kind, 6)::int];
   end if;
   -- quiz: the other one has played today's quiz; if you have too, the results are waiting
@@ -589,7 +589,7 @@ begin
   -- love:own — a few words of one's own, written just before (ia_love_set)
   if p_kind = 'love:own' and m.love_text is not null and m.love_at > now() - interval '5 minutes' then
     tag := 'love';
-    body := 'Sevgilin: ' || m.love_text;
+    body := m.love_text;
   end if;
   -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
   parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');
@@ -617,7 +617,11 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
     into targets from public.ia_push where user_id = other;
   return jsonb_build_object('send', jsonb_array_length(targets) > 0, 'why', case when jsonb_array_length(targets) > 0 then 'ok' else 'no-device' end,
-                            'title', 'İkimize Ait', 'body', body, 'tag', tag, 'targets', targets);
+                            'title', case tag when 'flow' then 'Sayfası tamam ✨' when 'note' then 'Yeni bir not 💌' when 'capsule' then 'Zaman kapsülü ✉'
+                              when 'relay' then 'Ortak çizim ✎' when 'relayDone' then 'Ortak çizim ✎' when 'song' then 'Günün şarkısı ♪'
+                              when 'nudge' then 'Seni bekliyor 🫶' when 'react' then 'Yeni bir tepki 💞' when 'quiz' then 'Bugünün quizi 🎯'
+                              when 'love' then 'Sevgilinden 💌' else 'Sevgilinden ♡' end,
+                            'body', body, 'tag', tag, 'targets', targets);
 end $$;
 
 create or replace function public.ia_push_drop(p_endpoint text) returns boolean
@@ -1024,7 +1028,7 @@ begin
     select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
       into targets from public.ia_push where user_id = m.user_id;
     continue when jsonb_array_length(targets) = 0;
-    plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'remind', 'targets', targets, 'body', body);
+    plans := plans || jsonb_build_object('title', 'Günün sayfası ♡', 'tag', 'remind', 'targets', targets, 'body', body);
   end loop;
   return plans;
 end $$;
@@ -1039,13 +1043,13 @@ begin
   select value into cfg from public.ia_config where key = 'version';
   if cfg ? 'pending' then
     update public.ia_config set value = (value - 'pending' - 'notes') || jsonb_build_object('announced', cfg->>'pending') where key = 'version';
-    body := 'Yeni güncelleme geldi ✨ ' || coalesce(nullif(cfg->>'notes', '') || ' ', '') || 'Görmek için uygulamayı kapatıp yeniden aç ♡';
+    body := coalesce(nullif(cfg->>'notes', '') || ' ', '') || 'Görmek için uygulamayı kapatıp yeniden aç ♡';
     for m in select user_id from public.ia_members loop
       insert into public.ia_inbox(user_id, kind, body) values (m.user_id, 'update', body);
       select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
         into targets from public.ia_push where user_id = m.user_id;
       continue when jsonb_array_length(targets) = 0;
-      plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'update', 'targets', targets, 'body', body);
+      plans := plans || jsonb_build_object('title', 'Yeni güncelleme ✨', 'tag', 'update', 'targets', targets, 'body', body);
     end loop;
   end if;
   -- the run just after midnight is for the envelopes only; anniversaries and birthdays wait for the morning
@@ -1067,7 +1071,7 @@ begin
       select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
         into targets from public.ia_push where user_id = m.user_id;
       continue when jsonb_array_length(targets) = 0;
-      plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'special', 'targets', targets, 'body', body);
+      plans := plans || jsonb_build_object('title', 'Özel bir gün 🎉', 'tag', 'special', 'targets', targets, 'body', body);
     end loop;
   end loop;
   -- birthdays: the partner hears a week before, the day before and on the day
@@ -1087,7 +1091,7 @@ begin
     select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
       into targets from public.ia_push where user_id = m.other;
     continue when jsonb_array_length(targets) = 0;
-    plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'birthday', 'targets', targets, 'body', body);
+    plans := plans || jsonb_build_object('title', 'Doğum günü 🎂', 'tag', 'birthday', 'targets', targets, 'body', body);
   end loop;
   end if;
   -- time capsules: the moment the day comes (00:01, again at 09:00 if missed), the one it was written for hears it
@@ -1106,7 +1110,7 @@ begin
     select coalesce(jsonb_agg(jsonb_build_object('endpoint', endpoint, 'p256dh', p256dh, 'auth', auth)), '[]'::jsonb)
       into targets from public.ia_push where user_id = m.other;
     continue when jsonb_array_length(targets) = 0;
-    plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'capsuleDue', 'targets', targets, 'body', body);
+    plans := plans || jsonb_build_object('title', 'Zaman kapsülü ✉', 'tag', 'capsuleDue', 'targets', targets, 'body', body);
   end loop;
   return plans;
 end $$;
