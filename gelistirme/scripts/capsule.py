@@ -17,9 +17,10 @@ def rep(old, new, count=1):
 # ------------------------------------------------------------------ markup
 rep('<dialog class="day-welcome" id="dayWelcome"', (
     '<dialog class="day-welcome capsule-dialog" id="capsuleDialog" aria-labelledby="capsuleDialogTitle">\n'
-    ' <div class="envelope" id="capsuleEnvelope" aria-hidden="true"><span class="envelope-flap"></span><span class="envelope-body">✉</span></div>\n'
+    ' <div class="envelope" id="capsuleEnvelope"><span class="envelope-glow" aria-hidden="true"></span><span class="envelope-back" aria-hidden="true"></span><span class="envelope-flap" aria-hidden="true"></span><span class="envelope-front" aria-hidden="true"></span>'
+    '<button type="button" class="wax-seal" id="waxSeal" aria-label="Mührü kır ve zarfı aç"><span class="seal-half left" aria-hidden="true">♥</span><span class="seal-half right" aria-hidden="true">♥</span></button></div>\n'
     ' <p class="kicker" id="capsuleDialogKind">Zaman kapsülü</p><h2 id="capsuleDialogTitle"></h2><p class="capsule-when" id="capsuleWhen"></p>\n'
-    ' <div class="capsule-letter" id="capsuleLetter" hidden><p id="capsuleLetterText"></p><img id="capsuleLetterPhoto" alt="Zaman kapsülündeki fotoğraf" hidden></div>\n'
+    ' <div class="capsule-letter" id="capsuleLetter" hidden><span class="letter-crease one" aria-hidden="true"></span><span class="letter-crease two" aria-hidden="true"></span><p id="capsuleLetterText"></p><img id="capsuleLetterPhoto" alt="Zaman kapsülündeki fotoğraf" hidden></div>\n'
     ' <p class="capsule-status" id="capsuleDialogStatus" role="status"></p>\n'
     ' <div class="welcome-actions"><button class="action" id="capsuleMain" type="button"></button><button class="quiz-back" id="capsuleLater" type="button"></button></div>\n'
     '</dialog>\n<dialog class="day-welcome" id="dayWelcome"'))
@@ -36,8 +37,13 @@ function capsuleWindow(item,mode){
  capsuleShown={item,mode};
  const dialog=$('capsuleDialog');
  if(capsuleUrl){URL.revokeObjectURL(capsuleUrl);capsuleUrl=''}
- $('capsuleLetter').hidden=true;$('capsuleLetterPhoto').hidden=true;$('capsuleDialogStatus').textContent='';
+ letterFloat?.kill();letterFloat=null;
+ $('capsuleLetter').hidden=true;$('capsuleLetter').classList.remove('folded');$('capsuleLetter').removeAttribute('style');$('capsuleLetterPhoto').hidden=true;$('capsuleDialogStatus').textContent='';
  $('capsuleEnvelope').classList.remove('open');
+ $('waxSeal').hidden=false;$('waxSeal').disabled=mode!=='ready';
+ for(const half of $('waxSeal').children)half.removeAttribute('style');
+ $('waxSeal').removeAttribute('style');
+ $('capsuleEnvelope').querySelector('.envelope-glow').removeAttribute('style');
  const sealed=displayDay(item.day||today);
  if(mode==='new'){
   const left=daysUntil(item.release);
@@ -49,8 +55,8 @@ function capsuleWindow(item,mode){
  }else{
   $('capsuleDialogKind').textContent='Zaman kapsülü';
   $('capsuleDialogTitle').textContent='Zarfın açılma zamanı geldi!';
-  $('capsuleWhen').textContent='Partnerin bu zarfı '+sealed+' kapattı; bugün açabilirsin.';
-  $('capsuleMain').textContent='Zarfı aç ♡';
+  $('capsuleWhen').textContent='Partnerin bu zarfı '+sealed+' kapattı. Açmak için önce mührü kır.';
+  $('capsuleMain').textContent='Mührü kır ♡';
   $('capsuleLater').textContent='Sonra açarım';
  }
  $('capsuleMain').disabled=false;
@@ -62,43 +68,112 @@ function capsuleWindow(item,mode){
  }
  $('capsuleMain').focus({preventScroll:true});
 }
+// the note, word by word, so it can appear line by line once it has its width
+function letterWords(note){
+ const box=$('capsuleLetterText');
+ box.replaceChildren(...String(note||'').split(/(\s+)/).filter(Boolean).map(part=>/^\s+$/.test(part)?document.createTextNode(part):element('span',part,'letter-word')));
+}
+function heartBurst(){
+ const g=motion(),box=$('capsuleEnvelope').getBoundingClientRect(),host=$('capsuleDialog');
+ if(!g)return;
+ const marks=['♥','♡','✦','★','♥','✧'],colors=['#ff8fb8','#ffd36e','#ffffff','#f2a7c6','#ffb3c7'];
+ for(let i=0;i<26;i++){
+  const bit=element('i',marks[i%marks.length],'confetti-bit heart-bit');
+  bit.style.cssText='left:'+(box.left+box.width/2)+'px;top:'+(box.top+box.height*.45)+'px;color:'+colors[i%colors.length]+';font-size:'+(12+Math.random()*16)+'px';
+  host.append(bit);
+  const angle=-Math.PI/2+(Math.random()-.5)*2.2,dist=90+Math.random()*190;
+  g.fromTo(bit,{x:0,y:0,scale:.3,opacity:1,rotation:0},{x:Math.cos(angle)*dist,y:Math.sin(angle)*dist,scale:1,rotation:(Math.random()-.5)*120,duration:1.3+Math.random()*.7,ease:'power2.out'});
+  g.to(bit,{opacity:0,duration:.6,delay:1+Math.random()*.6,onComplete:()=>bit.remove()});
+ }
+}
+let letterFloat=null;
+// step 2: the seal breaks, light and hearts, and the letter rises out still folded
 function showLetter(item){
  $('capsuleDialogKind').textContent='Zaman kapsülü · '+displayDay(item.release);
  $('capsuleDialogTitle').textContent='Partnerinden sana';
- $('capsuleWhen').textContent=displayDay(item.day||today)+' tarihinde yazdı.';
- $('capsuleLetterText').textContent=item.note||'';
+ $('capsuleWhen').textContent='Mektup katlı duruyor; açmak için dokun.';
+ letterWords(item.note);
  const showPhoto=record=>{if(!record?.blob||!$('capsuleDialog').open)return false;if(capsuleUrl)URL.revokeObjectURL(capsuleUrl);capsuleUrl=URL.createObjectURL(record.blob);$('capsuleLetterPhoto').src=capsuleUrl;$('capsuleLetterPhoto').hidden=false;return true};
  // the picture may still be on its way from storage
- if(!showPhoto(item))for(const wait of [600,1500,3000,6000])setTimeout(()=>{if(capsuleShown?.item?.id===item.id&&$('capsuleLetterPhoto').hidden){const record=recordsOf('capsule').find(each=>each.id===item.id);showPhoto(record);if(record?.note&&!$('capsuleLetterText').textContent)$('capsuleLetterText').textContent=record.note}},wait);
- $('capsuleLetter').hidden=false;
- $('capsuleEnvelope').classList.add('open');
- const more=readyCapsules().length;
+ if(!showPhoto(item))for(const wait of [600,1500,3000,6000])setTimeout(()=>{if(capsuleShown?.item?.id===item.id&&$('capsuleLetterPhoto').hidden){const record=recordsOf('capsule').find(each=>each.id===item.id);showPhoto(record);if(record?.note&&!$('capsuleLetterText').textContent)letterWords(record.note)}},wait);
+ $('capsuleMain').textContent='Mektubu aç ✉';
+ $('capsuleLater').textContent='Tüm zarflar';
+ capsuleShown={item,mode:'folded'};
+ const g=motion(),envelope=$('capsuleEnvelope'),seal=$('waxSeal'),letter=$('capsuleLetter');
+ if(!g){seal.hidden=true;envelope.classList.add('open');letter.hidden=false;letter.classList.add('folded');$('capsuleMain').focus({preventScroll:true});return}
+ $('capsuleMain').disabled=true;
+ const [left,right]=seal.children;
+ g.timeline()
+  .to(seal,{keyframes:{rotation:[0,-12,10,-6,0]},duration:.4,ease:'power1.inOut'})
+  .to(left,{x:-34,y:26,rotation:-55,opacity:0,duration:.6,ease:'power2.in'},'break')
+  .to(right,{x:34,y:30,rotation:60,opacity:0,duration:.6,ease:'power2.in'},'break')
+  .add(()=>{seal.hidden=true;envelope.classList.add('open')},'break+=.25')
+  .fromTo(envelope.querySelector('.envelope-glow'),{opacity:0,scale:.4},{opacity:1,scale:1,duration:.9,ease:'power2.out'},'break+=.35')
+  .add(heartBurst,'break+=.45')
+  .add(()=>{
+   letter.hidden=false;letter.classList.add('folded');
+   g.set('#capsuleLetterText .letter-word,#capsuleLetterPhoto',{opacity:0});
+   letter.style.height=Math.round(letter.scrollHeight/3)+'px';letter.style.overflow='hidden';
+  },'break+=.7')
+  .fromTo(letter,{opacity:0,y:-50,scale:.85},{opacity:1,y:0,scale:1,duration:.6,ease:'power3.out'},'break+=.72')
+  .add(()=>{
+   $('capsuleMain').disabled=false;$('capsuleMain').focus({preventScroll:true});
+   if(capsuleShown?.mode==='folded')letterFloat=g.to(letter,{y:-5,duration:.9,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  });
+}
+// step 3: the letter opens fold by fold and the words appear line by line
+function unfoldLetter(){
+ const shown=capsuleShown;
+ if(shown?.mode!=='folded'||$('capsuleMain').disabled)return;
+ const item=shown.item,letter=$('capsuleLetter'),more=readyCapsules().length;
+ capsuleShown={item,mode:'read'};
+ letterFloat?.kill();letterFloat=null;
+ letter.classList.remove('folded');
+ $('capsuleWhen').textContent=displayDay(item.day||today)+' tarihinde yazdı.';
  $('capsuleMain').textContent=more?'Sıradaki zarf ✉':'Kapat ♡';
  $('capsuleLater').textContent='Tüm zarflar';
- capsuleShown={item,mode:'read'};
- confetti(70,{x:innerWidth/2,y:innerHeight*.25});
  const g=motion();
- if(g)g.fromTo('#capsuleLetter',{opacity:0,y:40,rotation:-2},{opacity:1,y:0,rotation:0,duration:.8,ease:'power3.out',clearProps:'opacity,transform'});
+ if(!g){letter.removeAttribute('style');$('capsuleMain').focus({preventScroll:true});return}
+ const full=letter.scrollHeight;
+ g.timeline()
+  .to(letter,{y:0,height:Math.round(full*2/3),duration:.45,ease:'power2.inOut'})
+  .fromTo(letter.querySelector('.letter-crease.one'),{opacity:1},{opacity:.25,duration:.45},'<')
+  .to(letter,{height:()=>letter.scrollHeight,duration:.45,ease:'power2.inOut',clearProps:'height,overflow,transform,opacity'})
+  .fromTo(letter.querySelector('.letter-crease.two'),{opacity:1},{opacity:.25,duration:.45},'<')
+  .add(()=>{
+   const words=[...$('capsuleLetterText').querySelectorAll('.letter-word')];
+   const tops=[...new Set(words.map(word=>word.offsetTop))].sort((a,b)=>a-b);
+   words.forEach(word=>{word.dataset.line=tops.indexOf(word.offsetTop)});
+   g.fromTo(words,{opacity:0,y:6},{opacity:1,y:0,duration:.45,ease:'power2.out',delay:(index,word)=>Number(word.dataset.line)*.38+(index%12)*.012,clearProps:'opacity,transform'});
+   g.fromTo('#capsuleLetterPhoto',{opacity:0,scale:.94},{opacity:1,scale:1,duration:.6,delay:tops.length*.38,ease:'power2.out',clearProps:'opacity,transform'});
+  });
  $('capsuleMain').focus({preventScroll:true});
 }
+$('capsuleLetter').onclick=()=>{if(capsuleShown?.mode==='folded')unfoldLetter()};
 async function openCapsule(item){
  const button=$('capsuleMain');
- button.disabled=true;button.textContent='Açılıyor…';
+ button.disabled=true;button.textContent='Mühür kırılıyor…';$('waxSeal').disabled=true;
+ const g=motion();
+ const shake=g?g.to('#waxSeal',{keyframes:{rotation:[0,-6,6,0]},duration:.35,repeat:-1}):null;
  try{
   await changeExtras([{...item,opened:true}]);
   const opened=recordsOf('capsule').find(each=>each.id===item.id)||{...item,opened:true};
+  shake?.kill();g?.set('#waxSeal',{rotation:0});
   button.disabled=false;
   showLetter(opened);
  }catch{
-  button.disabled=false;button.textContent='Zarfı aç ♡';
+  shake?.kill();$('waxSeal').disabled=false;
+  button.disabled=false;button.textContent='Mührü kır ♡';
   $('capsuleDialogStatus').textContent='Zarf açılamadı. İnternetini kontrol edip tekrar dene.';
  }
 }
 function openCapsuleWindow(item){capsuleWindow(item||readyCapsules()[0],'ready')}
+$('waxSeal').onclick=()=>{if(capsuleShown?.mode==='ready')openCapsule(capsuleShown.item)};
 $('capsuleMain').onclick=()=>{
  const shown=capsuleShown;
  if(!shown)return $('capsuleDialog').close();
  if(shown.mode==='ready')return openCapsule(shown.item);
+ if(shown.mode==='folded')return unfoldLetter();
  if(shown.mode==='read'&&readyCapsules().length)return capsuleWindow(readyCapsules()[0],'ready');
  $('capsuleDialog').close();
 };
@@ -175,6 +250,13 @@ rep(" list.replaceChildren(...(cards.length?cards:[element('p','Henüz bekleyen 
 }
 $('capsuleAlert')""")
 
+# ------------------------------------------------------------------ nothing pops up before the journal's envelopes have arrived
+rep("let cloudRev=0,pulling=false,", "let firstPullDone=false,cloudRev=0,pulling=false,")
+rep(" }catch{}\n finally{pulling=false}\n}\nfunction cloudJournal(){", " }catch{}\n finally{pulling=false;if(!firstPullDone){firstPullDone=true;setTimeout(()=>{if(ready)renderWaiting()},50)}}\n}\nfunction cloudJournal(){")
+rep(" if(cloudMode&&!cloudStatus?.member)return false;\n const later=readStore(capsuleLaterKey);", " if(cloudMode&&(!cloudStatus?.member||!firstPullDone))return false;\n const later=readStore(capsuleLaterKey);")
+rep(" if(!$('gate').hidden||cloudMode&&!cloudStatus?.member)return;\n if(/^#bildirim=/.test(location.hash))return;", " if(!$('gate').hidden||cloudMode&&!cloudStatus?.member)return;\n if(pulling||cloudMode&&!firstPullDone)return;\n if(/^#bildirim=/.test(location.hash))return;")
+rep(" if(!mediaReady||pulling||journeyOn){clearTimeout(badgeRetry);", " if(!mediaReady||pulling||journeyOn||cloudMode&&!firstPullDone){clearTimeout(badgeRetry);")
+
 # ------------------------------------------------------------------ the bell: "Temizle"
 rep('<div class="inbox-head">Bildirimler</div>', '<div class="inbox-head"><span>Bildirimler</span><button type="button" class="inbox-clear" id="inboxClear">Temizle</button></div>')
 rep("  if(data.unread){await rpc('ia_inbox_read');unread=0;renderBell()}", "  $('inboxClear').hidden=!data.items?.length;\n  if(data.unread){await rpc('ia_inbox_read');unread=0;renderBell()}")
@@ -196,14 +278,25 @@ rep(" if(navigator.webdriver||!ready||!$('gate').hidden||cloudMode&&!cloudStatus
 
 # ------------------------------------------------------------------ styles
 rep('</style>', (
-    '.capsule-dialog .envelope{position:relative;width:96px;height:70px;margin:4px auto 14px;border-radius:10px;background:linear-gradient(160deg,#fff4f9,#f6d2e4);box-shadow:0 10px 26px #0000003d}'
-    '.envelope-body{position:absolute;inset:0;display:grid;place-items:center;color:#b23a6f;font-size:30px}'
-    '.envelope-flap{position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(160deg,#ffe3ef,#efb9d3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s ease}'
-    '.envelope.open .envelope-flap{transform:rotateX(180deg)}'
+    '.capsule-dialog .envelope{position:relative;width:132px;height:92px;margin:14px auto 18px;perspective:400px}'
+    '.envelope-glow{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,#fff6c9cc 0,#ffd6ea66 35%,transparent 70%);opacity:0;pointer-events:none}'
+    '.envelope-back,.envelope-front{position:absolute;inset:0;border-radius:12px}'
+    '.envelope-back{background:linear-gradient(160deg,#f6cfe1,#e9a9c8);box-shadow:0 14px 30px #0000004a}'
+    '.envelope-front{background:linear-gradient(160deg,#fff4f9,#f6d2e4);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);border-radius:0 0 12px 12px}'
+    '.envelope-flap{position:absolute;left:0;right:0;top:0;height:56px;z-index:2;background:linear-gradient(170deg,#ffe3ef,#efb9d3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}'
+    '.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:0}.capsule-dialog .envelope{transition:margin .45s ease}.capsule-dialog .envelope.open{margin-top:60px}'
+    '.wax-seal{position:absolute;left:50%;top:40px;z-index:3;width:44px;height:44px;margin-left:-22px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 3px 4px #5a0c1c80)}'
+    '.wax-seal[hidden]{display:none}.wax-seal:disabled{cursor:default}.wax-seal:focus-visible{outline:3px solid #fff;outline-offset:3px}'
+    '.seal-half{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8505f,#a3122a 72%);color:#ffd2d8;font-size:19px;line-height:1;box-shadow:inset 0 0 0 3px #c42a3e,inset 0 -3px 6px #6d0a1c}'
+    '.seal-half.left{clip-path:polygon(0 0,52% 0,44% 30%,56% 52%,46% 74%,52% 100%,0 100%)}.seal-half.right{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,46% 74%,56% 52%,44% 30%)}'
+    '@media(prefers-reduced-motion:no-preference){.wax-seal:not(:disabled){animation:seal-pulse 2.2s ease-in-out infinite}@keyframes seal-pulse{0%,100%{scale:1}50%{scale:1.08}}}'
+    '.capsule-letter{position:relative}.letter-crease{position:absolute;left:8px;right:8px;height:1px;background:linear-gradient(90deg,transparent,#d9b9c8,transparent);opacity:.25;pointer-events:none}'
+    '.letter-crease.one{top:33.3%}.letter-crease.two{top:66.6%}.letter-word{display:inline-block}'
+    '.heart-bit{position:fixed;width:auto;height:auto;background:none!important;font-style:normal;line-height:1;text-shadow:0 0 8px #ffffff99}'
     '.capsule-when{margin:0 0 16px;color:#f3dbe8;font-size:14.5px;line-height:1.45}'
     '.capsule-letter{margin:0 0 16px;padding:18px 18px 14px;border-radius:14px;background:#fffaf3;color:#3a2230;text-align:left;box-shadow:0 12px 30px #0000003a;'
     'background-image:repeating-linear-gradient(transparent 0 27px,#f0dfe6 27px 28px)}'
-    '.capsule-letter[hidden]{display:none}.capsule-letter p{margin:0;font:italic 19px/28px var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}'
+    '.capsule-letter.folded{cursor:pointer;background-image:linear-gradient(180deg,#fffaf3,#f6e7dc)}.capsule-letter[hidden]{display:none}.capsule-letter p{margin:0;font:italic 19px/28px var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}'
     '.capsule-letter img{display:block;width:100%;max-height:300px;object-fit:cover;margin-top:12px;border-radius:10px}.capsule-letter img[hidden]{display:none}'
     '.capsule-intro{margin:2px 0 12px}'
     '.capsule-new{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 6px;padding:16px 18px;border:0;border-radius:20px;background:linear-gradient(135deg,#b23a6f,#d6457f 55%,#f08fb8);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 12px 28px #b23a6f45}'

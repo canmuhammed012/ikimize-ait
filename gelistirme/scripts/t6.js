@@ -161,10 +161,11 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await snap('capsule-alert');
   await tap('#capsuleAlert');
   await page.waitForSelector('#capsuleDialog[open]');
-  check('the alert opens the capsule window',(await page.textContent('#capsuleMain'))==='Zarfı aç ♡');
+  check('the alert opens the capsule window',(await page.textContent('#capsuleMain'))==='Mührü kır ♡');
   await tap('#capsuleMain');
-  await page.waitForFunction(()=>recordsOf('capsule')[0].opened&&!document.getElementById('capsuleLetter').hidden);
-  await page.waitForTimeout(900);
+  await page.waitForFunction(()=>recordsOf('capsule')[0].opened&&!document.getElementById('capsuleLetter').hidden&&document.getElementById('capsuleMain').textContent==='Mektubu aç ✉'&&!document.getElementById('capsuleMain').disabled);
+  await tap('#capsuleMain');
+  await page.waitForTimeout(1800);
   await snap('capsule-open');
   check('opened capsule shows note and photo right in the window',await page.evaluate(()=>document.getElementById('capsuleLetterText').textContent==='Yarın açınca gülümse.'&&!document.getElementById('capsuleLetterPhoto').hidden));
   await tap('#capsuleMain');
