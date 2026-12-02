@@ -144,7 +144,7 @@ rep("const inboxRoutes={nudge:", "const inboxRoutes={capsuleDue:['todayTab','wai
 rep("""<h3>Zaman kapsülleri</h3>
    <details class="capsule-compose" id="capsuleCompose"><summary>Yeni zarf hazırla</summary><form id="capsuleForm">""",
     """<h3>Zaman kapsülleri</h3>
-   <p class="muted capsule-intro">Bugün yaz, partnerin seçtiğin gün açsın. O sabah ona haber veririz.</p>
+   <p class="muted capsule-intro">Bugün yaz, partnerin seçtiğin gün açsın. O gün saat 00.00’da ona haber veririz.</p>
    <button type="button" class="capsule-new" id="capsuleNew" aria-haspopup="dialog"><span class="capsule-new-icon" aria-hidden="true">✉</span><span class="capsule-new-words"><strong>Yeni zarf hazırla</strong><span>Bir not, istersen bir fotoğraf; açılış günü senden</span></span><span aria-hidden="true">＋</span></button>
    <dialog class="star-dialog compose-dialog" id="capsuleCompose" aria-labelledby="composeTitle"><div class="star-dialog-head"><div><div class="kicker">✉ Zaman kapsülü</div><h3 id="composeTitle">Yeni zarf hazırla</h3></div><button type="button" class="memory-close" id="composeClose" aria-label="Kapat">×</button></div><form id="capsuleForm">""")
 rep("""<button class="action">Zarfı kapat ♡</button></form></details>""", """<button class="action">Zarfı kapat ♡</button></form></dialog>""")

@@ -998,7 +998,10 @@ create or replace function public.ia_special_plan() returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare d date := public.ia_today(); s record; m record; n integer; yrs integer; body text; targets jsonb;
         plans jsonb := '[]'::jsonb; fresh boolean;
+        morning boolean := extract(hour from now() at time zone 'Europe/Istanbul') >= 6;
 begin
+  -- the run just after midnight is for the envelopes only; anniversaries and birthdays wait for the morning
+  if morning then
   for s in select id, since from public.ia_spaces where since is not null and since < d loop
     n := d - s.since;
     yrs := extract(year from d)::integer - extract(year from s.since)::integer;
@@ -1038,7 +1041,8 @@ begin
     continue when jsonb_array_length(targets) = 0;
     plans := plans || jsonb_build_object('title', 'İkimize Ait', 'tag', 'birthday', 'targets', targets, 'body', body);
   end loop;
-  -- time capsules: on the morning an envelope may be opened, the one it was written for hears it
+  end if;
+  -- time capsules: the moment the day comes (00:01, again at 09:00 if missed), the one it was written for hears it
   for m in select r.space_id, o.user_id as other, o.person as other_person, count(*) as n
              from public.ia_records r join public.ia_members o on o.space_id = r.space_id and o.person <> r.person
             where r.kind = 'capsule' and not r.deleted and r.data->>'release' = to_char(d, 'YYYY-MM-DD')

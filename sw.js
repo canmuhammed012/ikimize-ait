@@ -74,6 +74,10 @@ self.addEventListener('push', event => {
       icon: 'icon-192.png',
       badge: 'icon-192.png',
       tag: data.tag || 'ikimize-ait',
+      // a new one of the same kind still rings and buzzes instead of replacing the old one silently
+      renotify: true,
+      silent: false,
+      vibrate: [120, 60, 120],
       lang: 'tr',
     }),
     bumpBadge(),

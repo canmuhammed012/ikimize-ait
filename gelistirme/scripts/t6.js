@@ -168,7 +168,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await snap('capsule-open');
   check('opened capsule shows note and photo right in the window',await page.evaluate(()=>document.getElementById('capsuleLetterText').textContent==='Yarın açınca gülümse.'&&!document.getElementById('capsuleLetterPhoto').hidden));
   await tap('#capsuleMain');
-  check('and it is kept in Birlikte',await page.evaluate(()=>!document.getElementById('capsuleDialog').open&&document.getElementById('capsuleList').textContent.includes('Yarın açınca gülümse.')&&!!document.querySelector('#capsuleList img')));
+  check('and it is kept under “Geçmiş zarflar”',await page.evaluate(()=>!document.getElementById('capsuleDialog').open&&!document.getElementById('capsuleHistory').hidden&&document.getElementById('capsuleArchiveList').textContent.includes('Yarın açınca gülümse.')&&!!document.querySelector('#capsuleArchiveList img')&&!document.getElementById('capsuleList').textContent.includes('Yarın açınca gülümse.')));
   check('new day starts a fresh flow',await page.evaluate(()=>completedTasks().every(done=>!done)));
 
   // ---- sample history → sky, streak, month map, day picker
