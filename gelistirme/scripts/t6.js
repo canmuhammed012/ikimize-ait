@@ -130,6 +130,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
 
   // shared drawing: partner starts, self finishes
   await tap('#togetherTab');
+  await page.evaluate(()=>{document.getElementById('sharedSketches').hidden=false}); // the card is off Birlikte; its drawing code still finishes a partner's started drawing
   await tap('#startRelay');
   await page.waitForSelector('#relayDialog[open]');
   await touchDraw('#relayPaper',[[.2,.2],[.4,.6],[.6,.2]]);

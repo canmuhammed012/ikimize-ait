@@ -222,13 +222,15 @@ const PASS='deneme-parola-1';
   const sealed=await B.evaluate(()=>{const c=recordsOf('capsule')[0];return {note:c.note,blob:!!c.blob,sealed:c.sealed}});
   check('B holds only a sealed stub',sealed.sealed===true&&sealed.note===undefined&&!sealed.blob,JSON.stringify(sealed));
   await B.click('#togetherTab');
+  await B.evaluate(()=>{document.getElementById('sharedSketches').hidden=false}); // the card is off Birlikte; its drawing code still finishes a partner's started drawing
   await B.click('#startRelay');
   await B.waitForSelector('#relayDialog[open]');
   await draw(B,'#relayPaper',[[.2,.2],[.4,.6],[.6,.2]]);
   await B.click('#saveRelay');
   await B.waitForFunction(()=>recordsOf('relay').length===1);
   await sync(A);
-  await A.click('#relayList button');
+  await A.click('#todayTab');
+  await A.click('#waitingList .waiting-item:has-text("çizime") button'); // finished from “Seni bekleyenler”
   await A.waitForSelector('#relayDialog[open]');
   await draw(A,'#relayPaper',[[.2,.8],[.8,.8]]);
   await A.click('#saveRelay');

@@ -562,6 +562,7 @@ begin
     when 'relay' then 'Partnerin bir çizime başladı; tamamlamak sende ✎'
     when 'relayDone' then 'Ortak çiziminiz tamamlandı ♡'
     when 'song' then 'Partnerin bugünün şarkısını paylaştı ♪'
+    when 'nudge' then 'Partnerin seni bekliyor ♡ Bugünün sayfasını birlikte dolduralım.'
   end;
   -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
   parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');

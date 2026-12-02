@@ -131,6 +131,7 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await page.waitForFunction(()=>recordsOf('capsule').length===1);
   log('capsule:',await text('capsuleStatus'),'|',await page.evaluate(()=>document.getElementById('capsuleList').innerText.replace(/\n/g,' / ')));
   // relay started by partner
+  await page.evaluate(()=>{document.getElementById('sharedSketches').hidden=false}); // the card is off Birlikte; its drawing code still finishes a partner's started drawing
   await page.click('#startRelay');
   await page.waitForSelector('#relayDialog[open]');
   await draw('#relayPaper',[[.2,.2],[.4,.6],[.6,.2]]);
@@ -197,16 +198,11 @@ const check=(name,ok,extra='')=>{if(!ok)failures++;log((ok?'PASS ':'FAIL ')+name
   await page.waitForFunction(()=>!document.getElementById('photoViewer').open);
   log('album after delete:',await text('albumCount'));
 
-  // dead-end check: go back to the answered question and empty it
+  // a finished page is locked: steps that are done cannot be reopened
+  await page.click('#todayTab');
   await page.evaluate(()=>goToTask(1));
-  await page.fill('#answer','');
-  const stuck=await page.evaluate(()=>({next:document.getElementById('flowNext').disabled,skip:document.getElementById('flowSkip').hidden}));
-  check('emptied answer still leaves a way forward',!(stuck.next&&stuck.skip),JSON.stringify(stuck));
-  // sketch step: undo everything
-  await page.evaluate(()=>goToTask(5));
-  await page.click('#undo');await page.click('#undo');
-  const stuck2=await page.evaluate(()=>({next:document.getElementById('flowNext').disabled,skip:document.getElementById('flowSkip').hidden}));
-  check('emptied sketch still leaves a way forward',!(stuck2.next&&stuck2.skip),JSON.stringify(stuck2));
+  const locked=await page.evaluate(()=>({at:flowIndex===flowTasks.length,back:document.getElementById('flowBack').hidden,note:!document.getElementById('flowLocked').hidden,answerHidden:document.querySelector('[data-task="answer"]').hidden}));
+  check('a finished page stays as written: no going back to edit',locked.at&&locked.back&&locked.note&&locked.answerHidden,JSON.stringify(locked));
   dl=null;
 
   // ---- Import the backup into a brand-new browser profile
