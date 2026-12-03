@@ -38,7 +38,8 @@ for name in site private cloud; do
   python3 -I scripts/quiz.py build/surprise-$name.html build/quiz-$name.html >/dev/null
   python3 -I scripts/cards.py build/quiz-$name.html build/cards-$name.html >/dev/null
   python3 -I scripts/keep.py build/cards-$name.html build/keep-$name.html >/dev/null
-  python3 -I scripts/update.py build/keep-$name.html build/final-$name.html >/dev/null
+  python3 -I scripts/update.py build/keep-$name.html build/update-$name.html >/dev/null
+  python3 -I scripts/more.py build/update-$name.html build/final-$name.html >/dev/null
   sed -i "s/__APP_VERSION__/$APPV/" build/final-$name.html
 done
 cp build/final-site.html site/index.html; cp build/final-private.html out/ikimize-ait.html; cp build/final-cloud.html test/www/cloud.html

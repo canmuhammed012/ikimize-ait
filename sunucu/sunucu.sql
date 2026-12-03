@@ -301,9 +301,9 @@ begin
       raise exception 'Geçersiz ruh hali.' using errcode = 'P0001';
     end if;
   elsif p_field = 'answer' then
-    if char_length(v) > 600 then raise exception 'Cevap çok uzun.' using errcode = 'P0001'; end if;
+    if char_length(v) > 1200 then raise exception 'Cevap çok uzun.' using errcode = 'P0001'; end if;
   elsif p_field = 'note' then
-    if char_length(v) > 240 then raise exception 'Not çok uzun.' using errcode = 'P0001'; end if;
+    if char_length(v) > 600 then raise exception 'Not çok uzun.' using errcode = 'P0001'; end if;
   elsif p_field = 'choice' then
     if v !~ '^[0-3]{3,4}$' then raise exception 'Geçersiz quiz cevabı.' using errcode = 'P0001'; end if;
   elsif p_field = 'song' then
@@ -401,7 +401,8 @@ begin
   if v_kind = 'react' then
     -- a reaction is one emoji, left by the one who sends it, on something the partner shared
     if v_person <> m.person or p_blob is not null or v_path is not null
-       or coalesce(p_record->>'emoji', '') not in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗')
+       -- any single emoji (no plain letters or digits)
+       or char_length(coalesce(p_record->>'emoji', '')) not between 1 and 12 or p_record->>'emoji' ~ '[\x00-\x7F]'
        or coalesce(p_record->>'type', '') not in ('answer', 'note', 'photo', 'sketch', 'song')
        or coalesce(p_record->>'owner', '') not in ('self', 'partner') or p_record->>'owner' = m.person
        or v_id <> 'react/' || v_day || '/' || (p_record->>'owner') || '/' || (p_record->>'type') then
@@ -593,7 +594,7 @@ begin
   end if;
   -- react:<what>:<emoji>:<day> — a single emoji on something the partner shared
   parts := regexp_match(p_kind, '^react:(answer|note|photo|sketch|song):([^:]{1,16}):(\d{4}-\d{2}-\d{2})$');
-  if parts is not null and parts[2] in ('❤️','😂','🥹','😍','🔥','👏','😮','🤗') then
+  if parts is not null and char_length(parts[2]) between 1 and 12 and parts[2] !~ '[\x00-\x7F]' then
     tag := 'react';
     body := 'Sevgilin ' || case parts[1] when 'answer' then 'cevabına' when 'note' then 'notuna' when 'photo' then 'fotoğrafına'
                                        when 'sketch' then 'çizimine' else 'şarkına' end || ' ' || parts[2] || ' bıraktı';
@@ -1163,7 +1164,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare m public.ia_members; t text := btrim(regexp_replace(coalesce(p_text, ''), '\s+', ' ', 'g'));
 begin
   m := public.ia_member();
-  if char_length(t) < 1 or char_length(t) > 120 then raise exception 'love-text'; end if;
+  if char_length(t) < 1 or char_length(t) > 240 then raise exception 'love-text'; end if;
   update public.ia_members set love_text = t, love_at = now() where user_id = m.user_id;
   return true;
 end $$;

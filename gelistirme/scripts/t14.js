@@ -26,7 +26,7 @@ const q=async t=>(await (await post('/__q',t)).json()).value;
   const noteItem=C.locator('#waitingList .waiting-item:has-text("notu")');
   check('the partner’s note is waiting, with a reaction button beside it',await noteItem.count()===1&&await noteItem.locator('.react-button').count()===1);
   await noteItem.locator('.react-button').click();
-  check('tapping it opens the eight emojis',await C.evaluate(()=>{const p=document.getElementById('reactPicker');return !p.hidden&&p.querySelectorAll('.react-choice').length===8&&p.getBoundingClientRect().top>0&&p.getBoundingClientRect().right<=innerWidth}));
+  check('tapping it opens twenty emojis and “+”',await C.evaluate(()=>{const p=document.getElementById('reactPicker');return !p.hidden&&p.querySelectorAll('.react-choice').length===21&&p.getBoundingClientRect().top>0&&p.getBoundingClientRect().right<=innerWidth}));
   await C.click('#reactPicker .react-choice:has-text("😂")');
   await C.waitForFunction(()=>reactionFor(today,otherRole(),'note')==='😂',null,{timeout:8000}).catch(()=>{});
   check('one tap leaves it, and the button now shows 😂',await C.evaluate(()=>document.getElementById('reactPicker').hidden&&reactionFor(today,otherRole(),'note')==='😂'&&document.querySelector('#waitingList .waiting-item .react-button.on')?.textContent==='😂'));
