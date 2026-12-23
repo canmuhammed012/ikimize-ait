@@ -704,5 +704,39 @@ css = """
 """
 rep('</style>', css + '</style>')
 
+
+# ---------------------------------------------------------------- layout fixes (23 Aralık akşamı)
+SEND_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg>'
+rep('<button type="submit" class="action" id="loveSend">Gönder ♡</button>',
+    '<button type="submit" class="action" id="loveSend" aria-label="Gönder">' + SEND_ICON + '<span class="send-word">Gönder</span></button>')
+rep("button.textContent=open<0?'Bugünün yanıtlarını gör':", "button.textContent=open<0?'Yanıtlarımızı gör':")
+rep('placeholder="Kendi planınızı yazın: ör. Cumartesi sahilde kahvaltı"', 'placeholder="Kendi planınız: ör. sahilde kahvaltı"')
+fix = """
+/* chat: the ready messages start inside the margin, the writing row sits on one line, nothing touches the bottom edge */
+.chat-sheet{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.chat-sheet>*:last-child{margin-bottom:0}
+.chat-sheet .love-chips{scroll-padding-inline:12px;padding:6px 12px 6px}.chat-sheet .love-chips::after{content:"";flex:0 0 4px}
+.chat-sheet .love-own{gap:6px;margin:6px 12px 0}.love-own .action{margin:0}
+.chat-sheet .love-own input{min-height:46px;border-radius:23px;padding:10px 16px}
+.chat-sheet .chat-attach{width:46px;height:46px;font-size:19px}
+.chat-sheet #loveSend{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:auto;min-height:46px;height:46px;padding:0 16px;border-radius:23px;font-size:15px}
+@media(max-width:420px){.chat-sheet #loveSend{width:46px;padding:0}.chat-sheet #loveSend .send-word{display:none}}
+.chat-sheet .love-status{margin:6px 16px 0}
+.chat-pending,.chat-record{margin-left:12px;margin-right:12px}
+.chat-top{gap:12px}.chat-top>div{min-width:0}.chat-top .love-wait{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sheet .chat{padding:12px 14px 16px}
+/* the first screen: one rhythm between cards */
+.year-banner{margin:0 0 22px}
+.ritual-card,.care-card{margin:0 0 18px}
+#loveCard+.ritual-card[hidden]+.care-card{margin-top:0}
+/* Birlikte: the new cards keep the same gap as the rest */
+.weekly-goal,.jar-card,.year-card{margin:0 0 18px}
+.jar-words h3{overflow-wrap:anywhere}
+.jar-ideas .love-chip{min-height:38px;padding:7px 12px;font-size:13.5px}
+.goal-people{row-gap:6px}
+.chat-menu{flex-wrap:nowrap;gap:2px;max-width:100%;border-radius:24px}.chat-emoji{width:36px;height:36px;font-size:20px;flex:none}
+.chat-delete{flex:none;margin-left:2px;padding:0 10px}
+@media(max-width:400px){.chat-hero-cta{font-size:14px}}
+"""
+rep('</style>', fix + '</style>')
 open(dst, 'w', encoding='utf-8').write(s)
 print('r19 ok', len(s))

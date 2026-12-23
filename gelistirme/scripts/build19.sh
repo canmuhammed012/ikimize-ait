@@ -10,6 +10,6 @@ python3 -c "
 s=open('work/new19.html',encoding='utf-8').read();open('work/new19.js','w',encoding='utf-8').write(s[s.rindex('<script>')+8:s.rindex('</script>')])
 t=s.replace(\"const cloud={url:'https://olobltglmbeazloffydf.supabase.co',key:'sb_publishable_-jKPUHzzcP_a7xQyVh4UMw_HjtblugL'};\",\"const cloud={url:'http://127.0.0.1:8787',key:'testkey'};\",1);assert t!=s;open('test/www/cloud.html','w',encoding='utf-8').write(t)"
 node --check work/new19.js
-python3 -c "import json,sys;print(json.dumps({'v':sys.argv[1],'not':'Günaydın–iyi geceler ritüeli, hayal kumbarası, 2026 yıl hikâyeniz, mesajlara tepki ve “yazıyor…” göstergesi ♡'},ensure_ascii=False))" "$V" > work/version19.json
+python3 -c "import json,sys;print(json.dumps({'v':sys.argv[1],'not':'Mesajlaşma ekranı ve ana sayfadaki kaymalar düzeltildi; günaydın–iyi geceler, hayal kumbarası, 2026 yıl hikâyeniz ve mesajlara tepki ♡'},ensure_ascii=False))" "$V" > work/version19.json
 cp work/icerik3.json test/www/icerik.json
 echo BUILD19_OK $V

@@ -246,6 +246,31 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 :root[data-theme=dark] .jar-card{background:linear-gradient(135deg,#2a2416,#2a1b26);border-color:#5a4a22}:root[data-theme=dark] .jar-card.full{background:linear-gradient(135deg,#17261d,#2a2416)}
 :root[data-theme=dark] .jar-add input,:root[data-theme=dark] .jar-form input,:root[data-theme=dark] .jar-form select{background:#1d1620;border-color:#463440}:root[data-theme=dark] .jar-list li{border-color:#3a2b37}
 :root[data-theme=dark] .year-card{background:linear-gradient(135deg,#241b33,#2a1b26);border-color:#4a3a6b}
+
+/* chat: the ready messages start inside the margin, the writing row sits on one line, nothing touches the bottom edge */
+.chat-sheet{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.chat-sheet>*:last-child{margin-bottom:0}
+.chat-sheet .love-chips{scroll-padding-inline:12px;padding:6px 12px 6px}.chat-sheet .love-chips::after{content:"";flex:0 0 4px}
+.chat-sheet .love-own{gap:6px;margin:6px 12px 0}.love-own .action{margin:0}
+.chat-sheet .love-own input{min-height:46px;border-radius:23px;padding:10px 16px}
+.chat-sheet .chat-attach{width:46px;height:46px;font-size:19px}
+.chat-sheet #loveSend{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;width:auto;min-height:46px;height:46px;padding:0 16px;border-radius:23px;font-size:15px}
+@media(max-width:420px){.chat-sheet #loveSend{width:46px;padding:0}.chat-sheet #loveSend .send-word{display:none}}
+.chat-sheet .love-status{margin:6px 16px 0}
+.chat-pending,.chat-record{margin-left:12px;margin-right:12px}
+.chat-top{gap:12px}.chat-top>div{min-width:0}.chat-top .love-wait{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sheet .chat{padding:12px 14px 16px}
+/* the first screen: one rhythm between cards */
+.year-banner{margin:0 0 22px}
+.ritual-card,.care-card{margin:0 0 18px}
+#loveCard+.ritual-card[hidden]+.care-card{margin-top:0}
+/* Birlikte: the new cards keep the same gap as the rest */
+.weekly-goal,.jar-card,.year-card{margin:0 0 18px}
+.jar-words h3{overflow-wrap:anywhere}
+.jar-ideas .love-chip{min-height:38px;padding:7px 12px;font-size:13.5px}
+.goal-people{row-gap:6px}
+.chat-menu{flex-wrap:nowrap;gap:2px;max-width:100%;border-radius:24px}.chat-emoji{width:36px;height:36px;font-size:20px;flex:none}
+.chat-delete{flex:none;margin-left:2px;padding:0 10px}
+@media(max-width:400px){.chat-hero-cta{font-size:14px}}
 </style>
 <script src="gsap.min.js" defer></script>
 </head>
@@ -464,7 +489,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
    <button type="button" class="capsule-history" id="capsuleHistory" aria-haspopup="dialog" hidden></button>
    <dialog class="star-dialog archive-dialog" id="capsuleArchive" aria-labelledby="archiveTitle"><div class="star-dialog-head"><div><div class="kicker">✉ Zaman kapsülleri</div><h3 id="archiveTitle">Geçmiş zarflar</h3><p class="star-dialog-day">Açılmış bütün zarflarınız, en yenisi üstte.</p></div><button type="button" class="memory-close" id="archiveClose" aria-label="Kapat">×</button></div><div id="capsuleArchiveList" class="archive-list"></div></dialog>
   </section>
-  <section class="card extras-card" id="plansSection"><div class="step">✦ Quizden randevuya</div><h3>Birlikte yapalım</h3><p class="muted">Quizde aynı etkinliği seçtiğinizde fikir buraya gelir. Tarih koyun, yapınca “✓ Yaptık!” deyin.</p><p class="plan-score" id="planScore"></p><div id="planList" class="extra-list"></div><form class="plan-add" id="planAdd"><input type="text" id="planAddText" maxlength="150" placeholder="Kendi planınızı yazın: ör. Cumartesi sahilde kahvaltı" aria-label="Yeni ortak plan" autocomplete="off" enterkeyhint="done"><button type="submit" class="action" id="planAddBtn" disabled>＋ Ekle</button></form><p class="creative-small" id="planAddStatus" role="status"></p></section>
+  <section class="card extras-card" id="plansSection"><div class="step">✦ Quizden randevuya</div><h3>Birlikte yapalım</h3><p class="muted">Quizde aynı etkinliği seçtiğinizde fikir buraya gelir. Tarih koyun, yapınca “✓ Yaptık!” deyin.</p><p class="plan-score" id="planScore"></p><div id="planList" class="extra-list"></div><form class="plan-add" id="planAdd"><input type="text" id="planAddText" maxlength="150" placeholder="Kendi planınız: ör. sahilde kahvaltı" aria-label="Yeni ortak plan" autocomplete="off" enterkeyhint="done"><button type="submit" class="action" id="planAddBtn" disabled>＋ Ekle</button></form><p class="creative-small" id="planAddStatus" role="status"></p></section>
  </div>
  <section class="card extras-card backup-info" id="accountCard" hidden><div class="step">♡ Sen</div><h3 id="profileTitle" tabindex="-1">Bilgilerin ve bildirimler</h3>
   <p class="muted" id="accountInfo"></p>
@@ -492,7 +517,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
  <p id="relayDialogStatus" class="creative-small" role="status"></p>
 </dialog>
 </main>
-<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><span aria-hidden="true">📷</span><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><span aria-hidden="true">🎤</span></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="200" placeholder="Bir mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend">Gönder ♡</button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><div class="confetti" id="confetti" aria-hidden="true"></div>
+<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><span aria-hidden="true">📷</span><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><span aria-hidden="true">🎤</span></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="200" placeholder="Bir mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend" aria-label="Gönder"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg><span class="send-word">Gönder</span></button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><div class="confetti" id="confetti" aria-hidden="true"></div>
 <div id="reactPicker" class="react-picker" role="group" aria-label="Tepki seç" hidden></div><footer>♡ &nbsp; İkimizin arasında.</footer>
 </div><script>
 const $=id=>document.getElementById(id);
@@ -2357,7 +2382,7 @@ function syncHeroCta(){
  const pending=completedTasks().slice(0,requiredTasks).indexOf(false);
  const all=completedTasks(),open=pending>=0?pending:!all[6]&&!finished?6:-1,label=open>=0?flowTasks[open][1]:'';
  button.hidden=!ready||!mediaReady;
- button.textContent=open<0?'Bugünün yanıtlarını gör':done?'Devam et · '+label:'Güne başla ♡';
+ button.textContent=open<0?'Yanıtlarımızı gör':done?'Devam et · '+label:'Güne başla ♡';
 
 }
 
@@ -5908,7 +5933,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612231956';
+const appVersion='202612232022';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
