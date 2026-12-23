@@ -14,6 +14,7 @@ from psycopg2.extras import Json
 DSN = "host=127.0.0.1 port=5544 user=postgres dbname=ia"
 access, refresh = {}, {}      # token -> user id
 recovery, allowed = set(), set()   # addresses with an open recovery link; addresses the mailer accepts
+SENT = []
 TTL = [3600]                  # seconds an access token lives; tests may shorten it
 
 
@@ -94,6 +95,21 @@ class Handler(BaseHTTPRequestHandler):
             if not self.headers.get('apikey'):
                 return self.reply(401, {'message': 'No API key found in request'})
             bearer = (self.headers.get('Authorization') or '').removeprefix('Bearer ')
+            if url.path == '/functions/v1/ia-notify':   # stand-in for the notifier: plan only, nothing is pushed
+                data = json.loads(raw or b'{}')
+                known = access.get(bearer)
+                if not known:
+                    return self.reply(401, {'error': 'auth'})
+                if data.get('action') == 'key':
+                    return self.reply(200, {'publicKey': 'BCjnMAyF5h5QvR1d9WxTVZXQd7pQ2W3oM7mTqXnS5GQ0VxV9b1fR1cJ5uZr6R6bqv2z1sG3Q4mY0Q8cZ4H2wQkE'})
+                cur.execute('select public.ia_push_plan(%s, %s)', (known[0], data.get('kind', '')))
+                plan = cur.fetchone()[0]
+                SENT.append(plan)
+                if not plan.get('send'):
+                    return self.reply(200, {'sent': 0, 'why': plan.get('why')})
+                return self.reply(200, {'sent': len(plan['targets']), 'devices': len(plan['targets'])})
+            if url.path == '/__sent':
+                return self.reply(200, SENT[-20:])
             if url.path.startswith('/auth/v1/'):
                 data = json.loads(raw or b'{}')
                 what = url.path[len('/auth/v1/'):]
