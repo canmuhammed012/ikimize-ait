@@ -63,6 +63,10 @@ DIALOGS = ('<dialog id="placeDialog" class="quiz-dialog place-dialog" aria-label
            '<p class="creative-small" id="placeStatus" role="status"></p>'
            '<div class="tour-actions"><button type="button" class="quiz-back" id="placeCancel">Vazgeç</button>'
            '<button type="button" class="action" id="placeSave" disabled>Kaydet</button></div></dialog>'
+           '<dialog id="placeView" class="quiz-dialog place-view" aria-labelledby="pvTitle">'
+           '<div class="pv-head"><div><h3 id="pvTitle"></h3><p class="pv-sub" id="pvSub"></p></div>'
+           '<button type="button" class="pv-close" id="pvClose" aria-label="Kapat">✕</button></div>'
+           '<div class="pv-body" id="pvBody"></div></dialog>'
            '<dialog id="lockScreen" class="lock-screen" aria-label="Uygulama kilidi">'
            '<img class="lock-logo" src="icon-192.png" alt="" width="84" height="84">'
            '<p class="lock-title" id="lockTitle">İkimize Ait</p><p class="lock-sub" id="lockSub">Kilidi açmak için PIN’ini gir</p>'
@@ -276,6 +280,7 @@ async function loadPlaces(){
 }
 const placeDate=d=>new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 function renderPlaces(){
+ if(viewing!==null&&$('placeView').open){const np=places.find(x=>x.id===viewing);if(!np)$('placeView').close();else if(!$('pvBody').querySelector('.pv-add.busy'))openPlaceView(np)}
  const card=$('mapCard');card.hidden=!(cloudMode&&cloudStatus?.together&&ready);
  if(card.hidden)return;
  $('mapCount').textContent=places.length?places.length+' yer':'';
@@ -299,7 +304,7 @@ async function drawMap(){
  setTimeout(()=>mapObj.invalidateSize(),60);
  mapLayer.clearLayers();placeMarkers.clear();
  const icon=L.divIcon({className:'heart-pin',html:'<span><b>♥</b></span>',iconSize:[34,34],iconAnchor:[17,32],popupAnchor:[0,-30]});
- for(const p of places){const mk=L.marker([p.lat,p.lng],{icon}).addTo(mapLayer);mk.bindPopup(()=>placePopup(p),{maxWidth:260});placeMarkers.set(p.id,mk)}
+ for(const p of places){const mk=L.marker([p.lat,p.lng],{icon}).addTo(mapLayer);mk.on('click',()=>openPlaceView(p));placeMarkers.set(p.id,mk)}
  if(places.length&&!mapObj._fitted){mapObj._fitted=true;const b=L.latLngBounds(places.map(p=>[p.lat,p.lng]));mapObj.fitBounds(b.pad(.3),{maxZoom:13})}
 }
 const placeImgs=new Map();
@@ -330,25 +335,40 @@ async function addPlacePics(p,files,status){
  places=await rpc('ia_place_photos',{p_id:p.id,p_photos:paths});
  status.textContent='';return true;
 }
-function placePopup(p){
- const box=element('div','','place-pop');
- box.append(element('strong',p.name),element('small',placeDate(p.day)));
- if(p.note)box.append(element('p',p.note));
- const pics=element('div','','pp-pics');
- for(const path of p.photos||[])picThumb(path,pics);
- for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);pics.append(img)}}
- if(pics.children.length)box.append(pics);
- const st=element('p','','pp-status');
+let viewing=null;
+function openPlaceView(p){
+ viewing=p.id;
+ $('pvTitle').textContent=p.name;
+ $('pvSub').textContent=placeDate(p.day)+' · '+(p.mine?'Senin eklediğin':'Onun eklediği');
+ const body=$('pvBody'),nodes=[];
+ const gal=element('div','','pv-gallery');
+ for(const path of p.photos||[])picThumb(path,gal);
+ for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);gal.append(img)}}
+ const count=gal.children.length;
+ if(count){
+  nodes.push(gal);
+  if(count>1){const dots=element('p','1 / '+count,'pv-count');gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/Math.max(1,gal.clientWidth));dots.textContent=(Math.min(count,i+1))+' / '+count},{passive:true});nodes.push(dots)}
+ }else nodes.push(element('div','📷 Bu yerin henüz fotoğrafı yok','pv-empty'));
+ if(p.note)nodes.push(element('p',p.note,'pv-note'));
+ const st=element('p','','pv-status');st.setAttribute('role','status');
+ const acts=element('div','','pv-actions');
  if((p.photos||[]).length<8){
-  const add=element('label','📷 Fotoğraf ekle','pp-add');const inp=element('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;add.append(inp);
-  inp.onchange=async()=>{const files=inp.files;if(!files?.length)return;try{if(await addPlacePics(p,files,st)){renderPlaces();const np=places.find(x=>x.id===p.id);if(np)setTimeout(()=>placeMarkers.get(np.id)?.openPopup(),120)}}catch(e){st.textContent=e.api?e.message:'Kaydedilemedi.'}inp.value=''};
-  box.append(add);
+  const add=element('label',count?'📷 Fotoğraf ekle':'📷 İlk fotoğrafı ekle','action pv-add');const inp=element('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;add.append(inp);
+  inp.onchange=async()=>{const files=inp.files;if(!files?.length)return;add.classList.add('busy');
+   try{if(await addPlacePics(p,files,st)){renderPlaces();const np=places.find(x=>x.id===p.id);if(np&&$('placeView').open&&viewing===np.id)openPlaceView(np)}}
+   catch(e){st.textContent=e.api?e.message:'Kaydedilemedi.'}
+   add.classList.remove('busy');inp.value=''};
+  acts.append(add);
  }
- box.append(st);
- if(p.mine){const del=element('button','Bu yeri sil','pp-del');del.type='button';del.onclick=async()=>{if(!confirm('“'+p.name+'” haritadan silinsin mi?'))return;try{places=await rpc('ia_place_delete',{p_id:p.id});mapObj?.closePopup();renderPlaces()}catch(e){alert(e.api?e.message:'Silinemedi.')}};box.append(del)}
- return box;
+ if(p.mine){const del=element('button','Bu yeri sil','pv-del');del.type='button';del.onclick=async()=>{if(!confirm('“'+p.name+'” haritadan silinsin mi?'))return;try{places=await rpc('ia_place_delete',{p_id:p.id});$('placeView').close();renderPlaces()}catch(e){st.textContent=e.api?e.message:'Silinemedi.'}};acts.append(del)}
+ nodes.push(acts,st);
+ body.replaceChildren(...nodes);
+ if(!$('placeView').open)$('placeView').showModal();
 }
-function focusPlace(p){if(!mapObj)return;mapObj.flyTo([p.lat,p.lng],Math.max(mapObj.getZoom(),13),{duration:.8});setTimeout(()=>placeMarkers.get(p.id)?.openPopup(),850)}
+$('pvClose').onclick=()=>$('placeView').close();
+$('placeView').addEventListener('click',e=>{if(e.target===$('placeView'))$('placeView').close()});
+$('placeView').addEventListener('close',()=>{viewing=null});
+function focusPlace(p){if(mapObj)mapObj.flyTo([p.lat,p.lng],Math.max(mapObj.getZoom(),13),{duration:.8});openPlaceView(p)}
 let placeFiles=[];
 function drawPlaceFiles(){
  $('placePics').replaceChildren(...placeFiles.map((f,i)=>{const w=element('span','','pp-new');const img=element('img');img.alt='Eklenecek fotoğraf';img.src=f.url;const x=element('button','✕','ab-x');x.type='button';x.setAttribute('aria-label','Fotoğrafı çıkar');x.onclick=()=>{URL.revokeObjectURL(f.url);placeFiles.splice(i,1);drawPlaceFiles()};w.append(img,x);return w}));
@@ -637,6 +657,24 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pp-pics img.pp-wait{background:#eee}
 .pp-add{margin-top:8px;align-self:flex-start;padding:7px 12px;border-radius:999px;background:#f6e4ee;color:#5b2150;font:650 13px var(--sans);cursor:pointer}
 .pp-status{margin:4px 0 0!important;font-size:12.5px;color:#76606e}
+.place-view{text-align:left;max-width:460px;width:calc(100vw - 24px);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+.pv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pv-head h3{text-align:left;margin:0;font:800 20px/1.2 var(--sans);color:var(--ink)}
+.pv-sub{margin:4px 0 0;color:var(--sub);font-size:13.5px}
+.pv-close{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--blush);color:var(--ink);font-size:15px;cursor:pointer}
+.pv-gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
+.pv-gallery::-webkit-scrollbar{display:none}
+.pv-gallery img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:center;cursor:zoom-in;background:var(--blush)}
+.pv-gallery img.pp-wait{min-height:200px}
+.pv-count{margin:6px 0 0;text-align:center;color:var(--sub);font-size:12.5px}
+.pv-empty{display:grid;place-items:center;min-height:120px;border:1px dashed var(--line);border-radius:16px;color:var(--sub);font-size:14px}
+.pv-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--blush);color:var(--ink);font-size:15px;line-height:1.45}
+.pv-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pv-add{display:inline-flex;align-items:center;cursor:pointer}
+.pv-add.busy{opacity:.6;pointer-events:none}
+.pv-del{border:0;background:none;color:#b03a5b;font:600 14px var(--sans);cursor:pointer;padding:8px 4px}
+.pv-status{min-height:0;margin:8px 0 0;color:var(--sub);font-size:13px}
+.pv-status:empty{display:none}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* the lock */
