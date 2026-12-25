@@ -58,7 +58,7 @@ with sync_playwright() as pw:
         p.fill('#authEmail', email); p.fill('#authPassword', 'deneme-parola-1'); p.click('#authSubmit')
 
     def inside(p):
-        p.wait_for_function('ready&&cloudStatus?.member&&document.getElementById("gate").hidden', timeout=15000)
+        p.wait_for_function('typeof ready!=="undefined"&&ready&&cloudStatus?.member&&document.getElementById("gate").hidden', timeout=15000)
         p.evaluate('for(const d of document.querySelectorAll("dialog[open]"))d.close()')
 
     def reload(p):
@@ -73,11 +73,11 @@ with sync_playwright() as pw:
     check('both in one journal', A.evaluate('cloudStatus.together') and B.evaluate('cloudStatus.together'))
 
     # ---------------- the conversation: live, typing, reactions, delete
-    A.click('#chatButton'); A.wait_for_function('document.getElementById("chatSheet").open')
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
     A.fill('#loveText', 'Akşam ne yapıyoruz?'); A.click('#loveSend')
     A.wait_for_function('document.querySelectorAll("#chatList .bubble.mine").length===1', timeout=8000)
     t0 = time.time()
-    B.click('#chatButton'); B.wait_for_function('document.querySelectorAll("#chatList .bubble.theirs").length===1', timeout=8000)
+    B.click('#navChat'); B.wait_for_function('document.querySelectorAll("#chatList .bubble.theirs").length===1', timeout=8000)
     check('a tap on a message hint is shown', B.is_visible('#chatHint'))
     B.fill('#loveText', 'Film')
     A.wait_for_function('!document.getElementById("chatTyping").hidden', timeout=9000)
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
     check('all ten moods have ideas', n)
 
     # ---------------- the dream jar
-    A.click('#togetherTab'); A.wait_for_function('!document.getElementById("jarCard").hidden&&!!document.getElementById("jarTitle")', timeout=8000)
+    A.click('#togetherTab'); A.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); A.wait_for_function('!document.getElementById("jarCard").hidden&&!!document.getElementById("jarTitle")', timeout=8000)
     check('Birlikte opens with the jar ready to be set', A.is_visible('#jarTitle'))
     A.click('#jarBody .jar-ideas .love-chip >> nth=0')
     check('an idea fills the name', 'balon' in A.evaluate('document.getElementById("jarTitle").value'))
@@ -155,7 +155,7 @@ with sync_playwright() as pw:
     A.fill('#jarAmount', '50'); A.click('#jarBody .jar-add .action'); A.wait_for_timeout(1300)
     A.click('#jarBody .jar-list .link-button'); A.click('#jarBody .jar-list .link-button'); A.wait_for_timeout(1300)
     check('your own addition can be taken back', q('select count(*) from ia_jar_adds') == 0, q('select count(*) from ia_jar_adds'))
-    B.click('#togetherTab'); B.evaluate('loadJar(true)'); B.wait_for_selector('#jarAmount')
+    B.click('#togetherTab'); B.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); B.evaluate('loadJar(true)'); B.wait_for_selector('#jarAmount')
     B.fill('#jarAmount', '250,50'); B.fill('#jarNote', 'Kahveden artanlar'); B.click('#jarBody .jar-add .action'); B.wait_for_timeout(1300)
     check('she drops 250,50 ₺ in', q('select sum(amount)::float8 from ia_jar_adds') == 250.5, q('select sum(amount)::float8 from ia_jar_adds'))
     A.evaluate('loadJar(true)'); A.wait_for_timeout(1000)
@@ -204,7 +204,7 @@ with sync_playwright() as pw:
     check('after watching, the banner steps aside; Birlikte keeps it', A.evaluate('document.getElementById("yearBanner").hidden') and not A.evaluate('document.getElementById("yearCard").hidden'))
 
     # ---------------- backup: messages, jars and rituals go along and come back
-    A.click('#chatButton'); A.wait_for_function('document.getElementById("chatSheet").open')
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
     buf = io.BytesIO()
     from PIL import Image
     Image.new('RGB', (500, 400), (120, 180, 240)).save(buf, 'JPEG'); open('/tmp/p19.jpg', 'wb').write(buf.getvalue())

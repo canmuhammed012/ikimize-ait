@@ -271,13 +271,280 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 .chat-menu{flex-wrap:nowrap;gap:2px;max-width:100%;border-radius:24px}.chat-emoji{width:36px;height:36px;font-size:20px;flex:none}
 .chat-delete{flex:none;margin-left:2px;padding:0 10px}
 @media(max-width:400px){.chat-hero-cta{font-size:14px}}
+
+/* ===== güncelleme 20: yeni görünüm ===== */
+:root{--plum:#4a1f45;--plum2:#6b2c5f;--berry:#b8467f;--blush:#fbe6f0;--gold:#f4b740;--card:#fffcfe;--r-lg:26px;--r-md:18px;--r-sm:12px;--shadow:0 1px 0 #ffffff inset,0 10px 30px -18px #5b1f4a66}
+:root[data-theme=dark]{--card:#211722;--blush:#3a2333;--shadow:0 10px 30px -20px #000c}
+body{-webkit-tap-highlight-color:transparent}
+/* top bar */
+.top{min-height:60px}
+.top-actions{display:flex;align-items:center;gap:4px}
+.level-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 9px;border-radius:17px;border:0;background:linear-gradient(135deg,#ffd774,#f4a93a);color:#5a2d05;font:800 14px/1 system-ui,sans-serif;box-shadow:0 4px 12px -4px #e39a2a99;cursor:pointer}
+.level-chip .lv-star{font-size:15px}
+.top-actions #profileTab{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:var(--blush);color:var(--wine);cursor:pointer}
+.top-actions #profileTab[hidden]{display:none}
+.top-actions #profileTab svg{width:21px;height:21px;display:block}
+.top-actions #profileTab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top-actions #profileTab[aria-selected=true]{background:var(--wine);color:#fff}
+#chatButton{display:none!important}
+/* bottom bar: five places, messages raised in the middle */
+nav .nav-chat{position:relative}
+nav .nav-chat[hidden]{display:none}
+nav .nav-chat svg{width:26px!important;height:26px!important;padding:8px;box-sizing:content-box;border-radius:50%;background:linear-gradient(140deg,#ff8fc0,#c4407f);color:#fff;margin-top:-22px;box-shadow:0 8px 18px -6px #c4407fcc,0 0 0 4px #3f1d37}
+:root[data-theme=dark] nav .nav-chat svg{box-shadow:0 8px 18px -6px #000,0 0 0 4px #1d121c}
+nav .nav-count{position:absolute;top:-14px;left:calc(50% + 8px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--gold);color:#4a2200;font:800 11px/19px system-ui,sans-serif;box-sizing:border-box}
+nav .nav-count[hidden]{display:none}
+/* hero: shorter, the level sits inside */
+.hero-level{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:8px;align-items:center;width:100%;max-width:360px;margin-top:14px;padding:11px 14px;border-radius:18px;border:1px solid #ffffff2e;background:#ffffff1f;color:inherit;text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-level[hidden]{display:none}
+.lv-badge{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ffd774,#f4a93a);color:#5a2d05;font:800 17px/1 system-ui,sans-serif;box-shadow:0 6px 14px -6px #e39a2a;grid-row:1/3}
+.lv-badge.big{width:58px;height:58px;border-radius:18px;font-size:26px}
+.lv-words{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lv-words strong{font:700 15px/1.2 system-ui,sans-serif}
+.lv-words small{font-size:12.5px;opacity:.82}
+.lv-bar{display:block;height:8px;border-radius:4px;background:#ffffff33;overflow:hidden}
+.lv-bar i{display:block;height:100%;width:3%;border-radius:4px;background:linear-gradient(90deg,#ffd774,#ff9ccc);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.lv-bar.wide{height:10px;background:var(--blush);margin:14px 0 6px}
+@media(max-width:560px){
+ .hero{min-height:0;grid-template-columns:1fr 34%;margin:14px 0 18px}
+ .hero h1{font-size:clamp(30px,9vw,40px);line-height:1.02}
+ .hero-copy>p{display:none}
+ .hero-copy{padding:22px 0 20px 20px}
+ .hero-level{max-width:none}
+}
+/* today's couple quests */
+.quest-card{margin:0 0 18px;padding:18px 16px 14px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.quest-card[hidden]{display:none}
+.quest-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.quest-head h2{margin:0;font:700 20px/1.2 var(--serif);color:var(--ink)}
+.quest-gain{font:800 13px/1 system-ui,sans-serif;color:#b0700b;white-space:nowrap}
+:root[data-theme=dark] .quest-gain{color:var(--gold)}
+.quest-list{display:flex;flex-direction:column;gap:8px}
+.quest{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:var(--r-md);border:1px solid transparent;background:var(--blush);color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s}
+.quest:active{transform:scale(.98)}
+.quest-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--card);font-size:22px}
+.quest-words{display:flex;flex-direction:column;gap:2px;min-width:0}
+.quest-words strong{font:650 15px/1.25 system-ui,sans-serif}
+.quest-words small{font-size:12.5px;color:var(--sub)}
+.quest-who{display:flex;gap:4px}
+.quest-who .who{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;border:1.5px dashed #d9a6c2;color:var(--sub);font:700 11.5px/1 system-ui,sans-serif;box-sizing:border-box}
+.quest-who .who.ok{border:0;background:#2f9e6b;color:#fff;font-size:15px}
+.quest.done{background:#e7f6ee;border-color:#bfe6d1}
+:root[data-theme=dark] .quest.done{background:#173327;border-color:#245a40}
+.quest.done .quest-words small{color:#2a7a54}
+:root[data-theme=dark] .quest.done .quest-words small{color:#7fd5a8}
+.quest-foot{margin:10px 4px 0;font-size:13px;color:var(--sub)}
+.quest-card.all-done{background:linear-gradient(160deg,#fff7e0,#ffeef6);border-color:#f3d48f}
+:root[data-theme=dark] .quest-card.all-done{background:linear-gradient(160deg,#3a2c14,#341f2e);border-color:#6b5326}
+/* level sheet */
+.level-dialog{max-width:420px}
+.level-top{display:flex;align-items:center;gap:14px}
+.level-top h3{margin:0 0 4px}
+.level-top p{margin:0}
+.level-split{display:flex;flex-direction:column;gap:4px;margin:10px 0 6px;font-size:14px;color:var(--sub)}
+.level-dialog h4{margin:16px 0 8px;font:700 15px/1.2 system-ui,sans-serif}
+.level-ways{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.level-ways li{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.level-ways b{color:#b0700b;white-space:nowrap}
+:root[data-theme=dark] .level-ways b{color:var(--gold)}
+.level-ladder{display:flex;flex-direction:column;gap:6px}
+.ladder-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--blush);font-size:14px}
+.ladder-row b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--card)}
+.ladder-row small{color:var(--sub)}
+/* points toast */
+.xp-toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));z-index:90;margin:0;padding:10px 18px;border-radius:22px;background:#2b1427;color:#ffe3a1;font:800 15px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px -10px #000a;transform:translateX(-50%);pointer-events:none}
+.xp-toast[hidden]{display:none}
+.xp-toast.go{animation:xp-pop 2.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xp-pop{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+@media(prefers-reduced-motion:reduce){.xp-toast.go{animation:none}.lv-bar i{transition:none}}
+/* calmer, more consistent cards everywhere */
+.card{border-radius:var(--r-lg)}
+.card,.waiting,.daily-flow{box-shadow:var(--shadow)}
+/* chat: a fixed frame that follows the visible screen; the writing row never moves */
+html.chat-on,html.chat-on body{overflow:hidden;overscroll-behavior:none}
+.chat-sheet{position:fixed;inset:0 auto auto 0;margin:0;width:100vw;max-width:100vw;height:var(--vvh,100dvh);max-height:none;transform:translateY(var(--vvt,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.chat-sheet{inset:0;margin:auto;width:min(560px,100vw);height:min(780px,var(--vvh,100dvh));border-radius:24px;transform:none}}
+.chat-sheet .chat-top{flex:none}
+.chat-sheet .chat{overscroll-behavior:contain}
+.chat-sheet .love-wait{display:none}
+.chat-sheet .love-own{position:relative;flex:none;display:flex;align-items:center;gap:8px;margin:6px 12px 0}
+.chat-sheet .chat-attach{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;margin:0;box-sizing:border-box;line-height:0;color:var(--wine);vertical-align:middle}
+.chat-sheet .chat-attach svg{display:block;width:22px;height:22px;flex:none}
+.chat-sheet .chat-attach .sr{position:absolute}
+.chat-sheet .love-own input{flex:1;height:46px;min-height:46px;margin:0;box-sizing:border-box;font-size:16px}
+.chat-sheet #loveSend{flex:none;margin:0;box-sizing:border-box}
+.chat-sheet .love-status{position:absolute;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));margin:0;padding:0;text-align:center;pointer-events:none;z-index:2}
+.chat-sheet .love-status:not(:empty){padding:7px 12px;border-radius:14px;background:#2b1427e6;color:#fff;font-size:13px}
+.chat-sheet{position:fixed}
+.chat-sheet .chat-typing{flex:none}
+.chat-sheet .love-chips{flex:none}
+:root[data-theme=dark] .chat-sheet .chat-attach{color:#f3c6dc}
+
+/* ===== günün oyunu ===== */
+.game-card{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;margin:0 0 18px;padding:18px;border-radius:var(--r-lg);background:linear-gradient(135deg,#3b1a4a,#7a2c6b 60%,#c2477f);color:#fff;overflow:hidden;box-shadow:0 18px 40px -24px #5b1f4a}
+.game-card[hidden]{display:none}
+.game-card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff14}
+.game-badge{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#ffd774;color:#5a2d05;font:800 30px/1 var(--serif);transform:rotate(-6deg);box-shadow:0 8px 18px -8px #000}
+.game-words h2{margin:0 0 3px;font:700 19px/1.2 system-ui,sans-serif;color:#fff}
+.game-words p{margin:0;font-size:13.5px;line-height:1.4;color:#f6dcea}
+.game-mini{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.game-mini .gm{padding:4px 10px;border-radius:12px;background:#ffffff26;font:700 12.5px/1.2 system-ui,sans-serif}
+.game-go{position:relative;z-index:1;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fff;color:#6b2a5d;font:800 15px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px #000}
+.game-go:active{transform:scale(.96)}
+@media(max-width:380px){.game-card{grid-template-columns:48px 1fr}.game-badge{width:48px;height:48px}.game-go{grid-column:1/-1}}
+.game-sheet{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(120% 70% at 50% 0%,#7a2c6b 0%,#3b1a4a 55%,#24102e 100%);color:#fff;display:none;flex-direction:column}
+.game-sheet[open]{display:flex}
+.game-sheet::backdrop{background:#1a0a1f}
+@media(min-width:700px){.game-sheet{inset:0;margin:auto;width:min(520px,100vw);height:min(820px,100dvh);border-radius:28px}}
+.game-top{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.game-step{font:800 15px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.game-kind{padding:5px 10px;border-radius:11px;background:#ffffff1f;font:700 12px/1 system-ui,sans-serif}
+.game-kind:empty{display:none}
+.game-kind[data-kind=s]{background:#ff8fc033}
+.game-x{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:17px;cursor:pointer}
+.game-time{height:6px;margin:0 16px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.game-time[hidden]{display:none}
+.game-time i{display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,#ffd774,#ff9ccc)}
+.game-time.late i{background:#ff6b8b}
+.game-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+.game-wait{margin:auto;opacity:.8}
+.game-intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:4vh}
+.game-hero{font-size:64px;line-height:1}
+.game-h{margin:6px 0 4px;font:800 27px/1.15 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.game-rules{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
+.game-rules li{padding:12px 14px;border-radius:16px;background:#ffffff14;font-size:14.5px;line-height:1.4}
+.game-note{margin:6px 0 0;color:#ffd774;font-weight:700}
+.game-primary{margin-top:auto;min-height:54px;border:0;border-radius:27px;background:#fff;color:#5b2350;font:800 17px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 26px -14px #000}
+.game-primary:active{transform:scale(.98)}
+.game-q{display:flex;flex-direction:column;gap:14px}
+.game-qtext{margin:6px 2px 0;font:700 clamp(21px,5.6vw,26px)/1.3 system-ui,sans-serif;color:#fff;text-wrap:balance}
+.game-hint{margin:-4px 2px 0;font-size:13px;color:#f6dcea}
+.game-opts{display:flex;flex-direction:column;gap:10px}
+.game-opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:#ffffff;color:#3b1a3a;font:650 16px/1.3 system-ui,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.game-opt:active{transform:scale(.98)}
+.game-opt:disabled{cursor:default;opacity:1}
+.game-opt.chosen{border-color:#ffd774;background:#fff6dc}
+.game-opt.right{background:#2f9e6b;color:#fff;border-color:#2f9e6b}
+.game-opt.wrong{background:#ffd9e2;color:#7a1f3a;border-color:#ff8fa8}
+.game-tags{display:flex;gap:4px;flex:none}
+.game-tags .tag{padding:4px 8px;border-radius:10px;font:800 11px/1 system-ui,sans-serif;background:#3b1a4a;color:#fff}
+.game-tags .tag.them{background:#c2477f}
+.game-opt.right .tag{background:#ffffff33}
+.game-status{min-height:22px;margin:0 2px;font:700 15px/1.4 system-ui,sans-serif;color:#f6dcea}
+.game-status.good{color:#ffd774}
+.game-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-top:2vh}
+.game-trophy{font-size:76px;line-height:1;filter:drop-shadow(0 10px 20px #0006)}
+.game-sub{margin:0;color:#f6dcea;font-size:15px;line-height:1.45;max-width:30ch}
+.game-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game-score{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 10px;border-radius:20px;background:#ffffff14;border:1.5px solid transparent}
+.game-score.lead{border-color:#ffd774;background:#ffd7741f}
+.gs-who{font:700 13px/1 system-ui,sans-serif;opacity:.85}
+.gs-num{font:800 38px/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gs-sub{font-size:12px;opacity:.8}
+.game-review{border-radius:18px;background:#ffffff10;padding:4px 14px}
+.game-review summary{padding:12px 0;font-weight:700;cursor:pointer}
+.gr-row{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid #ffffff1f;font-size:14px}
+.gr-row strong{font-weight:650}
+.gr-right{color:#8ff0bf}
+.gr-pick{opacity:.85}
+@media(prefers-reduced-motion:reduce){.game-opt,.game-primary{transition:none}}
+.game-ghost{min-height:48px;border:1.5px solid #ffffff4d;border-radius:24px;background:transparent;color:#fff;font:700 15px/1 system-ui,sans-serif;cursor:pointer}
+.game-ghost:disabled{opacity:.7}
+.game-foot{margin:0;text-align:center;font-size:13px;color:#f6dcea;opacity:.85}
+.game-waiting{display:inline-flex;align-items:center;gap:10px;margin:4px 0 2px;padding:10px 16px;border-radius:20px;background:#ffffff1a;font:700 16px/1 system-ui,sans-serif}
+.game-pulse{width:10px;height:10px;border-radius:50%;background:#ffd774;box-shadow:0 0 0 0 #ffd774aa;animation:game-ping 1.4s infinite}
+@keyframes game-ping{0%{box-shadow:0 0 0 0 #ffd774aa}100%{box-shadow:0 0 0 14px #ffd77400}}
+.game-count{margin:auto;font:800 120px/1 system-ui,sans-serif;color:#fff;text-shadow:0 10px 40px #0007}
+.game-count.pop{animation:game-pop .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes game-pop{0%{transform:scale(1.6);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.85}}
+.game-duo{display:flex;gap:8px;flex-wrap:wrap}
+.game-duo .duo{padding:7px 12px;border-radius:14px;background:#ffffff1a;font:700 13.5px/1.2 system-ui,sans-serif}
+.game-duo .duo.them{background:#c2477f55}
+.game-next{margin:4px 0 0;text-align:center;font:700 14px/1 system-ui,sans-serif;color:#f6dcea;min-height:16px}
+/* the question sits in the middle of the screen, where the thumb reaches easily */
+.game-body:has(.game-q){justify-content:center}
+.game-body:has(.game-q) .game-q{width:100%;max-width:520px;margin:0 auto}
+.game-body:has(.game-q) .game-duo{justify-content:center}
+.game-qtext{text-align:center}
+.game-hint{text-align:center}
+.game-status{text-align:center}
+.game-opt{min-height:60px;font-size:17px}
+.game-card.invite{animation:game-glow 1.6s ease-in-out infinite alternate}
+@keyframes game-glow{from{box-shadow:0 18px 40px -24px #5b1f4a}to{box-shadow:0 0 0 4px #ffd774,0 18px 40px -20px #c2477f}}
+@media(prefers-reduced-motion:reduce){.game-pulse,.game-count.pop,.game-card.invite{animation:none}}
+
+
+/* ===== güncelleme 20: tasarım sistemi ===== */
+:root{--paper:#fbf6f8;--ink:#2a1726;--sub:#76606e;--line:#eee1e8;--wine:#5b2150;--rose:#f7e6ef;--card:#ffffff;--blush:#f8edf3;--accent:#d94f91;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=dark]{--paper:#140d14;--ink:#f6e9f0;--sub:#b8a1b0;--line:#2f2330;--card:#1d141d;--blush:#291c28;--rose:#2c1d2a}
+html,body{background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink)}
+/* one family for every heading; the hero keeps its serif line as the one signature */
+main h2,main h3,.responses-head h2,.sectionline h2,.waiting-head h2,.quest-head h2,.chat-top strong,.quiz-dialog h3,.level-dialog h3{font-family:var(--sans)!important;font-style:normal;letter-spacing:-.015em}
+.responses-head{margin:22px 2px 18px}
+.responses-head h2{font-size:clamp(28px,7.4vw,34px)!important;font-weight:800!important;line-height:1.08;margin:2px 0 6px}
+.responses-head .muted{font-size:15px;max-width:42ch}
+main .card h3,main .card h2{font-weight:750;font-size:clamp(19px,5.2vw,23px)!important;line-height:1.25!important}
+.sectionline h2,.waiting-head h2,.quest-head h2{font-size:20px!important;font-weight:780!important}
+/* labels in sentence case, quiet */
+.kicker,.step,.star-bar-label,.memory-month,.response-topic h4,.badge-sub,.capsule-group-title,.qr-kicker,.plan-suggest-kicker,.year-kicker{text-transform:none!important;letter-spacing:0!important;font-weight:650!important;font-size:13.5px!important}
+/* flat cards: white, one hairline, no glow */
+main .card,main .waiting,main .daily-flow,main .nudge-card,.quest-card{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 1px 2px #2a17260d!important}
+main .card,main .waiting,main .nudge-card,.quest-card,.game-card{margin-bottom:14px!important}
+.quest.done{background:#eaf7f0}
+.quest{background:var(--blush)}
+/* the top bar: lighter, no rule under it */
+.brand-logo{width:36px;height:36px;border-radius:11px;flex:none;box-shadow:0 4px 10px -4px #5b215080}
+.brand{display:flex;align-items:center;gap:10px}
+.top{border-bottom:0!important;background:color-mix(in srgb,var(--paper) 92%,transparent)!important}
+.top .brand{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
+/* the saying is a line, not a card */
+.quote{background:none!important;border:0!important;box-shadow:none!important;padding:2px 6px 0!important;margin:0 0 16px!important;gap:10px}
+.quote p{font-size:16.5px!important;line-height:1.45}
+.quote .step{display:none}
+/* messages live in the bottom bar now */
+#loveCard{display:none!important}
+/* primary buttons */
+main .action,.quiz-dialog .action{border-radius:999px}
+/* the hero: shorter, words on the left, the two friends on the right, the level along the bottom */
+.hero>.hero-level{grid-column:1/-1;justify-self:stretch;max-width:none;width:auto;margin:0 22px 22px}
+@media(max-width:560px){
+ .hero{grid-template-columns:1fr 132px!important;align-items:start!important;margin:10px 0 16px!important;border-radius:26px!important}
+ .hero-copy{padding:20px 0 14px 20px!important}
+ .hero .kicker{font-size:13px!important;opacity:.85;margin-bottom:6px}
+ .hero h1{font-size:33px!important;margin:0 0 14px!important}
+ .hero .art{width:170px!important;max-width:none!important;height:auto!important;margin:34px 0 0 -38px!important;align-self:start!important}
+ .hero-cta{min-height:44px!important;padding:0 18px!important;font-size:15px!important;margin:0!important}
+ .streak-chip{min-height:34px!important;margin:8px 0 0!important;font-size:13px!important;padding:0 12px!important}
+ .hero>.hero-level{margin:4px 16px 16px}
+}
+
+/* the part switch on long pages */
+.seg-bar{position:sticky;top:64px;z-index:15;display:flex;gap:4px;margin:0 0 16px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);box-shadow:0 8px 20px -16px #2a172655;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
+.seg-bar::-webkit-scrollbar{display:none}
+.seg{flex:1 0 auto;min-height:40px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--sub);font:650 14px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.seg[aria-pressed=true]{background:var(--wine);color:#fff}
+.seg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg-off{display:none!important}
+:root[data-theme=dark] .seg[aria-pressed=true]{background:#c2477f}
+/* form controls: one shape everywhere */
+main select,main input[type=text],main input[type=date],main input[type=number],main input[type=email],main input[type=password],main textarea{min-height:46px;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background-color:var(--card);color:var(--ink);font:16px/1.3 var(--sans);padding:10px 14px}
+main select{-webkit-appearance:none;appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376606e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+main select:focus,main input:focus,main textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+main .quiz-back{border-radius:999px}
+main .action{min-height:46px;padding:0 22px;font-weight:700;box-shadow:none}
+.responses-filter{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--sub);font-size:14px}
+.responses-filter select{flex:1}
+/* dark */
+:root[data-theme=dark] .quest.done{background:#173327}
+:root[data-theme=dark] .top{background:color-mix(in srgb,var(--paper) 92%,transparent)!important}
 </style>
 <script src="gsap.min.js" defer></script>
 </head>
 <body>
 <div class="update-bar" id="updateBar" role="status" hidden><span class="update-words"><b>✨ Yeni güncelleme hazır</b><small id="updateNotes"></small></span><button type="button" class="update-go" id="updateNow">Yenile</button><button type="button" class="update-x" id="updateLater" aria-label="Sonra">✕</button></div><div class="shell">
 <div id="startupNotice" class="notice" role="status">Bu ekran yalnızca görüntü olarak açılıyorsa HTML dosyasını cihazına indirip Chrome, Edge veya Safari ile aç. Uygulamanın düğmeleri için JavaScript çalışmalıdır.</div>
-<header class="top"><div class="brand"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C5.4 15.6 3 12.4 3 9.1 3 6.5 5 4.6 7.4 4.6c1.8 0 3.5 1 4.6 2.8 1.1-1.8 2.8-2.8 4.6-2.8C19 4.6 21 6.5 21 9.1c0 3.3-2.4 6.5-9 11.2z"/></svg></span>İkimize Ait</div><div class="top-actions"><button type="button" id="themeToggle" class="bell theme-toggle" aria-label="Koyu tema" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button type="button" id="chatButton" class="bell chat-button" aria-label="Mesajlarımız" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.2c0 4-3.6 7.1-8 7.1-1.1 0-2.2-.2-3.2-.6L4 20l1.2-3.6C4.4 15.2 4 13.8 4 12.2 4 8.2 7.6 5 12 5s8 3.2 8 7.2z"/><path d="M8.6 12.3h.01M12 12.3h.01M15.4 12.3h.01"/></svg><span id="chatCount" class="top-count" hidden></span></button><button type="button" id="bell" class="bell" aria-label="Bildirimler" aria-expanded="false" aria-controls="inbox" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.2 2 6.2H4s2-1.2 2-6.2z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg><span id="bellCount" hidden></span></button></div><div id="inbox" class="inbox" role="dialog" aria-label="Bildirimler" hidden><div class="inbox-head"><span>Bildirimler</span><button type="button" class="inbox-clear" id="inboxClear">Temizle</button></div><div id="inboxList"></div></div><nav role="tablist" aria-label="Günlük sayfaları"><button id="todayTab" role="tab" aria-controls="todayPane" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 17.2c-2.3-1.6-3.1-2.6-3.1-3.6 0-.9.7-1.5 1.5-1.5.6 0 1.2.3 1.6.9.4-.6 1-.9 1.6-.9.8 0 1.5.6 1.5 1.5 0 1-.8 2-3.1 3.6z"/></svg><span data-short="Bugün">Bugün</span></button><button id="responsesTab" role="tab" aria-controls="responsesPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v4A2.5 2.5 0 0 1 14.500 13H9l-3.500 3v-3.100A2.500 2.500 0 0 1 4 10.500z"/><path d="M17 9h.5A2.500 2.500 0 0 1 20 11.500v3.400a2.500 2.500 0 0 1-1.500 2.300V20l-3-2.500H12"/></svg><span data-short="Yanıtlar">Yanıtlarımız</span></button><button id="skyTab" role="tab" aria-controls="skyPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.300 5 5.400.600-4 3.700 1.100 5.400L12 15.500l-4.800 2.700 1.100-5.400-4-3.700 5.400-.600z"/></svg><span data-short="Anılar">Anılarımız</span></button><button id="togetherTab" role="tab" aria-controls="togetherPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-5.800-4.200-8-7-8-10a4 4 0 0 1 8-1.500A4 4 0 0 1 20 10c0 3-2.200 5.800-8 10z"/></svg><span data-short="Birlikte">Birlikte</span></button><button id="profileTab" role="tab" aria-controls="profilePane" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.700-3.600 3.600-5.500 7.200-5.500s6.500 1.900 7.200 5.500"/></svg><span data-short="Profil">Profilim</span></button></nav></header>
+<header class="top"><div class="brand"><img class="brand-logo" src="icon-192.png" alt="" width="36" height="36">İkimize Ait</div><div class="top-actions"><button type="button" class="level-chip" id="levelChip" aria-label="Seviyeniz" hidden><span class="lv-star" aria-hidden="true">★</span><span id="levelChipText">1</span></button><button type="button" id="themeToggle" class="bell theme-toggle" aria-label="Koyu tema" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button type="button" id="chatButton" class="bell chat-button" aria-label="Mesajlarımız" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.2c0 4-3.6 7.1-8 7.1-1.1 0-2.2-.2-3.2-.6L4 20l1.2-3.6C4.4 15.2 4 13.8 4 12.2 4 8.2 7.6 5 12 5s8 3.2 8 7.2z"/><path d="M8.6 12.3h.01M12 12.3h.01M15.4 12.3h.01"/></svg><span id="chatCount" class="top-count" hidden></span></button><button type="button" id="bell" class="bell" aria-label="Bildirimler" aria-expanded="false" aria-controls="inbox" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.2 2 6.2H4s2-1.2 2-6.2z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg><span id="bellCount" hidden></span></button></div><div id="inbox" class="inbox" role="dialog" aria-label="Bildirimler" hidden><div class="inbox-head"><span>Bildirimler</span><button type="button" class="inbox-clear" id="inboxClear">Temizle</button></div><div id="inboxList"></div></div><nav role="tablist" aria-label="Günlük sayfaları"><button id="todayTab" role="tab" aria-controls="todayPane" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 17.2c-2.3-1.6-3.1-2.6-3.1-3.6 0-.9.7-1.5 1.5-1.5.6 0 1.2.3 1.6.9.4-.6 1-.9 1.6-.9.8 0 1.5.6 1.5 1.5 0 1-.8 2-3.1 3.6z"/></svg><span data-short="Bugün">Bugün</span></button><button id="responsesTab" role="tab" aria-controls="responsesPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v4A2.5 2.5 0 0 1 14.500 13H9l-3.500 3v-3.100A2.500 2.500 0 0 1 4 10.500z"/><path d="M17 9h.5A2.500 2.500 0 0 1 20 11.500v3.400a2.500 2.500 0 0 1-1.500 2.300V20l-3-2.500H12"/></svg><span data-short="Yanıtlar">Yanıtlarımız</span></button><button type="button" id="navChat" class="nav-chat" aria-label="Mesajlarımız" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6c0 4.1-3.6 7.4-8 7.4-1.2 0-2.3-.2-3.3-.6L4 20l1.3-3.7C4.5 15 4 13.4 4 11.6 4 7.5 7.6 4.2 12 4.2s8 3.3 8 7.4z"/><path d="M12 14.6c-1.8-1.2-2.6-2.1-2.6-3 0-.8.6-1.3 1.3-1.3.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.7 0 1.3.5 1.3 1.3 0 .9-.8 1.8-2.6 3z"/></svg><span data-short="Mesajlar">Mesajlar</span><span class="nav-count" id="navChatCount" hidden></span></button><button id="skyTab" role="tab" aria-controls="skyPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.300 5 5.400.600-4 3.700 1.100 5.400L12 15.500l-4.800 2.700 1.100-5.400-4-3.700 5.400-.600z"/></svg><span data-short="Anılar">Anılarımız</span></button><button id="togetherTab" role="tab" aria-controls="togetherPane" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-5.800-4.200-8-7-8-10a4 4 0 0 1 8-1.500A4 4 0 0 1 20 10c0 3-2.200 5.800-8 10z"/></svg><span data-short="Birlikte">Birlikte</span></button><button id="profileTab" role="tab" aria-controls="profilePane" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.700-3.600 3.600-5.500 7.200-5.500s6.500 1.900 7.200 5.500"/></svg><span data-short="Profil">Profilim</span></button></nav></header>
 <section id="gate" class="card gate" hidden>
  <div class="step" id="gateStep">Ortak günlük</div>
  <h3 id="gateTitle" tabindex="-1">Günlüğüne giriş yap</h3>
@@ -323,7 +590,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 <div id="error" class="notice" role="alert" hidden></div>
 <main>
 <section id="todayPane" role="tabpanel" aria-labelledby="todayTab">
-<div class="hero"><div class="hero-copy"><div class="kicker" id="dateLabel">İki kişilik küçük bir günlük</div><h1>Bugün,<br><em>ikimize ait.</em></h1><p>Günün içinde birbirimize ayırdığımız küçük bir yer.</p><button type="button" class="hero-cta" id="heroCta" hidden></button><button type="button" class="streak-chip" id="streakChip" hidden></button></div>
+<div class="hero"><div class="hero-copy"><div class="kicker" id="dateLabel">İki kişilik küçük bir günlük</div><h1>Bugün,<br><em>ikimize ait.</em></h1><p>Günün içinde birbirimize ayırdığımız küçük bir yer.</p><button type="button" class="hero-cta" id="heroCta" hidden></button><button type="button" class="streak-chip" id="streakChip" hidden></button><button type="button" class="hero-level" id="heroLevel" hidden><span class="lv-badge" id="lvBadge">1</span><span class="lv-words"><strong id="lvName">İlk Kıvılcım</strong><small id="lvNext"></small></span><span class="lv-bar" aria-hidden="true"><i id="lvFill"></i></span></button></div>
 <svg class="art" viewBox="0 0 465 324" aria-hidden="true">
 <defs><radialGradient id="heartGlow"><stop stop-color="#fff3fb"/><stop offset="1" stop-color="#ffa7da"/></radialGradient><linearGradient id="fox" x2=".3" y2="1"><stop stop-color="#fca775"/><stop offset="1" stop-color="#de704d"/></linearGradient><linearGradient id="bun" x2=".4" y2="1"><stop stop-color="#fff2fb"/><stop offset="1" stop-color="#d3b7e0"/></linearGradient><pattern id="starDust" width="49" height="35" patternUnits="userSpaceOnUse"><circle cx="8" cy="10" r="1.1" fill="#fff5fb" opacity=".46"/><circle cx="31" cy="23" r=".65" fill="#fff5fb" opacity=".57"/></pattern></defs>
 <path fill="url(#starDust)" d="M36 0h429v310H36z"/><path d="M242 227C212 200 115 140 117 91c2-51 64-69 104-34l20 22 20-22c39-35 102-17 104 34 2 49-95 109-123 136z" fill="url(#heartGlow)" opacity=".91"/>
@@ -339,7 +606,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
 </g><path d="M85 117v19m-9-10h18m293-24v19m-9-10h18m-24 113v13m-6-7h12M106 159v13m-6-7h12M227 31v15m-7-7h14" stroke="#fff2fa" stroke-width="2" stroke-linecap="round"/><circle cx="401" cy="158" r="4" fill="#ffd6ed"/><circle cx="73" cy="186" r="3" fill="#ffd6ed"/>
 </svg></div>
 <div class="quote"><span class="quote-icon" aria-hidden="true">✧</span><div><div class="step">Günün sözü</div><p id="quote"></p></div></div>
-<button type="button" class="year-banner" id="yearBanner" hidden><span class="year-banner-spark" aria-hidden="true">✨</span><span class="year-banner-words"><strong id="yearBannerTitle"></strong><span>Bir yılın hikâyesi: günleriniz, ruh hâlleriniz, kareleriniz…</span></span><span class="love-open-go" aria-hidden="true">›</span></button><section class="waiting" id="waiting" aria-labelledby="waitingTitle" hidden><div class="waiting-head"><h2 id="waitingTitle">Seni bekleyenler</h2><span class="waiting-count" id="waitingCount"></span></div><button id="capsuleAlert" class="capsule-alert waiting-item" type="button" hidden></button><div id="waitingList"></div></section>
+<button type="button" class="year-banner" id="yearBanner" hidden><span class="year-banner-spark" aria-hidden="true">✨</span><span class="year-banner-words"><strong id="yearBannerTitle"></strong><span>Bir yılın hikâyesi: günleriniz, ruh hâlleriniz, kareleriniz…</span></span><span class="love-open-go" aria-hidden="true">›</span></button><section class="card quest-card" id="questCard" aria-labelledby="questTitle" hidden><div class="quest-head"><h2 id="questTitle">Bugünün çift görevleri</h2><span class="quest-gain" id="questGain"></span></div><div class="quest-list" id="questList"></div><p class="quest-foot" id="questFoot"></p></section><section class="game-card" id="gameCard" aria-labelledby="gameCardTitle" hidden><div class="game-badge" aria-hidden="true"><span>?</span></div><div class="game-words"><h2 id="gameCardTitle">Günün oyunu</h2><p id="gameLine">10 soru, ikiniz aynı anda. Bakalım kim daha iyi bilecek?</p><div class="game-mini" id="gameMini" hidden></div></div><button type="button" class="game-go" id="gamePlay">Oyna</button></section><section class="waiting" id="waiting" aria-labelledby="waitingTitle" hidden><div class="waiting-head"><h2 id="waitingTitle">Seni bekleyenler</h2><span class="waiting-count" id="waitingCount"></span></div><button id="capsuleAlert" class="capsule-alert waiting-item" type="button" hidden></button><div id="waitingList"></div></section>
 <section class="nudge-card" id="nudgeCard" aria-labelledby="nudgeTitle" hidden><span class="nudge-icon" aria-hidden="true">🫶</span><div class="nudge-words"><strong id="nudgeTitle"></strong><p id="nudgeText"></p></div><button type="button" class="action nudge-go" id="nudgeBtn">Dürt ♡</button></section>
 <section class="love-card love-preview" id="loveCard" aria-label="Mesajlarımız" hidden><button type="button" class="love-open" id="loveOpen"><span class="love-open-icon" aria-hidden="true">💬</span><span class="love-open-words"><strong>Mesajlarımız</strong><span id="lovePreview">Ona bir şey yaz, hemen gitsin ♡</span></span><span class="top-count love-open-count" id="lovePreviewCount" hidden></span><span class="love-open-go" aria-hidden="true">›</span></button></section><section class="card ritual-card" id="ritualCard" aria-labelledby="ritualTitle" hidden><div class="ritual-top"><span class="ritual-icon" id="ritualIcon" aria-hidden="true"></span><div><h3 id="ritualTitle"></h3><p class="muted" id="ritualText"></p></div></div><div class="ritual-row"><div class="goal-people" id="ritualPeople"></div><button type="button" class="action" id="ritualGo"></button></div><p class="ritual-streak" id="ritualStreak"></p><p class="creative-small" id="ritualStatus" role="status"></p></section><section class="card care-card" id="careCard" aria-labelledby="careMood" hidden><div class="care-top"><span class="care-face" id="careFace" aria-hidden="true"></span><div><div class="step">💡 Ona küçük bir iyilik</div><h3 id="careMood"></h3></div></div><p class="care-idea" id="careIdea"></p><div class="care-actions"><button type="button" class="action" id="careSend" hidden></button><button type="button" class="quiz-back" id="careChat" hidden>💬 Ona yaz</button><button type="button" class="quiz-back" id="careMore">Başka öneri ↻</button></div><p class="creative-small" id="careStatus" role="status"></p></section>
 <section class="card week-card" id="weekToday" aria-labelledby="weekTodayTitle" hidden></section>
@@ -517,7 +784,7 @@ textarea,input,select{transition:border-color .18s ease,box-shadow .18s ease}tex
  <p id="relayDialogStatus" class="creative-small" role="status"></p>
 </dialog>
 </main>
-<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><span aria-hidden="true">📷</span><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><span aria-hidden="true">🎤</span></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="200" placeholder="Bir mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend" aria-label="Gönder"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg><span class="send-word">Gönder</span></button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><div class="confetti" id="confetti" aria-hidden="true"></div>
+<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="300" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend" aria-label="Gönder"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg><span class="send-word">Gönder</span></button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><dialog id="levelDialog" class="quiz-dialog level-dialog" aria-labelledby="levelTitle"><div class="level-top"><span class="lv-badge big" id="lvdBadge">1</span><div><h3 id="levelTitle">İlk Kıvılcım</h3><p class="muted" id="lvdNext"></p></div></div><span class="lv-bar wide" aria-hidden="true"><i id="lvdFill"></i></span><div class="level-split" id="lvdSplit"></div><h4>Puan nasıl kazanılır?</h4><ul class="level-ways"><li><span>Ruh hâli, günün sorusu, quiz, not</span><b>+10 her biri</b></li><li><span>Fotoğraf ve çizim</span><b>+10 her biri</b></li><li><span>İkiniz de sayfayı bitirince</span><b>+30</b></li><li><span>Günaydın ya da iyi geceler</span><b>+5</b></li><li><span>İkiniz de aynı gün deyince</span><b>+30</b></li><li><span>Mesaj (günde 10’a kadar)</span><b>+2</b></li><li><span>İkiniz de aynı gün yazınca</span><b>+20</b></li><li><span>Kumbaraya katkı (günde 3’e kadar)</span><b>+5</b></li><li><span>Kumbara dolunca</span><b>+100</b></li><li><span>Haftanın görevi</span><b>+25</b></li><li><span>Tamamlanan ortak plan</span><b>+15</b></li></ul><h4>Sıradaki seviyeler</h4><div class="level-ladder" id="lvdLadder"></div><div class="tour-actions"><button type="button" class="action" id="levelClose">Tamam</button></div></dialog><dialog id="gameDialog" class="game-sheet" aria-labelledby="gameHead"><header class="game-top"><span class="game-step" id="gameStep"></span><span class="game-kind" id="gameKind"></span><button type="button" class="game-x" id="gameClose" aria-label="Oyunu kapat">✕</button></header><div class="game-time" id="gameTime" aria-hidden="true"><i id="gameTimeFill"></i></div><div class="game-body" id="gameBody"></div></dialog><p class="xp-toast" id="xpToast" role="status" aria-live="polite" hidden></p><div class="confetti" id="confetti" aria-hidden="true"></div>
 <div id="reactPicker" class="react-picker" role="group" aria-label="Tepki seç" hidden></div><footer>♡ &nbsp; İkimizin arasında.</footer>
 </div><script>
 const $=id=>document.getElementById(id);
@@ -1435,11 +1702,13 @@ $('soundToggle').onclick=()=>{
 renderSound();
 // the bell: every notice the server sent this person, and the page each one belongs to
 let unread=0;
-const inboxRoutes={update:['todayTab'],morning:['todayTab','ritualCard'],night:['todayTab','ritualCard'],jar:['togetherTab','jarCard'],jarNew:['togetherTab','jarCard'],jarDone:['togetherTab','jarCard'],quiz:['todayTab','waiting'],love:['todayTab','loveCard'],goal:['togetherTab','weeklyGoal'],capsuleDue:['todayTab','waiting'],nudge:['todayTab','dailyFlow'],react:['todayTab','waiting'],flow:['responsesTab'],note:['responsesTab','responseTopic-note'],song:['responsesTab','responseTopic-song'],remind:['todayTab','dailyFlow'],special:['togetherTab','relationship'],capsule:['togetherTab','capsuleSection'],relay:['todayTab','waiting'],relayDone:['responsesTab'],birthday:['profileTab','accountCard']};
+const inboxRoutes={game:['todayTab','gameCard'],gameDone:['todayTab','gameCard'],gameInvite:['todayTab','gameCard'],midnight:['todayTab','dailyFlow'],tipYear:['todayTab','yearBanner'],tipGoal:['togetherTab','weeklyGoal'],tipJar:['togetherTab','jarCard'],tipMsg:['todayTab','questCard'],update:['todayTab'],morning:['todayTab','ritualCard'],night:['todayTab','ritualCard'],jar:['togetherTab','jarCard'],jarNew:['togetherTab','jarCard'],jarDone:['togetherTab','jarCard'],quiz:['todayTab','waiting'],love:['todayTab','loveCard'],goal:['togetherTab','weeklyGoal'],capsuleDue:['todayTab','waiting'],nudge:['todayTab','dailyFlow'],react:['todayTab','waiting'],flow:['responsesTab'],note:['responsesTab','responseTopic-note'],song:['responsesTab','responseTopic-song'],remind:['todayTab','dailyFlow'],special:['togetherTab','relationship'],capsule:['togetherTab','capsuleSection'],relay:['todayTab','waiting'],relayDone:['responsesTab'],birthday:['profileTab','accountCard']};
 function goTo(kind){
  if(/^jar/.test(kind))loadJar(true);
  if(kind==='morning'||kind==='night')loadRitual(true);
- if(kind==='love'&&cloudStatus?.together){openChat();return}
+ if((kind==='love'||kind==='tipMsg')&&cloudStatus?.together){openChat();return}
+ if(/^game/.test(kind)&&cloudStatus?.together){openGame();return}
+ if(kind==='tipYear'&&typeof openYear==='function'){closeInbox();openYear();return}
  const [tabId,target]=inboxRoutes[kind]||['todayTab'];
  closeInbox();
  if(tabId==='responsesTab'){
@@ -5933,7 +6202,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612232022';
+const appVersion='202612251851';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -6297,6 +6566,524 @@ if(!cloudMode&&!hosted){
  stash.set(noticeKey,'');
  const onTheWeb=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname);
  if(pendingInvite||notice||liveSite||(onTheWeb&&!stash.get(demoChoiceKey))){registering=!!pendingInvite;showGate('auth',notice)}
+}
+
+// ==== güncelleme 20 ====
+// ---- couple points and levels: everything is counted by the server from what you two already did
+const levelNames=['İlk Kıvılcım','Tatlı Merak','Kelebekler','El Ele','Gönül Bağı','Sıcak Yuva','Can Yoldaşı','Kalp Kalbe','Ruh İkizi','Yıldız Çift','Sonsuz Bahar','Efsane Aşk'];
+const levelNeed=n=>50*n*(n-1);
+const levelOf=total=>{let n=1;while(levelNeed(n+1)<=total)n++;return n};
+const levelName=n=>n<=levelNames.length?levelNames[n-1]:'Efsane Aşk '+(n-levelNames.length+1)+'. yıldız';
+let xp=null,xpBusy=false,xpTimer=0,xpSeen=null;
+function xpShown(){return cloudMode&&cloudStatus?.together&&ready&&xp}
+function xpToast(text){
+ const t=$('xpToast');t.textContent=text;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');
+ clearTimeout(xpToast.timer);xpToast.timer=setTimeout(()=>{t.hidden=true},2600);
+}
+async function loadXp(){
+ if(xpBusy||!cloudMode||!cloudStatus?.together||!ready){renderXp();return}
+ xpBusy=true;
+ try{
+  const data=await rpc('ia_xp');
+  if(data&&Number.isFinite(data.total)){
+   const before=xpSeen;xp=data;
+   if(before!==null&&data.total>before){
+    const was=levelOf(before),now=levelOf(data.total);
+    if(now>was){confetti(140);xpToast('Seviye atladınız! '+now+'. seviye: '+levelName(now)+' 🎉')}
+    else if(data.total-before>=5&&!chatOpen())xpToast('+'+(data.total-before)+' puan ⭐');
+   }
+   xpSeen=data.total;
+   try{localStorage.setItem('ikimize-ait-xp',String(data.total))}catch{}
+  }
+ }catch{}
+ finally{xpBusy=false}
+ renderXp();
+}
+const xpSoon=()=>{clearTimeout(xpTimer);xpTimer=setTimeout(loadXp,700)};
+function renderXp(){
+ const on=!!xpShown();
+ $('levelChip').hidden=!on;$('heroLevel').hidden=!on;$('questCard').hidden=!on;
+ if(!on)return;
+ const n=levelOf(xp.total),from=levelNeed(n),to=levelNeed(n+1),pct=Math.max(3,Math.min(100,Math.round(100*(xp.total-from)/(to-from))));
+ $('levelChipText').textContent=String(n);
+ $('levelChip').setAttribute('aria-label','Seviyeniz '+n+': '+levelName(n));
+ $('lvBadge').textContent=$('lvdBadge').textContent=String(n);
+ $('lvName').textContent=$('levelTitle').textContent=levelName(n);
+ $('lvNext').textContent=(to-xp.total)+' puan sonra '+levelName(n+1);
+ $('lvdNext').textContent=xp.total+' puanınız var. '+(to-xp.total)+' puan sonra '+(n+1)+'. seviye.';
+ $('lvFill').style.width=$('lvdFill').style.width=pct+'%';
+ $('lvdSplit').replaceChildren(element('span','Senin katkın: '+xp.mine+' ⭐'),element('span','Sevgilinin katkısı: '+xp.theirs+' ⭐'),element('span','Birlikte kazandıklarınız: '+Math.max(0,xp.total-xp.mine-xp.theirs)+' ⭐'));
+ $('lvdLadder').replaceChildren(...[1,2,3].map(k=>{const row=element('div','','ladder-row');row.append(element('b',String(n+k)),element('span',levelName(n+k)),element('small',levelNeed(n+k)+' ⭐'));return row}));
+ renderQuests();
+}
+function renderQuests(){
+ const q=xp?.quests;if(!q)return;
+ const morning=new Date().getHours()<15;
+ const rows=[
+  {id:'page',icon:'📖',title:'Günün sayfasını tamamlayın',sub:'İkiniz de bitirince +30 ⭐',go:()=>goTo('remind')},
+  {id:'ritual',icon:morning?'☀️':'🌙',title:morning?'Birbirinize günaydın deyin':'Birbirinize iyi geceler deyin',sub:'İkiniz de deyince +30 ⭐',go:()=>{goTo(morning?'morning':'night')}},
+  {id:'message',icon:'💌',title:'Birbirinize bir mesaj yazın',sub:'İkiniz de yazınca +20 ⭐',go:()=>openChat()},
+  {id:'game',icon:'🎮',title:'Günün oyununu oynayın',sub:'İkiniz de oynayınca +20 ⭐',go:()=>openGame()}];
+ let done=0;
+ $('questList').replaceChildren(...rows.map(r=>{
+  const st=q[r.id]||{},both=st.mine&&st.theirs;if(both)done++;
+  const row=element('button','','quest'+(both?' done':''));row.type='button';
+  const words=element('span','','quest-words');words.append(element('strong',r.title),element('small',both?'Tamam ✓ puanlar kasada':r.sub));
+  const who=element('span','','quest-who');
+  for(const [label,ok] of [['Sen',st.mine],['O',st.theirs]]){const p=element('span',ok?'✓':label,'who'+(ok?' ok':''));p.title=label+(ok?': yaptı':': henüz değil');who.append(p)}
+  row.append(element('span',r.icon,'quest-icon'),words,who);
+  row.onclick=r.go;
+  return row;
+ }));
+ $('questCard').classList.toggle('all-done',done===rows.length);
+ $('questGain').textContent=xp.today?'Bugün +'+xp.today+' ⭐':'';
+ $('questFoot').textContent=done===rows.length?'Bugünün bütün görevleri tamam 🏆 Yarın yenileri gelecek.':done?done+'/'+rows.length+' tamam. Biraz daha, aşkınız bir seviye daha yükselsin.':'Her gün dört küçük görev. Birlikte tamamladıkça seviyeniz yükselir.';
+}
+$('levelChip').onclick=$('heroLevel').onclick=()=>{renderXp();if(!$('levelDialog').open)$('levelDialog').showModal()};
+$('levelClose').onclick=()=>$('levelDialog').close();
+$('levelDialog').addEventListener('click',e=>{if(e.target===$('levelDialog'))$('levelDialog').close()});
+try{const kept=Number(localStorage.getItem('ikimize-ait-xp'));if(Number.isFinite(kept)&&kept>0)xpSeen=kept}catch{}
+
+// ---- the bottom bar carries the messages; the profile moves next to the bell
+{
+ document.querySelector('.hero')?.append($('heroLevel'));
+ const actions=document.querySelector('.top-actions');
+ if(actions&&$('profileTab'))actions.append($('profileTab'));
+ const sync=()=>{$('navChat').hidden=$('chatButton').hidden};
+ new MutationObserver(sync).observe($('chatButton'),{attributes:true,attributeFilter:['hidden']});sync();
+ new MutationObserver(()=>{const c=$('chatCount');$('navChatCount').hidden=c.hidden;$('navChatCount').textContent=c.textContent}).observe($('chatCount'),{attributes:true,childList:true,characterData:true,subtree:true});
+ $('navChat').onclick=openChat;
+}
+
+// ---- the chat sheet follows the visible part of the screen, so the keyboard never pushes the writing box away
+function fitChat(){
+ const vv=window.visualViewport,root=document.documentElement;
+ if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ root.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
+$('loveText').addEventListener('focus',()=>{setTimeout(()=>{fitChat();const box=$('chatList');box.scrollTop=box.scrollHeight},250)});
+{
+ const keep=new MutationObserver(()=>{document.documentElement.classList.toggle('chat-on',chatOpen());fitChat()});
+ keep.observe($('chatSheet'),{attributes:true,attributeFilter:['open']});
+}
+
+// ---- messages go at once: stored first, shown at once, the notification follows on its own
+try{localStorage.removeItem(loveKey)}catch{}
+let sendSeq=0,oldSend=false;
+const sendGhost=()=>Number.MAX_SAFE_INTEGER-1e6+(++sendSeq);
+// messages on their way stay on screen while the list reloads
+{
+ const plainLoad=loadChat;
+ loadChat=async function(older=false){
+  const onWay=chat.items.filter(x=>x.ghost);
+  await plainLoad(older);
+  let add=false;
+  for(const g of onWay)if(!chat.items.includes(g)&&!chat.items.some(y=>y.id===g.id)){chat.items.unshift(g);add=true}
+  if(add){renderChat();const box=$('chatList');box.scrollTop=box.scrollHeight}
+ };
+}
+function chatStatus(text,ms=2600){$('loveStatus').textContent=text;clearTimeout(chatStatus.t);if(text&&ms)chatStatus.t=setTimeout(()=>{if($('loveStatus').textContent===text)$('loveStatus').textContent=''},ms)}
+sendLove=async function(kind,words,chip){
+ const text=String(words||'').replace(/\s+/g,' ').trim();
+ if(!text||!cloudMode||!cloudStatus?.together)return;
+ if(kind==='love:own'){$('loveText').value='';renderLove();}
+ typingSent=0;
+ const ghost={id:sendGhost(),ghost:true,mine:true,body:text,kind:'text',at:new Date().toISOString(),seen:false,react:{mine:'',theirs:''}};
+ chat.items.unshift(ghost);
+ if(chatOpen()){renderChat();const box=$('chatList');box.scrollTop=box.scrollHeight}
+ $('lovePreview').textContent='Sen: '+text;
+ if(chip&&chip!==$('loveSend')){const b=chip.getBoundingClientRect();confetti(18,{x:b.left+b.width/2,y:b.top+b.height/2})}
+ try{
+  let id=null;
+  if(!oldSend){
+   try{const r=await rpc('ia_message_send',{p_body:text});id=r?.id}
+   catch(e){if(e.offline)throw e;if(!e.api)throw e;if(/1–300/.test(e.message))throw e;oldSend=true}
+  }
+  if(id){
+   if(chat.items.some(y=>y!==ghost&&y.id===id))chat.items=chat.items.filter(y=>y!==ghost);else{ghost.id=id;ghost.ghost=false}
+   if(chatOpen())renderChat();
+   callNotifier({action:'notify',kind:'love:msg:'+id}).then(d=>{if(d?.why==='no-device')chatStatus('Gönderildi ♡ Sevgilin bildirimleri açmamış; uygulamayı açınca görecek.',4000)}).catch(()=>{});
+  }else{
+   // an older server: the previous way (the notifier stores the message)
+   if(kind==='love:own')await rpc('ia_love_set',{p_text:text.slice(0,200)});
+   const d=await callNotifier({action:'notify',kind});
+   if(d.why==='already-today')throw Object.assign(Error('Biraz yavaş ♡ Birkaç saniye sonra tekrar gönder.'),{api:true});
+  }
+  if(chatOpen())loadChat();else peekChat(true);
+  xpSoon();
+ }catch(e){
+  chat.items=chat.items.filter(x=>x!==ghost);
+  if(chatOpen())renderChat();
+  if(kind==='love:own'&&!$('loveText').value)$('loveText').value=text;
+  chatStatus(e.api?e.message:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',5000);
+  renderLove();
+ }
+};
+
+// ---- the live screen: one request waits on the server until something changes, then the page updates by itself
+let pulseStamp='',pulseParts=null,pulseOn=false,pulseFails=0,pulseDead=false;
+async function pulseOnce(wait){
+ const token=await freshToken();
+ const ctl=typeof AbortController==='function'?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),(wait+6)*1000):0;
+ try{
+  const response=await fetch(cloud.url+'/rest/v1/rpc/ia_pulse',{method:'POST',headers:{'Content-Type':'application/json',apikey:cloud.key,Authorization:'Bearer '+token},body:JSON.stringify({p_stamp:pulseStamp,p_wait:wait}),signal:ctl?.signal});
+  if(response.status===404)return {missing:true};
+  if(response.status===401){await freshToken(true);throw Error('token')}
+  if(!response.ok)throw Error('pulse '+response.status);
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
+function onPulse(a,b){
+ const changed=k=>JSON.stringify(a[k])!==JSON.stringify(b[k]);
+ if(changed('rec')||changed('ent')||changed('inb')||changed('mem'))refresh(false,false).catch(()=>{});
+ if(changed('msg')){if(chatOpen()){if(!document.querySelector('#chatList .chat-menu'))loadChat()}else peekChat(true)}
+ if(changed('rit'))loadRitual(true);
+ if(changed('jar'))loadJar(true);
+ if(changed('gam'))onGameChange();
+ xpSoon();
+}
+async function pulseLoop(){
+ if(pulseOn||pulseDead)return;
+ pulseOn=true;
+ while(!pulseDead){
+  if(document.hidden||!ready||!cloudMode||!cloudStatus?.member){await new Promise(res=>setTimeout(res,1500));continue}
+  try{
+   const r=await pulseOnce(pulseStamp?4:0);
+   if(r?.missing){pulseDead=true;liveBusy=false;break}
+   pulseFails=0;liveBusy=true;
+   if(chatOpen()){const typing=!!r.typing;if($('chatTyping').hidden===typing){$('chatTyping').hidden=!typing;if(typing){const box=$('chatList');if(box.scrollHeight-box.scrollTop-box.clientHeight<90)box.scrollTop=box.scrollHeight}}}
+   if(r.stamp!==pulseStamp){const prev=pulseParts;pulseStamp=r.stamp;pulseParts=r;if(prev)onPulse(prev,r)}
+  }catch{
+   pulseFails++;liveBusy=false;
+   await new Promise(res=>setTimeout(res,Math.min(15000,1500*pulseFails)));
+  }
+ }
+ pulseOn=false;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pulseLoop();xpSoon();onGameChange()}});
+setInterval(()=>{if(!document.hidden){pulseLoop()}},5000);
+window.addEventListener('online',()=>{pulseFails=0;pulseLoop()});
+{
+ const first=setInterval(()=>{if(ready&&cloudMode&&cloudStatus?.member){clearInterval(first);pulseLoop();loadXp();onGameChange()}},400);
+}
+setInterval(()=>{if(!document.hidden)loadXp()},120000);
+
+// ==== günün oyunu ====
+const gameBank={"g":[["Türkiye'nin başkenti neresidir?","Ankara","İstanbul","İzmir","Bursa"],["Dünyanın en büyük okyanusu hangisidir?","Büyük Okyanus (Pasifik)","Atlas Okyanusu","Hint Okyanusu","Arktik Okyanusu"],["Bir yılda kaç ay vardır?","12","10","11","13"],["Güneş Sistemi'nin en büyük gezegeni hangisidir?","Jüpiter","Satürn","Neptün","Dünya"],["Mona Lisa tablosunu kim yapmıştır?","Leonardo da Vinci","Michelangelo","Raphael","Picasso"],["Suyun kimyasal formülü nedir?","H₂O","CO₂","O₂","NaCl"],["İstanbul'u fetheden Osmanlı padişahı kimdir?","Fatih Sultan Mehmet","Kanuni Sultan Süleyman","Yavuz Sultan Selim","II. Murat"],["Türkiye Cumhuriyeti hangi yıl ilan edildi?","1923","1920","1919","1938"],["Dünyanın en uzun nehri olarak bilinen nehir hangisidir?","Nil","Amazon","Fırat","Tuna"],["\"Romeo ve Juliet\" kimin eseridir?","William Shakespeare","Charles Dickens","Victor Hugo","Goethe"],["Bir futbol takımı sahaya kaç oyuncuyla çıkar?","11","10","9","12"],["İnsan vücudundaki en büyük organ hangisidir?","Deri","Karaciğer","Akciğer","Beyin"],["Japonya'nın başkenti neresidir?","Tokyo","Osaka","Kyoto","Seul"],["Gökkuşağında kaç renk vardır?","7","5","6","8"],["Ay'a ilk ayak basan insan kimdir?","Neil Armstrong","Yuri Gagarin","Buzz Aldrin","Michael Collins"],["Türkiye'nin en yüksek dağı hangisidir?","Ağrı Dağı","Erciyes Dağı","Uludağ","Kaçkar Dağı"],["Fransa'nın başkenti neresidir?","Paris","Lyon","Marsilya","Nice"],["Bir saatte kaç dakika vardır?","60","100","30","90"],["Hangi gezegen \"Kızıl Gezegen\" olarak bilinir?","Mars","Venüs","Merkür","Jüpiter"],["Piyano kaç tuşludur (standart)?","88","76","64","100"],["İstiklal Marşı'nın şairi kimdir?","Mehmet Akif Ersoy","Namık Kemal","Nazım Hikmet","Ziya Gökalp"],["Penguenler hangi kıtada doğal olarak en çok yaşar?","Antarktika","Avrupa","Asya","Kuzey Amerika"],["Dünyanın en kalabalık şehirlerinden biri olan Tokyo hangi ülkededir?","Japonya","Çin","Güney Kore","Tayland"],["Bir üçgenin iç açıları toplamı kaç derecedir?","180","90","270","360"],["Elektrik ampulünün geliştirilmesiyle en çok tanınan mucit kimdir?","Thomas Edison","Nikola Tesla","Albert Einstein","Isaac Newton"],["Hangi hayvan \"çölün gemisi\" olarak bilinir?","Deve","At","Fil","Zürafa"],["İtalya'nın başkenti neresidir?","Roma","Milano","Venedik","Napoli"],["Altının kimyasal sembolü nedir?","Au","Ag","Al","Fe"],["Türkiye kaç coğrafi bölgeye ayrılır?","7","5","6","8"],["Dünyanın en büyük çölü (sıcak çöl) hangisidir?","Sahra Çölü","Gobi Çölü","Atacama Çölü","Kalahari Çölü"],["\"Sefiller\" romanının yazarı kimdir?","Victor Hugo","Lev Tolstoy","Dostoyevski","Balzac"],["Bir haftada kaç gün vardır?","7","5","6","8"],["Hangi organ kanı vücuda pompalar?","Kalp","Akciğer","Böbrek","Mide"],["Mısır piramitleri hangi şehrin yakınındadır?","Kahire (Giza)","İskenderiye","Luksor","Asvan"],["Dünyanın en yüksek dağı hangisidir?","Everest","K2","Kilimanjaro","Mont Blanc"],["Olimpiyat halkaları kaç tanedir?","5","4","6","7"],["Kahve bitkisinin anavatanı olarak bilinen bölge neresidir?","Etiyopya","Brezilya","Kolombiya","Hindistan"],["Türkiye'nin en büyük gölü hangisidir?","Van Gölü","Tuz Gölü","Beyşehir Gölü","Eğirdir Gölü"],["Almanya'nın başkenti neresidir?","Berlin","Münih","Hamburg","Frankfurt"],["Hangi gezegen halkalarıyla ünlüdür?","Satürn","Mars","Merkür","Venüs"],["Bir yıl kaç gündür (artık yıl değilse)?","365","360","364","366"],["Alexander Graham Bell en çok hangi icatla tanınır?","Telefon","Ampul","Radyo","Televizyon"],["Kutup ayısı hangi bölgede yaşar?","Kuzey Kutbu","Güney Kutbu","Afrika","Avustralya"],["Türk Lirası'nın sembolü hangisidir?","₺","$","€","£"],["Çanakkale Savaşı hangi yıllarda yapılmıştır?","1915–1916","1912–1913","1919–1922","1939–1945"],["İspanya'nın başkenti neresidir?","Madrid","Barselona","Sevilla","Valencia"],["Hangi vitamin güneş ışığıyla vücutta üretilir?","D vitamini","C vitamini","A vitamini","B12 vitamini"],["Dünya kendi etrafında bir turu yaklaşık ne kadar sürede tamamlar?","24 saatte","12 saatte","7 günde","365 günde"],["Nobel ödüllerinin adını aldığı Alfred Nobel neyi icat etmiştir?","Dinamit","Telefon","Uçak","Penisilin"],["Penisilini kim keşfetmiştir?","Alexander Fleming","Louis Pasteur","Marie Curie","Robert Koch"],["Avustralya'nın başkenti neresidir?","Kanberra","Sidney","Melbourne","Perth"],["Hangi hayvan memeli değildir?","Köpekbalığı","Yunus","Balina","Yarasa"],["Satrançta oyunu bitiren hamleye ne denir?","Şah mat","Rok","Pat","Gambit"],["\"Nutuk\" kimin eseridir?","Mustafa Kemal Atatürk","İsmet İnönü","Ziya Gökalp","Halide Edip Adıvar"],["Bir kilogram kaç gramdır?","1000","100","10","10.000"],["Kanada'nın başkenti neresidir?","Ottawa","Toronto","Vancouver","Montreal"],["En küçük asal sayı hangisidir?","2","1","3","5"],["Hangi ülke çikolata ve saatleriyle ünlüdür?","İsviçre","Norveç","Portekiz","Yunanistan"],["Dünyanın uydusunun adı nedir?","Ay","Phobos","Titan","Europa"],["Kapadokya hangi bölgemizdedir?","İç Anadolu","Ege","Karadeniz","Akdeniz"],["\"Kürk Mantolu Madonna\" romanının yazarı kimdir?","Sabahattin Ali","Orhan Pamuk","Yaşar Kemal","Ahmet Hamdi Tanpınar"],["Havada en bol bulunan gaz hangisidir?","Azot","Oksijen","Argon","Hidrojen"],["Yunanistan'ın başkenti neresidir?","Atina","Selanik","Girit","Rodos"],["Hangi çalgı telli bir çalgıdır?","Bağlama","Ney","Darbuka","Zurna"],["İnsanın kaç tane süt dişi vardır?","20","24","28","32"],["Brezilya'nın resmi dili nedir?","Portekizce","İspanyolca","Brezilyaca","İngilizce"],["Ses en hızlı hangi ortamda yayılır?","Katılarda","Havada","Boşlukta","Gazlarda"],["Pamukkale hangi ilimizdedir?","Denizli","Muğla","Aydın","Antalya"],["Rusya'nın başkenti neresidir?","Moskova","St. Petersburg","Kazan","Soçi"],["Bir düzinede kaç tane vardır?","12","10","6","20"],["Hangi gezegen Güneş'e en yakındır?","Merkür","Venüs","Mars","Dünya"],["Türkiye'de ilk TBMM hangi yıl açıldı?","1920","1923","1919","1921"],["\"Suç ve Ceza\" kimin romanıdır?","Dostoyevski","Tolstoy","Çehov","Gogol"],["Hangi hayvan en hızlı koşan kara hayvanıdır?","Çita","Aslan","At","Ceylan"],["Mısır'ın başkenti neresidir?","Kahire","İskenderiye","Giza","Luksor"],["Efes Antik Kenti hangi ilimizdedir?","İzmir","Aydın","Muğla","Manisa"],["Bir asırda kaç yıl vardır?","100","10","50","1000"],["\"Yaşamak bir ağaç gibi tek ve hür…\" dizelerinin şairi kimdir?","Nazım Hikmet","Orhan Veli","Cemal Süreya","Attilâ İlhan"],["Hangi metal sıvı halde bulunur (oda sıcaklığında)?","Cıva","Demir","Bakır","Kurşun"],["Hollanda'nın başkenti neresidir?","Amsterdam","Rotterdam","Lahey","Utrecht"],["Bir futbol maçı normal süresi kaç dakikadır?","90","80","100","60"],["Leonardo da Vinci hangi ülkede doğmuştur?","İtalya","Fransa","İspanya","Yunanistan"],["Türkiye'nin plaka kodu 06 olan ili hangisidir?","Ankara","Adana","Antalya","Artvin"],["Dünyanın en büyük ülkesi (yüzölçümü) hangisidir?","Rusya","Kanada","Çin","ABD"],["Fotosentez sırasında bitkiler havaya ne verir?","Oksijen","Karbondioksit","Azot","Hidrojen"],["Hangi müzik aleti nefesle çalınır?","Flüt","Keman","Piyano","Gitar"],["Türkiye'nin en uzun nehri (tamamı Türkiye'de) hangisidir?","Kızılırmak","Fırat","Sakarya","Yeşilırmak"],["Portekiz'in başkenti neresidir?","Lizbon","Porto","Madrid","Faro"],["\"Da Vinci Şifresi\" romanının yazarı kimdir?","Dan Brown","Stephen King","J. K. Rowling","Agatha Christie"],["Bir altıgenin kaç kenarı vardır?","6","5","7","8"],["Hangi kuş konuşma taklidiyle ünlüdür?","Papağan","Kartal","Baykuş","Leylek"],["Hindistan'ın başkenti neresidir?","Yeni Delhi","Mumbai","Kalküta","Bangalor"],["Atatürk hangi şehirde doğmuştur?","Selanik","İstanbul","Ankara","Manastır"],["Hangi gezegen Güneş Sistemi'nde en küçüktür?","Merkür","Mars","Venüs","Neptün"],["Zeytinyağı en çok hangi bölgemizle özdeşleşmiştir?","Ege","Doğu Anadolu","İç Anadolu","Karadeniz"],["İngiltere'nin başkenti neresidir?","Londra","Manchester","Liverpool","Edinburgh"],["Bir oktopusun (ahtapot) kaç kolu vardır?","8","6","10","12"],["\"Harry Potter\" serisinin yazarı kimdir?","J. K. Rowling","J. R. R. Tolkien","C. S. Lewis","Roald Dahl"],["Türkiye'nin en kalabalık şehri hangisidir?","İstanbul","Ankara","İzmir","Bursa"],["Çin Seddi hangi ülkededir?","Çin","Moğolistan","Japonya","Hindistan"],["Arjantin'in başkenti neresidir?","Buenos Aires","Santiago","Lima","Montevideo"],["Bir maratonun uzunluğu yaklaşık kaç kilometredir?","42 km","21 km","30 km","50 km"],["\"Çalıkuşu\" romanının yazarı kimdir?","Reşat Nuri Güntekin","Halit Ziya Uşaklıgil","Peyami Safa","Ömer Seyfettin"],["Hangi hayvan yumurtlayan bir memelidir?","Ornitorenk","Kanguru","Koala","Kirpi"],["Sumela Manastırı hangi ilimizdedir?","Trabzon","Rize","Artvin","Giresun"],["İnsan vücudunda kaç kemik vardır (yetişkin)?","206","186","226","306"],["Mozart hangi alanda ünlüdür?","Klasik müzik","Resim","Heykel","Edebiyat"],["Meksika'nın başkenti neresidir?","Meksiko","Cancún","Guadalajara","Tijuana"],["En uzun kara sınırımız hangi ülkeyledir?","Suriye","İran","Irak","Yunanistan"],["Bal arıları hangi maddeyi yapar?","Bal ve balmumu","Süt","İpek","Reçine"],["Güney Kore'nin başkenti neresidir?","Seul","Busan","Tokyo","Pekin"],["Hangi renk ışığın üç ana renginden biri değildir?","Sarı","Kırmızı","Yeşil","Mavi"],["Kaç tane kıta vardır (yaygın kabule göre)?","7","5","6","8"],["Hangi ülkenin bayrağında akçaağaç yaprağı vardır?","Kanada","ABD","İsveç","Avusturya"],["Kuzey Işıkları'nın diğer adı nedir?","Aurora Borealis","Halley","Samanyolu","Andromeda"],["Bir basketbol takımı sahada kaç oyuncuyla oynar?","5","6","7","11"],["Galata Kulesi hangi şehirdedir?","İstanbul","İzmir","Ankara","Edirne"],["Hangi gezegen Güneş'e en uzaktır?","Neptün","Uranüs","Satürn","Jüpiter"],["\"Beyaz Diş\" romanının yazarı kimdir?","Jack London","Mark Twain","Jules Verne","Daniel Defoe"],["\"80 Günde Devri Alem\" kimin eseridir?","Jules Verne","H. G. Wells","Alexandre Dumas","Jack London"],["Hangi organımız nefes almamızı sağlar?","Akciğer","Kalp","Karaciğer","Böbrek"],["Hangi hayvan uykusunu baş aşağı asılı uyur?","Yarasa","Baykuş","Tembel hayvan","Kartal"],["Mimar Sinan'ın \"ustalık eserim\" dediği cami hangisidir?","Selimiye Camii","Süleymaniye Camii","Şehzade Camii","Sultanahmet Camii"],["Selimiye Camii hangi ildedir?","Edirne","İstanbul","Bursa","Konya"],["Bir gün kaç saattir?","24","12","20","48"],["Hangi ülke \"Güneşin doğduğu ülke\" olarak bilinir?","Japonya","Çin","Hindistan","Tayland"],["Eyfel Kulesi hangi şehirdedir?","Paris","Londra","Roma","Brüksel"],["Ahtapotun kaç kalbi vardır?","3","1","2","4"],["Su kaç derecede kaynar (deniz seviyesinde)?","100 °C","90 °C","80 °C","120 °C"],["Su kaç derecede donar?","0 °C","−10 °C","4 °C","10 °C"],["Hangi ülkenin başkenti Viyana'dır?","Avusturya","İsviçre","Macaristan","Çekya"],["Mevlana'nın türbesi hangi ildedir?","Konya","Karaman","Kayseri","Aksaray"],["Hangi spor dalında \"smaç\" yapılır?","Voleybol","Golf","Yüzme","Atletizm"],["Çay bitkisi Türkiye'de en çok hangi ilde yetişir?","Rize","Trabzon","Ordu","Samsun"],["Fındık üretiminde dünyada ilk sırada hangi ülke vardır?","Türkiye","İtalya","İspanya","ABD"],["Bir yılda kaç mevsim vardır?","4","3","5","6"],["Truva Antik Kenti hangi ilimizdedir?","Çanakkale","Balıkesir","İzmir","Edirne"],["Kuşlar arasında en büyük yumurtayı hangisi yumurtlar?","Devekuşu","Kartal","Kuğu","Pelikan"],["\"Don Kişot\" romanının yazarı kimdir?","Cervantes","Dante","Boccaccio","Molière"],["Sıfırdan sonra gelen ilk doğal sayı hangisidir?","1","2","−1","10"],["Gökyüzü neden mavi görünür?","Işığın saçılması yüzünden","Denizi yansıttığı için","Ozon mavi olduğu için","Bulutlar yüzünden"],["Hangi ülke pizza ve makarnayla özdeşleşmiştir?","İtalya","Fransa","İspanya","Yunanistan"],["Kaç derece dik açıdır?","90","45","180","60"],["Hangi kıta en kalabalıktır?","Asya","Afrika","Avrupa","Güney Amerika"],["Kutup yıldızı hangi yönü gösterir?","Kuzey","Güney","Doğu","Batı"],["Hangi alet depremleri ölçer?","Sismograf","Barometre","Termometre","Higrometre"],["Hava basıncını ölçen alet hangisidir?","Barometre","Termometre","Sismograf","Ampermetre"],["Hangi hayvan kabuğunu sırtında taşır?","Kaplumbağa","Kirpi","Köstebek","Tavşan"],["Hangi şehir \"Kanallar şehri\" olarak bilinir?","Venedik","Paris","Prag","Viyana"],["Türk mutfağında \"mantı\" hangi şehirle özdeşleşmiştir?","Kayseri","Adana","Gaziantep","Trabzon"],["\"Simyacı\" romanının yazarı kimdir?","Paulo Coelho","Gabriel García Márquez","Isabel Allende","Jorge Amado"],["Hangi ülkede kangurular doğal olarak yaşar?","Avustralya","Güney Afrika","Brezilya","Hindistan"],["İnsan gözünün renkli kısmına ne ad verilir?","İris","Kornea","Retina","Lens"],["Bir litre kaç mililitredir?","1000","100","10","500"],["Nemrut Dağı'ndaki dev heykeller hangi ildedir?","Adıyaman","Malatya","Şanlıurfa","Diyarbakır"],["Göbeklitepe hangi ilimizdedir?","Şanlıurfa","Mardin","Gaziantep","Adıyaman"],["\"İnce Memed\" romanının yazarı kimdir?","Yaşar Kemal","Orhan Kemal","Kemal Tahir","Fakir Baykurt"],["Hangi renkleri karıştırırsak yeşil elde ederiz (boyada)?","Sarı ve mavi","Kırmızı ve mavi","Kırmızı ve sarı","Beyaz ve siyah"],["Hangi yıldız Dünya'ya en yakındır?","Güneş","Sirius","Alfa Centauri","Kutup Yıldızı"],["Mısır'da yaygın olarak kullanılan eski yazı sistemi hangisidir?","Hiyeroglif","Çivi yazısı","Runik","Latin"],["Kaç tane gezegen Güneş Sistemi'ndedir?","8","9","7","10"],["\"Pinokyo\"nun burnu ne zaman uzar?","Yalan söylediğinde","Uyuduğunda","Ağladığında","Güldüğünde"],["Hangi müzik türü New Orleans'ta doğmuştur?","Caz","Rock","Pop","Tango"],["Tango hangi ülkeyle özdeşleşmiştir?","Arjantin","İspanya","Meksika","Küba"],["Flamenko hangi ülkenin dansıdır?","İspanya","Portekiz","İtalya","Fransa"],["Kaç dakikada bir çeyrek saat geçer?","15","10","20","30"],["Hangi hayvan en uzun boyludur?","Zürafa","Fil","Deve","Gergedan"],["Karadeniz'e kıyısı olmayan ülke hangisidir?","Yunanistan","Bulgaristan","Romanya","Gürcistan"],["Ankara'nın eski adı nedir?","Angora","Bizantion","Smyrna","Prusa"],["İzmir'in eski adı nedir?","Smyrna","Angora","Prusa","Nikomedia"],["Bursa'nın eski adı nedir?","Prusa","Smyrna","Edirne","Amasra"],["Ayasofya hangi şehirdedir?","İstanbul","İznik","Trabzon","Bursa"],["Hangi ülkenin para birimi Yen'dir?","Japonya","Çin","Kore","Vietnam"],["Hangi ülkenin para birimi Euro değildir?","İngiltere","Almanya","Fransa","İspanya"],["Güneş'ten Dünya'ya ışığın gelmesi yaklaşık ne kadar sürer?","8 dakika","8 saniye","8 saat","1 gün"],["\"Küçük Prens\" kimin eseridir?","Antoine de Saint-Exupéry","Jules Verne","Victor Hugo","Albert Camus"],["Hangi besin C vitamini açısından zengindir?","Portakal","Pirinç","Ekmek","Peynir"],["Kemik sağlığı için en çok bilinen mineral hangisidir?","Kalsiyum","Demir","Sodyum","Çinko"],["Kırmızı kan hücrelerine rengini veren nedir?","Hemoglobin","Melanin","Klorofil","Keratin"],["Bitkilere yeşil rengini veren madde nedir?","Klorofil","Hemoglobin","Melanin","Karoten"],["Hangi yönde güneş doğar?","Doğu","Batı","Kuzey","Güney"],["Bir dakikada kaç saniye vardır?","60","100","30","120"],["Hangisi bir yazılım değil, donanımdır?","Klavye","Tarayıcı","İşletim sistemi","Uygulama"],["\"www\" kısaltması neyin başındadır?","World Wide Web","Wide World Wire","Web World Wide","World Web Window"],["İlk Türk kadın pilotu kimdir?","Sabiha Gökçen","Halide Edip","Türkan Saylan","Afet İnan"],["Fenerbahçe, Galatasaray ve Beşiktaş hangi şehrin kulüpleridir?","İstanbul","Ankara","İzmir","Trabzon"],["Hangi deniz Türkiye'nin kuzeyindedir?","Karadeniz","Akdeniz","Ege Denizi","Marmara Denizi"],["Marmara Denizi'ni Ege'ye bağlayan boğaz hangisidir?","Çanakkale Boğazı","İstanbul Boğazı","Cebelitarık Boğazı","Hürmüz Boğazı"],["Kahvaltıda sık tüketilen simit hangi tohumla kaplanır?","Susam","Haşhaş","Çörekotu","Ayçekirdeği"],["Baklava en çok hangi şehrimizle özdeşleşmiştir?","Gaziantep","Kayseri","Bolu","Erzurum"],["Hangi yemek Adana ile özdeşleşmiştir?","Kebap","Mantı","Hamsi","Kuru fasulye"],["Hamsi en çok hangi bölgemizle özdeşleşmiştir?","Karadeniz","İç Anadolu","Güneydoğu","Ege"],["Türk kahvesi hangi kapta pişirilir?","Cezve","Demlik","Tencere","Tava"],["Malazgirt Savaşı hangi yıl yapılmıştır?","1071","1453","1299","1923"],["Osmanlı Devleti hangi yıl kurulmuştur (yaygın kabul)?","1299","1071","1453","1517"],["İstanbul hangi yıl fethedilmiştir?","1453","1299","1517","1071"],["Dünyanın en küçük ülkesi hangisidir?","Vatikan","Monako","San Marino","Lihtenştayn"],["Bir müzik notası sisteminde \"do, re, mi…\" kaç notadan oluşur?","7","5","6","8"],["Hangi sanatçı \"Yıldızlı Gece\" tablosunu yapmıştır?","Vincent van Gogh","Claude Monet","Salvador Dalí","Rembrandt"],["Kaç yılda bir artık yıl gelir?","4","2","3","5"],["Dünyanın en büyük adası hangisidir?","Grönland","Madagaskar","Borneo","Büyük Britanya"],["Hangi kıtada hiç ülke yoktur?","Antarktika","Avustralya","Afrika","Avrupa"],["Bir kelebek hayatına hangi evreyle başlar?","Yumurta","Tırtıl","Koza","Kelebek"],["Hangi hayvan kış uykusuna yatar?","Ayı","Kurt","Tilki","Geyik"],["Hangi canlı fotosentez yapar?","Bitki","Mantar","Hayvan","Bakteriyofaj"],["Bayrağımızdaki yıldız kaç köşelidir?","5","6","7","8"],["Bir ondalık sayı olan 0,5 hangi kesre eşittir?","1/2","1/4","1/5","2/3"],["10'un karesi kaçtır?","100","20","1000","50"],["Hangi işlem çarpmanın tersidir?","Bölme","Toplama","Çıkarma","Üs alma"],["Bir saatte kaç saniye vardır?","3600","360","6000","1200"],["Hangi içecek fermantasyonla yapılmaz?","Limonata","Kefir","Boza","Şalgam"],["Ayran hangi iki malzemeden yapılır?","Yoğurt ve su","Süt ve şeker","Su ve limon","Yoğurt ve süt"],["Hangi ülkede tuktuklar yaygın bir ulaşım aracıdır?","Tayland","Norveç","Kanada","İzlanda"],["Bali hangi ülkenin adasıdır?","Endonezya","Tayland","Malezya","Filipinler"],["Endonezya'nın başkenti uzun süre hangi şehir olmuştur?","Cakarta","Bali","Surabaya","Bandung"],["Trafik ışığında \"dur\" anlamına gelen renk hangisidir?","Kırmızı","Yeşil","Sarı","Mavi"],["Bir bisikletin kaç tekerleği vardır?","2","3","1","4"],["Arılar hangi tatlı yiyeceği üretir?","Bal","Reçel","Pekmez","Şeker"],["Kış mevsiminde yağan beyaz yağış nedir?","Kar","Dolu","Çiğ","Sis"],["Hangi meyvenin içi kırmızı, kabuğu yeşildir?","Karpuz","Muz","Portakal","Armut"],["Gece gökyüzünde parlayan ve Dünya'nın etrafında dönen gök cismi nedir?","Ay","Güneş","Mars","Kuyruklu yıldız"],["Hangi hayvan \"miyav\" diye ses çıkarır?","Kedi","Köpek","İnek","Koyun"],["Hangi hayvan \"hav hav\" diye havlar?","Köpek","Kedi","At","Tavuk"],["Sütten yapılan, beyaz ve tuzlu kahvaltılık nedir?","Beyaz peynir","Bal","Zeytin","Reçel"],["Elmayı ikiye bölersen ortasında ne bulursun?","Çekirdek","Taş","Kabuk","Su"],["Bir yılın ilk ayı hangisidir?","Ocak","Şubat","Mart","Aralık"],["Bir yılın son ayı hangisidir?","Aralık","Kasım","Ocak","Ekim"],["Yılbaşı hangi gece kutlanır?","31 Aralık'ı 1 Ocak'a bağlayan gece","1 Mart","23 Nisan","30 Ağustos"],["23 Nisan hangi bayram olarak kutlanır?","Ulusal Egemenlik ve Çocuk Bayramı","Zafer Bayramı","Cumhuriyet Bayramı","Gençlik ve Spor Bayramı"],["29 Ekim hangi bayramdır?","Cumhuriyet Bayramı","Zafer Bayramı","Çocuk Bayramı","Gençlik ve Spor Bayramı"],["30 Ağustos hangi bayramdır?","Zafer Bayramı","Cumhuriyet Bayramı","Çocuk Bayramı","Gençlik ve Spor Bayramı"],["19 Mayıs hangi bayramdır?","Atatürk'ü Anma, Gençlik ve Spor Bayramı","Cumhuriyet Bayramı","Zafer Bayramı","Çocuk Bayramı"],["Hangi renk gökyüzünün açık havadaki rengidir?","Mavi","Yeşil","Kırmızı","Mor"],["Çimenler genellikle hangi renktir?","Yeşil","Mavi","Turuncu","Mor"],["Pandaların en sevdiği yiyecek nedir?","Bambu","Balık","Havuç","Muz"],["Maymunların sevdiği bilinen meyve hangisidir?","Muz","Limon","Patlıcan","Soğan"],["Tavşanların sevdiği bilinen sebze hangisidir?","Havuç","Patates","Biber","Soğan"],["Bir örümceğin kaç bacağı vardır?","8","6","10","4"],["Bir böceğin (örneğin karınca) kaç bacağı vardır?","6","8","4","10"],["Hangi hayvanın boynu en uzundur?","Zürafa","Deve","At","Fil"],["Hangi hayvanın hortumu vardır?","Fil","Gergedan","Su aygırı","Zürafa"],["Ormanların kralı olarak bilinen hayvan hangisidir?","Aslan","Kaplan","Kurt","Ayı"],["Hangi kuş gece avlanmasıyla bilinir?","Baykuş","Serçe","Güvercin","Papağan"],["Hangi hayvan süt verir ve \"mö\" diye ses çıkarır?","İnek","Keçi","At","Koyun"],["Yünü için beslenen hayvan hangisidir?","Koyun","İnek","At","Tavuk"],["Yumurta veren çiftlik hayvanı hangisidir?","Tavuk","İnek","Koyun","Keçi"],["Hangi hayvan çok yavaş hareket etmesiyle bilinir?","Kaplumbağa","Tavşan","Çita","At"],["Hangi hayvan zıplayarak ilerler ve kesesinde yavrusunu taşır?","Kanguru","Tavşan","Kurbağa","Koala"],["Hangi deniz canlısının sekiz kolu vardır?","Ahtapot","Yengeç","Denizanası","Yunus"],["Dünyanın en büyük hayvanı hangisidir?","Mavi balina","Fil","Zürafa","Köpekbalığı"],["Hangi hayvan \"çok çalışkan\" olmasıyla bilinir?","Karınca","Ağustos böceği","Kedi","Tembel hayvan"],["Hangi meyve sarı renkli ve uzundur?","Muz","Elma","Kiraz","Üzüm"],["Limonun tadı nasıldır?","Ekşi","Tatlı","Acı","Tuzlu"],["Çay demlemek için genellikle ne kullanılır?","Demlik","Cezve","Tava","Fırın"],["Kahvaltıda yumurtayla yapılan ve domatesli olan yemek hangisidir?","Menemen","Kuru fasulye","Mantı","Lahmacun"],["İnce hamurun üzerine kıymalı harç sürülerek yapılan yemek hangisidir?","Lahmacun","Pide","Börek","Gözleme"],["Yaprak sarması hangi yaprakla yapılır?","Asma yaprağı","Marul","Ispanak","Lahana"],["Hangi tatlı şerbetli ve cevizli/fıstıklıdır?","Baklava","Sütlaç","Aşure","Dondurma"],["Sütlaç hangi tahıldan yapılır?","Pirinç","Buğday","Mısır","Arpa"],["Patlamış mısır neyden yapılır?","Mısır","Pirinç","Buğday","Fasulye"],["Patates kızartması hangi sebzeden yapılır?","Patates","Havuç","Kabak","Patlıcan"],["Hamburger ekmeğinin arasına en çok ne konur?","Köfte","Balık","Peynir tatlısı","Meyve"],["Pizza hangi ülkeden dünyaya yayılmıştır?","İtalya","Amerika","Türkiye","Japonya"],["Spagetti nedir?","Bir makarna türü","Bir peynir","Bir tatlı","Bir içecek"],["Çikolata en çok hangi renktedir?","Kahverengi","Yeşil","Mavi","Kırmızı"],["Kahvenin en bilinen etkisi nedir?","Uyanık tutar","Uyutur","Üşütür","Acıktırır"],["Futbolda topu ağlara göndermeye ne denir?","Gol","Smaç","Basket","Ace"],["Basketbolda top nereye atılır?","Potaya","Kaleye","Fileye","Deliğe"],["Teniste top neyle vurulur?","Raket","Sopa","El","Ayak"],["Yüzme hangi ortamda yapılır?","Suda","Buzda","Kumda","Karda"],["Kayak en çok hangi mevsimde yapılır?","Kış","Yaz","İlkbahar","Sonbahar"],["Olimpiyatlarda birinci olana hangi madalya verilir?","Altın","Gümüş","Bronz","Bakır"],["Olimpiyatlarda ikinci olana hangi madalya verilir?","Gümüş","Altın","Bronz","Demir"],["Satranç tahtası kaç karedir?","64","48","81","100"],["Bir zarın kaç yüzü vardır?","6","4","8","12"],["Zarın karşılıklı yüzlerinin toplamı kaçtır?","7","6","8","12"],["Bir saatin kaç akrebi vardır?","1","2","3","Hiç"],["Saat 12'yi gösterdiğinde akrep ve yelkovan nerededir?","İkisi de 12'de","İkisi de 6'da","Biri 3, biri 9'da","Biri 12, biri 6'da"],["Gün ortasına ne ad verilir?","Öğle","Gece yarısı","Şafak","Akşam"],["Güneşin battığı vakte ne denir?","Akşam","Sabah","Öğle","Şafak"],["Bir haftanın son günü genellikle hangisi sayılır?","Pazar","Cuma","Salı","Çarşamba"],["Bir yıl kaç haftadır (yaklaşık)?","52","48","60","36"],["Şubat ayı genellikle kaç gündür?","28","30","31","27"],["Hangi mevsimde yapraklar sararıp dökülür?","Sonbahar","İlkbahar","Yaz","Kış"],["Hangi mevsimde çiçekler açar?","İlkbahar","Kış","Sonbahar","Hiçbiri"],["Yazın en çok giyilen ayakkabı türü hangisidir?","Sandalet","Çizme","Bot","Kar ayakkabısı"],["Yağmur yağarken ne kullanırız?","Şemsiye","Güneş gözlüğü","Eldiven","Atkı"],["Elektrik kesilince karanlıkta ne yakarız?","Mum ya da el feneri","Buzdolabı","Fırın","Çamaşır makinesi"],["Yemekleri soğuk tutan ev aleti hangisidir?","Buzdolabı","Fırın","Ütü","Tost makinesi"],["Kıyafetlerin kırışıklığını ne giderir?","Ütü","Süpürge","Mikser","Fön"],["Saçı kurutmak için ne kullanılır?","Fön makinesi","Ütü","Blender","Tost makinesi"],["Telefonla aynı anda görerek konuşmaya ne denir?","Görüntülü arama","Sesli mesaj","Faks","Telgraf"],["Kalpli, gülen ve ağlayan küçük simgelere ne denir?","Emoji","Logo","Harita","Etiket"],["Fotoğraf çekmek için kullanılan alet nedir?","Kamera","Mikrofon","Hoparlör","Termometre"],["Sesi kaydetmek için ne kullanılır?","Mikrofon","Ampul","Kalem","Cetvel"],["Hangisi bir müzik aleti değildir?","Tencere","Gitar","Keman","Davul"],["Davul neyle çalınır?","Bagetle","Yayla","Nefesle","Klavyeyle"],["Keman neyle çalınır?","Yayla","Bagetle","Nefesle","Pedalla"],["Hangi müzik aleti siyah ve beyaz tuşlara sahiptir?","Piyano","Gitar","Flüt","Def"],["Hangi renk karışımı turuncuyu verir?","Kırmızı ve sarı","Mavi ve sarı","Kırmızı ve mavi","Siyah ve beyaz"],["Hangi renk karışımı moru verir?","Kırmızı ve mavi","Sarı ve mavi","Kırmızı ve sarı","Beyaz ve yeşil"],["Siyah ve beyaz karışınca hangi renk olur?","Gri","Pembe","Kahverengi","Yeşil"],["Kırmızı ve beyaz karışınca hangi renk olur?","Pembe","Mor","Gri","Turuncu"],["Gökkuşağının ilk rengi (en dıştaki) hangisidir?","Kırmızı","Mor","Yeşil","Mavi"],["Yediden fazla olan sayı hangisidir?","9","5","3","7"],["5 + 5 kaç eder?","10","11","9","55"],["3 x 4 kaç eder?","12","7","14","9"],["100'ün yarısı kaçtır?","50","25","10","20"],["Bir düzine yumurta kaç tanedir?","12","10","6","24"],["Bir çeyrek kaçta kaçtır?","1/4","1/2","1/3","3/4"],["Yarım saat kaç dakikadır?","30","15","45","60"],["Bir buçuk saat kaç dakikadır?","90","60","120","75"],["Bin gram kaç kilogramdır?","1","10","100","0,1"],["Bir metre kaç santimetredir?","100","10","1000","50"],["Türkiye'nin bayrağındaki renkler hangileridir?","Kırmızı ve beyaz","Mavi ve beyaz","Yeşil ve beyaz","Kırmızı ve sarı"],["Türkiye'nin plaka kodu 34 olan ili hangisidir?","İstanbul","İzmir","Ankara","Bursa"],["Türkiye'nin plaka kodu 35 olan ili hangisidir?","İzmir","İstanbul","Antalya","Konya"],["Türkiye'nin plaka kodu 01 olan ili hangisidir?","Adana","Ankara","Adıyaman","Afyonkarahisar"],["Antalya hangi denizimizin kıyısındadır?","Akdeniz","Karadeniz","Ege Denizi","Marmara Denizi"],["Trabzon hangi denizimizin kıyısındadır?","Karadeniz","Akdeniz","Ege Denizi","Marmara Denizi"],["Bodrum hangi ilimize bağlıdır?","Muğla","İzmir","Antalya","Aydın"],["Kapadokya'da hangi aktivite çok ünlüdür?","Balon turu","Sörf","Kayak","Dalış"],["Uludağ hangi ilimizdedir?","Bursa","Bolu","Kayseri","Erzurum"],["Kız Kulesi hangi şehirdedir?","İstanbul","İzmir","Antalya","Çanakkale"],["Anıtkabir hangi şehirdedir?","Ankara","İstanbul","İzmir","Samsun"],["Saat Kulesi ve Kordon ile ünlü şehir hangisidir?","İzmir","Ankara","Konya","Kayseri"],["İstanbul'da Asya ile Avrupa'yı ayıran su yolu nedir?","İstanbul Boğazı","Haliç","Çanakkale Boğazı","Marmara Denizi"],["Türkiye kaç kıtada toprağa sahiptir?","2","1","3","4"],["Atatürk'ün soyadını ona kim vermiştir?","TBMM","Annesi","Öğretmeni","Bir gazete"],["Türk alfabesinde kaç harf vardır?","29","26","28","31"],["İngiliz alfabesinde kaç harf vardır?","26","29","24","30"],["\"Merhaba\" kelimesinin İngilizcesi nedir?","Hello","Thanks","Sorry","Goodbye"],["\"Teşekkürler\" İngilizcede nasıl söylenir?","Thank you","Please","Welcome","Hello"],["\"Seni seviyorum\" İngilizcede nasıl söylenir?","I love you","I miss you","I need you","I like it"],["\"Ciao\" hangi dilde selam demektir?","İtalyanca","Almanca","Rusça","Japonca"],["\"Bonjour\" hangi dilde \"günaydın / merhaba\" demektir?","Fransızca","İspanyolca","İtalyanca","Portekizce"],["\"Hola\" hangi dilde \"merhaba\" demektir?","İspanyolca","Fransızca","Almanca","Yunanca"],["\"Danke\" hangi dilde \"teşekkürler\" demektir?","Almanca","Hollandaca","İsveççe","Fransızca"],["\"Arigato\" hangi dilde \"teşekkürler\" demektir?","Japonca","Çince","Korece","Tayca"],["Amerika Birleşik Devletleri'nin başkenti neresidir?","Washington, D.C.","New York","Los Angeles","Chicago"],["Çin'in başkenti neresidir?","Pekin","Şanghay","Hong Kong","Tokyo"],["Azerbaycan'ın başkenti neresidir?","Bakü","Tiflis","Erivan","Taşkent"],["Bulgaristan'ın başkenti neresidir?","Sofya","Bükreş","Belgrad","Atina"],["Gürcistan'ın başkenti neresidir?","Tiflis","Bakü","Batum","Erivan"],["İsveç'in başkenti neresidir?","Stockholm","Oslo","Kopenhag","Helsinki"],["Norveç'in başkenti neresidir?","Oslo","Stockholm","Bergen","Kopenhag"],["Belçika'nın başkenti neresidir?","Brüksel","Amsterdam","Lüksemburg","Paris"],["Macaristan'ın başkenti neresidir?","Budapeşte","Prag","Viyana","Varşova"],["Polonya'nın başkenti neresidir?","Varşova","Krakov","Prag","Budapeşte"],["Çekya'nın başkenti neresidir?","Prag","Brno","Viyana","Bratislava"],["Danimarka'nın başkenti neresidir?","Kopenhag","Oslo","Stockholm","Amsterdam"],["İrlanda'nın başkenti neresidir?","Dublin","Belfast","Londra","Edinburgh"],["İskoçya'nın başkenti neresidir?","Edinburgh","Glasgow","Dublin","Londra"],["Tayland'ın başkenti neresidir?","Bangkok","Phuket","Hanoi","Manila"],["Vietnam'ın başkenti neresidir?","Hanoi","Ho Chi Minh","Bangkok","Pnom Pen"],["Filipinler'in başkenti neresidir?","Manila","Cebu","Cakarta","Bangkok"],["Malezya'nın başkenti neresidir?","Kuala Lumpur","Singapur","Cakarta","Manila"],["Pakistan'ın başkenti neresidir?","İslamabad","Karaçi","Lahor","Kabil"],["İran'ın başkenti neresidir?","Tahran","İsfahan","Tebriz","Bağdat"],["Irak'ın başkenti neresidir?","Bağdat","Basra","Musul","Şam"],["Suriye'nin başkenti neresidir?","Şam","Halep","Beyrut","Amman"],["Suudi Arabistan'ın başkenti neresidir?","Riyad","Cidde","Mekke","Dubai"],["Fas'ın başkenti neresidir?","Rabat","Kazablanka","Marakeş","Tunus"],["Kenya'nın başkenti neresidir?","Nairobi","Mombasa","Addis Ababa","Kampala"],["Güney Afrika'nın en büyük şehri hangisidir?","Johannesburg","Nairobi","Kahire","Lagos"],["Brezilya'nın başkenti neresidir?","Brasilia","Rio de Janeiro","São Paulo","Salvador"],["Şili'nin başkenti neresidir?","Santiago","Lima","Bogota","Quito"],["Peru'nun başkenti neresidir?","Lima","Cusco","Santiago","La Paz"],["Kolombiya'nın başkenti neresidir?","Bogota","Medellin","Caracas","Quito"],["Küba'nın başkenti neresidir?","Havana","San Juan","Kingston","Santo Domingo"],["Yeni Zelanda'nın başkenti neresidir?","Wellington","Auckland","Sidney","Christchurch"],["Ukrayna'nın başkenti neresidir?","Kiev","Odessa","Minsk","Lviv"],["Kazakistan'ın başkenti neresidir?","Astana","Almatı","Taşkent","Bişkek"],["Özbekistan'ın başkenti neresidir?","Taşkent","Semerkant","Buhara","Astana"],["Hangi ülke Big Ben saat kulesiyle ünlüdür?","İngiltere","Fransa","Almanya","İtalya"],["Özgürlük Heykeli hangi şehirdedir?","New York","Washington","Paris","Londra"],["Kolezyum hangi şehirdedir?","Roma","Atina","Paris","Madrid"],["Pisa Kulesi'nin ünlü özelliği nedir?","Eğik olması","Altından yapılması","Dünyanın en yüksek kulesi olması","Su altında olması"],["Tac Mahal hangi ülkededir?","Hindistan","Mısır","İran","Pakistan"],["Akropolis hangi şehirdedir?","Atina","Roma","İstanbul","Kahire"],["Machu Picchu hangi ülkededir?","Peru","Meksika","Şili","Brezilya"],["Sidney Opera Binası hangi ülkededir?","Avustralya","Yeni Zelanda","İngiltere","Kanada"],["Hangi ülke laleleri ve yel değirmenleriyle ünlüdür?","Hollanda","İsveç","Belçika","Danimarka"],["Hangi ülke sambasıyla ünlüdür?","Brezilya","Arjantin","Küba","İspanya"],["Hangi ülke sakuraları (kiraz çiçekleri) ile ünlüdür?","Japonya","Kore","Çin","Tayland"],["Hangi ülke kangurularıyla ünlüdür?","Avustralya","Kanada","Yeni Zelanda","Güney Afrika"],["Hangi ülke İsviçre çikolatasının ülkesidir?","İsviçre","İsveç","Belçika","Avusturya"],["Hangi kıta en sıcak çöllerden Sahra'ya ev sahipliği yapar?","Afrika","Asya","Avustralya","Avrupa"],["Hangi kıta buzlarla kaplıdır?","Antarktika","Avrupa","Asya","Afrika"],["Hangi ülke \"Uzak Doğu\"da yer alır?","Japonya","İspanya","Mısır","Brezilya"],["Hangi gezegen bizim yaşadığımız gezegendir?","Dünya","Mars","Venüs","Jüpiter"],["Güneş nedir?","Yıldız","Gezegen","Uydu","Kuyruklu yıldız"],["Ay'a gidip gelen ilk insanlar hangi ülkenin astronotlarıydı?","ABD","Rusya","Çin","Japonya"],["Astronotlar uzayda ne giyer?","Uzay giysisi","Mayo","Takım elbise","Pijama"],["Teleskop ne işe yarar?","Uzaktaki cisimleri görmeye","Ses kaydetmeye","Isıyı ölçmeye","Ağırlık tartmaya"],["Mikroskop ne işe yarar?","Çok küçük şeyleri görmeye","Uzaktaki yıldızları görmeye","Sesi büyütmeye","Saati göstermeye"],["Pusula neyi gösterir?","Yönü","Saati","Sıcaklığı","Hızı"],["Termometre neyi ölçer?","Sıcaklığı","Ağırlığı","Uzunluğu","Hızı"],["Terazi neyi ölçer?","Ağırlığı","Sıcaklığı","Zamanı","Sesi"],["Cetvel neyi ölçer?","Uzunluğu","Ağırlığı","Sıcaklığı","Zamanı"],["Kronometre neyi ölçer?","Zamanı","Uzunluğu","Ağırlığı","Basıncı"],["İnsan hangi organıyla düşünür?","Beyin","Kalp","Mide","Akciğer"],["İnsan hangi organıyla duyar?","Kulak","Göz","Burun","Dil"],["Tat almamızı sağlayan organ hangisidir?","Dil","Kulak","Göz","Burun"],["Koku almamızı sağlayan organ hangisidir?","Burun","Dil","Kulak","El"],["Bir insanın elinde kaç parmak vardır?","5","4","6","10"],["Dişlerimizi temizlemek için ne kullanırız?","Diş fırçası","Tarak","Makas","Kalem"],["Sağlıklı olmak için günde ne kadar su içmek önerilir?","Birkaç bardak (yaklaşık 2 litre)","Hiç","Bir yudum","20 litre"],["Uyurken yatağa koyduğumuz yumuşak şey nedir?","Yastık","Tabure","Halı","Dolap"],["Hangi taşıt havada uçar?","Uçak","Tren","Gemi","Otobüs"],["Hangi taşıt raylar üzerinde gider?","Tren","Uçak","Gemi","Bisiklet"],["Hangi taşıt denizde yüzer?","Gemi","Tren","Kamyon","Uçak"],["Hangi taşıt pervaneleriyle dikey kalkar?","Helikopter","Tren","Otomobil","Motosiklet"],["İtfaiyenin işi nedir?","Yangın söndürmek","Mektup taşımak","Ders vermek","Ekmek yapmak"],["Postacının işi nedir?","Mektup ve paket getirmek","Ekmek yapmak","Hasta tedavi etmek","Yangın söndürmek"],["Hastaları tedavi eden meslek hangisidir?","Doktor","Aşçı","Pilot","Terzi"],["Uçak kullanan kişiye ne denir?","Pilot","Şoför","Makinist","Kaptan"],["Elbise diken kişiye ne denir?","Terzi","Berber","Fırıncı","Marangoz"],["Saç kesen kişiye ne denir?","Berber / kuaför","Terzi","Aşçı","Bahçıvan"],["Ahşaptan mobilya yapan kişiye ne denir?","Marangoz","Demirci","Kuyumcu","Çiftçi"],["Ekmek yapan kişiye ne denir?","Fırıncı","Kasap","Manav","Balıkçı"],["Meyve sebze satan dükkâna ne denir?","Manav","Kasap","Kırtasiye","Eczane"],["İlaç satılan yere ne denir?","Eczane","Fırın","Manav","Kırtasiye"],["Kitap ödünç alınabilen yer neresidir?","Kütüphane","Market","Banka","Stadyum"],["Film izlemeye gidilen yer neresidir?","Sinema","Müze","Hastane","Banka"],["Hayvanların sergilendiği yere ne denir?","Hayvanat bahçesi","Müze","Kütüphane","Galeri"],["Eski eserlerin sergilendiği yere ne denir?","Müze","Sinema","Pazar","Okul"],["Kaşık ve çatalın yanında sofraya konan hangisidir?","Bıçak","Çekiç","Kalem","Fırça"],["Hangisi bir içecek değildir?","Pilav","Ayran","Çay","Limonata"],["Hangisi bir meyve değildir?","Havuç","Çilek","Kiraz","Şeftali"],["Hangisi bir sebze değildir?","Muz","Ispanak","Kabak","Pırasa"],["Hangisi bir hayvan değildir?","Lale","Kedi","Kartal","Yunus"],["Hangisi bir çiçek değildir?","Kayın ağacı","Gül","Lale","Papatya"],["Hangisi bir renk değildir?","Kare","Mor","Turuncu","Lacivert"],["Hangisi bir şekil değildir?","Pembe","Üçgen","Daire","Kare"],["Hangisi bir gezegen değildir?","Ay","Mars","Venüs","Satürn"],["Hangisi bir mevsim değildir?","Ocak","Yaz","Kış","Sonbahar"],["Hangisi bir ay adı değildir?","Pazartesi","Mart","Nisan","Ekim"],["Hangisi bir gün adı değildir?","Haziran","Salı","Perşembe","Cumartesi"]],"e":[["Hangi hayvan uyurken bir gözünü açık tutabilir?","Yunus","Kedi","At","Tavşan"],["Hangi meyve aslında bir üzümsü (berry) sayılır?","Muz","Çilek","Ahududu","Kiraz"],["Çilek botanik olarak neden ilginçtir?","Tohumları dışındadır","Hiç tohumu yoktur","Ağaçta yetişir","Gece açar"],["Bal arıları dans ederek ne anlatır?","Çiçeklerin yerini","Kraliçenin yaşını","Havanın durumunu","Kovanın yaşını"],["Ahtapotların kanı hangi renktir?","Mavi","Yeşil","Kırmızı","Mor"],["Flamingoların pembe rengi nereden gelir?","Yedikleri besinlerden","Güneşten","Doğuştan genlerinden","Sudaki tuzdan"],["Kediler günde ortalama kaç saat uyur?","12–16 saat","4–6 saat","20–24 saat","1–2 saat"],["Hangi hayvanın parmak izi insanınkine çok benzer?","Koala","Köpek","Kedi","Panda"],["Zürafanın dili yaklaşık hangi renktir?","Koyu mor-mavi","Pembe","Yeşil","Sarı"],["Hangi hayvan geriye doğru yürüyemez?","Kanguru","Kedi","Köpek","At"],["Bir deve kamburunda ne depolar?","Yağ","Su","Süt","Kum"],["Su samurları uyurken neden el ele tutuşur?","Akıntıda birbirlerinden kopmamak için","Isınmak için","Kavga etmemek için","Avlanmak için"],["Hangi kuş geriye doğru uçabilir?","Sinekkuşu","Kartal","Serçe","Martı"],["Penguenler eşlerine çoğu zaman ne hediye eder?","Çakıl taşı","Balık","Tüy","Deniz kabuğu"],["Muz ağacı aslında nedir?","Dev bir ot","Palmiye","Sarmaşık","Kaktüs"],["Hangi sebze aslında bir meyvedir?","Domates","Patates","Havuç","Soğan"],["Bir insan ömrü boyunca ortalama ne kadar süre rüya görür?","Yaklaşık 6 yıl","6 gün","6 ay","60 yıl"],["Hapşırırken gözlerimizi neden kaparız?","Refleks olarak","Toz kaçmasın diye","Utandığımız için","Göz kaslarımız zayıf olduğu için"],["Hangi organımız kendini yenileyebilir?","Karaciğer","Kalp","Beyin","Göz"],["Kalbimiz bir günde yaklaşık kaç kez atar?","100.000 kez","1.000 kez","10.000 kez","1.000.000 kez"],["Bir insan kendi dirseğini yalayabilir mi?","Çoğu insan yalayamaz","Herkes yalayabilir","Sadece çocuklar","Sadece sabahları"],["Ay'da ayak izleri neden yıllarca kalır?","Rüzgâr olmadığı için","Toprak yapışkan olduğu için","Çok soğuk olduğu için","Koruma altında oldukları için"],["Uzayda ağlarsan gözyaşın ne olur?","Gözünün etrafında toplanır","Aşağı akar","Hemen donar","Buharlaşıp yok olur"],["Venüs'te güneş hangi yönden doğar?","Batıdan","Doğudan","Kuzeyden","Doğmaz"],["Bir bulut ortalama ne kadar ağır olabilir?","Yüzlerce ton","1 kilogram","Hiç ağırlığı yoktur","10 gram"],["Yıldırım Güneş'in yüzeyinden nasıl?","Daha sıcaktır","Daha soğuktur","Aynı sıcaklıktadır","Hiç sıcak değildir"],["Hangi içecek dünyada sudan sonra en çok içilir?","Çay","Kahve","Kola","Süt"],["Türkiye kişi başına çay tüketiminde dünyada hangi sıradadır?","İlk sıralarda","Son sıralarda","Ortalarda","Hiç çay içilmez"],["Patlamış mısır neden patlar?","İçindeki su buharlaşıp genleşir","Yağ yandığı için","Kabuğu eridiği için","Tuz yüzünden"],["Kahvenin keşfiyle ilgili efsanede kahveyi ilk fark eden kimdir?","Keçileri hareketlenen bir çoban","Bir aşçı","Bir sultan","Bir denizci"],["Dondurma külahı ilk kez nerede popüler oldu?","Bir fuarda","Bir sarayda","Bir gemide","Bir okulda"],["Çikolatanın hammaddesi nedir?","Kakao çekirdeği","Kahve çekirdeği","Fındık","Şeker kamışı"],["Hangi yiyecek hiç bozulmadan binlerce yıl dayanabilir?","Bal","Ekmek","Süt","Elma"],["Soğan doğrarken neden ağlarız?","Soğanın saldığı gaz yüzünden","Soğan çok acı olduğu için","Bıçak yüzünden","Soğanı sevmediğimiz için"],["Sevgililer Günü hangi tarihte kutlanır?","14 Şubat","14 Mart","1 Mayıs","21 Haziran"],["Sarılmanın bilinen bir faydası nedir?","Stresi azaltır","Boyu uzatır","Saçı uzatır","Gözü güçlendirir"],["\"Kelebekler uçuşuyor\" deyimi neyi anlatır?","Heyecanlı aşk hissini","Bahar gelişini","Açlığı","Korkuyu"],["Rüyada uçmak en çok neyle ilişkilendirilir?","Özgürlük hissiyle","Açlıkla","Hastalıkla","Soğukla"],["Hangi renk en çok aşkla ilişkilendirilir?","Kırmızı","Yeşil","Gri","Sarı"],["Kırmızı gül en çok neyi simgeler?","Aşkı","Kıskançlığı","Vedayı","Dostluğu"],["Sarı gül geleneksel olarak neyi simgeler?","Dostluğu","Aşkı","Yası","Öfkeyi"],["Bir yetişkin günde ortalama kaç kez güler?","Onlarca kez","Hiç","1 kez","10.000 kez"],["Esnemek neden bulaşıcıdır?","Empati ve taklitle ilgili olduğu düşünülür","Hava yüzünden","Mikrop yüzünden","Uyku ilacı yüzünden"],["Bir kedinin miyavlaması en çok kime yöneliktir?","İnsanlara","Diğer kedilere","Köpeklere","Kuşlara"],["Köpekler en iyi hangi duyusuyla dünyayı tanır?","Koku","Tat","Görme","Dokunma"],["Kedilerin bıyıkları ne işe yarar?","Dar yerleri ölçmeye","Süs olsun diye","Yemek yemeye","Duymaya"],["Yunuslar birbirlerini nasıl çağırır?","Kendilerine özgü ıslık sesleriyle","Kanatlarıyla","Renk değiştirerek","Hiç çağırmazlar"],["Hangi hayvan dünyanın en uykucusudur?","Koala","Fil","Zürafa","Köpekbalığı"],["Filler hangi hayvandan korktukları şeklinde yaygın bir inanış vardır?","Fare","Aslan","Kartal","Yılan"],["Japon balığının hafızasıyla ilgili bilimsel gerçek nedir?","Aylarca hatırlayabilir","3 saniye hatırlar","Hiç hafızası yoktur","1 dakika hatırlar"],["Bukalemunlar renklerini en çok neden değiştirir?","Duygu ve ısıya göre","Sadece saklanmak için","Uyurken","Yemek yerken"],["Bir tavuk en son ne zaman uçabilir?","Kısa mesafelerde uçabilir","Hiç uçamaz","Sadece gece uçar","Çok uzun uçar"],["Hangi hayvan suda ve karada yaşar?","Kurbağa","Balık","Kartal","Fare"],["Ayçiçekleri genç dönemlerinde neyi takip eder?","Güneşi","Ayı","Rüzgârı","Yağmuru"],["Bambu bir günde ne kadar büyüyebilir?","Yaklaşık 1 metreye kadar","1 milimetre","Hiç büyümez","10 metre"],["Dünyanın en yaşlı ağaçları kaç yaşına ulaşabilir?","Binlerce yaş","100 yaş","50 yaş","500 gün"],["Gülün dikenleri ne işe yarar?","Kendini korumak için","Su toplamak için","Koku yaymak için","Güneş almak için"],["Hangi çiçek \"unutma beni\" olarak bilinir?","Unutmabeni çiçeği","Papatya","Lale","Orkide"],["Papatya falında son yaprak neyi söyler?","Seviyor ya da sevmiyor","Hava durumunu","Şans sayını","Hiçbir şey"],["Bir gökkuşağını tam bir daire olarak nereden görmek mümkündür?","Uçaktan","Denizin dibinden","Bodrumdan","Gece evden"],["Hangi şekil gökyüzünde kar tanelerinde sık görülür?","Altıgen","Kare","Üçgen","Daire"],["İki kar tanesi neden neredeyse hiç aynı değildir?","Her biri farklı koşullarda oluşur","Fabrikada üretilir","Hepsi aynıdır","Rüzgâr şekil verir"],["Hangi oyun \"taş, kâğıt, makas\" olarak bilinir?","El oyunu","Kart oyunu","Masa oyunu","Top oyunu"],["Taş, kâğıt, makasta taş neyi yener?","Makası","Kâğıdı","Taşı","Hiçbirini"],["Satrançta hangi taş sadece çapraz hareket eder?","Fil","Kale","At","Piyon"],["Satrançta \"L\" şeklinde hareket eden taş hangisidir?","At","Fil","Vezir","Şah"],["Tavlada iki zarın aynı gelmesine ne denir?","Çift","Mars","Pul","Kapı"],["Bir iskambil destesinde kaç kart vardır (jokersiz)?","52","54","48","56"],["Okey oyununda kaç taş vardır?","106","104","100","110"],["\"Saklambaç\" oyununda ebe ne yapar?","Saklananları arar","Top atar","İp çevirir","Şarkı söyler"],["Hangisi bir dondurma çeşidi değildir?","Cacık","Sakızlı","Kaymaklı","Fıstıklı"],["Pizza Margherita adını kimden almıştır?","Bir kraliçeden","Bir çiçekten","Bir şehirden","Bir aşçıdan"],["Sushi hangi ülkenin mutfağına aittir?","Japonya","Çin","Kore","Tayland"],["Kruvasan hangi şekle benzer?","Hilal","Yıldız","Kare","Kalp"],["Hangi tatlının adı \"kadın göbeği\"dir?","Hamur tatlısı","Puding","Dondurma","Pasta"],["Lokum İngilizcede hangi isimle bilinir?","Turkish Delight","Sweet Stone","Sugar Cube","Rose Jelly"],["Pişmaniye hangi ilimizle özdeşleşmiştir?","Kocaeli","Bolu","Afyon","Antep"],["Kaşkaval peyniri hangi tür peynirdir?","Sarı peynir","Beyaz peynir","Tulum","Lor"],["\"Gönül ne kahve ister ne kahvehane…\" sözünün devamı nedir?","Gönül sohbet ister, kahve bahane","Gönül çay ister","Gönül şeker ister","Gönül uyku ister"],["\"Bir fincan kahvenin… hatırı vardır\" sözündeki süre nedir?","Kırk yıl","On yıl","Bir ömür","Bir gün"],["Türk kahvesinin yanında geleneksel olarak ne ikram edilir?","Su ve lokum","Ayran","Simit","Çorba"],["Bir film kaç karede bir saniye gösterilir (klasik sinema)?","24","12","60","100"],["Hangi film türünde en çok \"mutlu son\" beklenir?","Romantik komedi","Korku","Belgesel","Gerilim"],["Kaç kişi \"çift\" sayılır?","2","1","3","4"],["Bir yıl dönümünde 25. yıl hangi madenle anılır?","Gümüş","Altın","Elmas","Bakır"],["50. evlilik yıl dönümü hangi adla anılır?","Altın","Gümüş","Kristal","Kâğıt"],["Evlilikte 1. yıl dönümü geleneksel olarak hangi malzemeyle anılır?","Kâğıt","Altın","Elmas","Demir"],["Nişan yüzüğü genellikle hangi parmağa takılır?","Yüzük parmağı","Başparmak","İşaret parmağı","Serçe parmak"],["Neden alyans yüzük parmağına takılır (eski inanış)?","Kalbe giden bir damar olduğuna inanılırdı","En güzel parmak olduğu için","Düşmesin diye","Rastgele"],["Hangi emoji en çok \"kahkaha\" anlamında kullanılır?","😂","😢","😡","😴"],["❤️ emojisi genellikle ne anlatır?","Sevgi","Öfke","Açlık","Uykusuzluk"],["Çizgi filmlerdeki ünlü konuşan sarı süngerin adı nedir?","Sünger Bob","Pembe Panter","Tom","Şirin Baba"],["\"Tom ve Jerry\"de Jerry hangi hayvandır?","Fare","Kedi","Köpek","Tavşan"],["\"Tom ve Jerry\"de Tom hangi hayvandır?","Kedi","Fare","Köpek","Ördek"],["Şirinler hangi renktedir?","Mavi","Yeşil","Sarı","Pembe"],["Temel Reis güçlenmek için ne yer?","Ispanak","Havuç","Bal","Muz"],["Pinokyo neden yapılmıştır?","Tahtadan","Plastikten","Taştan","Kâğıttan"],["Külkedisi balodan kaçarken ne düşürür?","Cam ayakkabı","Tacını","Eldivenini","Kolyesini"],["Pamuk Prenses'in kaç cüce arkadaşı vardır?","7","5","6","12"],["Rapunzel'in en ünlü özelliği nedir?","Çok uzun saçları","Uçabilmesi","Görünmez olması","Çok güçlü olması"],["Keloğlan masallarında Keloğlan'ın nesi yoktur?","Saçı","Evi","Annesi","Arkadaşı"],["Nasreddin Hoca hangi hayvanıyla bilinir?","Eşek","At","Deve","Keçi"],["Nasreddin Hoca göle ne çalmıştır (fıkrada)?","Maya","Şeker","Tuz","Su"],["\"Bir varmış bir yokmuş\" ile ne başlar?","Masal","Haber","Şarkı","Tarif"],["Kırmızı Başlıklı Kız ormanda kiminle karşılaşır?","Kurt","Ayı","Tilki","Aslan"],["Kurbağa öpülünce masalda neye dönüşür?","Prense","Ejderhaya","Kediye","Ağaca"],["Sihirli lambanın içinden ne çıkar?","Cin","Peri","Ejderha","Kuş"],["Uçan halı hangi masallarla özdeşleşmiştir?","Binbir Gece Masalları","Grimm Masalları","Keloğlan","Ezop"],["Süper kahramanların sıkça giydiği şey nedir?","Pelerin","Kravat","Önlük","Pijama"],["Hangi kahraman örümcek ağı fırlatır?","Örümcek Adam","Süpermen","Batman","Hulk"],["Hangi kahraman yeşil renge dönüşür?","Hulk","Batman","Örümcek Adam","Süpermen"],["Kardan adamın burnu genellikle neyden yapılır?","Havuç","Elma","Muz","Patates"],["Noel Baba'nın kızağını hangi hayvanlar çeker?","Ren geyikleri","Atlar","Köpekler","Kurtlar"],["Diş perisi ne getirdiği söylenir?","Küçük bir hediye ya da para","Şeker","Oyuncak ayı","Çiçek"],["Doğum günü pastasının üstünde ne üflenir?","Mumlar","Balonlar","Çiçekler","Yapraklar"],["Doğum gününde mumları üflerken ne yapılır?","Dilek tutulur","Şarkı bitirilir","Göz kapatılmaz","Dans edilir"],["Kayan yıldız görünce ne yapılır (inanışa göre)?","Dilek tutulur","Şarkı söylenir","El çırpılır","Uyunur"],["Nazar boncuğu neye karşı takılır?","Nazara","Soğuğa","Yağmura","Uykusuzluğa"],["Dört yapraklı yonca neyi simgeler?","Şansı","Kışı","Hüznü","Açlığı"],["Kara kedi bazı inanışlarda neyi simgeler?","Uğursuzluğu","Zenginliği","Sağlığı","Mutluluğu"],["Kahve falında fincan neden kapatılır?","Soğusun ve fal okunsun diye","Kırılmasın diye","Isınsın diye","Temizlensin diye"],["Kuşlar sabahları neden öter?","Haberleşmek ve yer belirtmek için","Acıktıkları için","Üşüdükleri için","Korktukları için"],["Kediler mutlu olduğunda nasıl ses çıkarır?","Mırlar","Havlar","Kükrer","Öter"],["Köpekler mutlu olduğunda ne yapar?","Kuyruk sallar","Mırlar","Tüylerini döker","Saklanır"],["Hangi hayvan uyurken ayakta durabilir?","At","Kedi","Köpek","Tavşan"],["Hangi hayvan sırtında hörgüç taşır?","Deve","Zürafa","At","Fil"],["Hangi hayvan dikenleriyle bilinir?","Kirpi","Tavşan","Sincap","Köstebek"],["Sincaplar kış için ne biriktirir?","Fındık ve palamut","Balık","Yaprak","Taş"],["Hangi hayvan ağaçlarda yaşar ve okaliptüs yer?","Koala","Panda","Kanguru","Maymun"],["Hangi hayvan bukalemun gibi renk değiştirebilir?","Ahtapot","Kedi","Fil","Kartal"],["Hangi kuş uçamaz ama çok hızlı koşar?","Devekuşu","Kartal","Serçe","Martı"],["Hangi kuş buzlu yerlerde yaşar ve uçamaz?","Penguen","Flamingo","Papağan","Kuğu"],["Hangi hayvan su altında nefesini çok uzun tutabilir?","Balina","Tavuk","Kedi","Köpek"],["Ateşböceği neden parlar?","Vücudunda ışık üretir","Güneşi yansıtır","Pil taşır","Ay ışığından"],["Bukalemunun dili nasıldır?","Çok uzun ve yapışkan","Çok kısa","Çatallı","Dili yoktur"],["Bir kurbağa yavrusuna ne denir?","İribaş","Civciv","Kuzu","Tay"],["Bir atın yavrusuna ne denir?","Tay","Buzağı","Kuzu","Oğlak"],["Bir ineğin yavrusuna ne denir?","Buzağı","Tay","Kuzu","Yavru kedi"],["Bir koyunun yavrusuna ne denir?","Kuzu","Oğlak","Tay","Buzağı"],["Bir keçinin yavrusuna ne denir?","Oğlak","Kuzu","Tay","Buzağı"],["Bir tavuğun yavrusuna ne denir?","Civciv","Ördek yavrusu","Kuzu","Yavru kuş"],["Hangi meyve \"elmanın kardeşi\" gibi damla şeklindedir?","Armut","Muz","Kiraz","Karpuz"],["Hangi meyve dışı tüylüdür?","Kivi","Elma","Muz","Üzüm"],["Hangi meyve dikenli bir kabuğa sahiptir?","Ananas","Çilek","Erik","Kayısı"],["Hangi meyvenin kabuğu kalın ve sarıdır, tadı ekşidir?","Limon","Muz","Mango","Ayva"],["Kiraz hangi mevsimde olgunlaşır?","Yaz başında","Kışın","Sonbaharda","İlkbahar başında"],["Karpuz en çok hangi mevsimde yenir?","Yaz","Kış","Sonbahar","İlkbahar"],["Kestane genellikle hangi mevsimde közlenir?","Kış","Yaz","İlkbahar","Hiçbiri"],["Aşure hangi tatlı türüdür?","Buğdaylı karışık bir tatlı","Dondurma","Kek","Şekerleme"],["Lokum genellikle ne ile kaplanır?","Pudra şekeri","Çikolata","Tuz","Susam"],["Simit neyle eşleşir (en sevilen ikili)?","Çay","Kola","Ayran","Süt"],["Tost makinesinde en çok ne yapılır?","Kaşarlı tost","Çorba","Salata","Dondurma"],["Dondurmanın en klasik iki tadı hangileridir?","Vanilya ve çikolata","Domates ve biber","Limon ve tuz","Pirinç ve fasulye"],["Patlamış mısır en çok nerede yenir?","Sinemada","Hastanede","Bankada","Kütüphanede"],["Pamuk şeker genellikle hangi renktedir?","Pembe","Siyah","Kahverengi","Yeşil"],["Hangi yiyecek \"Türk usulü pizza\" olarak anılır?","Pide","Mantı","Börek","Kumpir"],["Kumpir hangi yiyecekten yapılır?","Patates","Pirinç","Mısır","Ekmek"],["Çiğ köfte genellikle neyle birlikte yenir?","Marul ve limon","Çikolata","Bal","Reçel"],["Çayın yanında sık ikram edilen tatlı atıştırmalık nedir?","Kurabiye","Turşu","Zeytin","Sucuk"],["Hangisi bir oyun değildir?","Pilav","Saklambaç","Körebe","Yakan top"],["Körebe oyununda ebe ne yapar?","Gözleri kapalı arkadaşlarını yakalar","Top atar","İp atlar","Şarkı söyler"],["İstop oyununda ebe topu atınca herkes ne yapar?","Kaçar ve \"istop\" denince durur","Oturur","Şarkı söyler","Saklanır"],["Hangi oyun iple oynanır?","İp atlama","Satranç","Tavla","Dama"],["Hangi oyunda \"yazı mı tura mı\" denir?","Para atma","Satranç","Tavla","Okey"],["Yap-boz oyununun diğer adı nedir?","Puzzle","Sudoku","Domino","Bowling"],["Sudoku hangi şeylerle oynanır?","Rakamlarla","Kartlarla","Toplarla","Zarlarla"],["Bowlingde ne devrilmeye çalışılır?","Lobutlar","Kaleler","Taşlar","Kuleler"],["Bilardo neyle oynanır?","Istaka ve toplarla","Raket ve topla","Sopa ve diskle","Zar ve pulla"],["Dart oyununda oklar nereye atılır?","Hedef tahtasına","Potaya","Kaleye","Fileye"],["Uçurtma uçurmak için en çok neye ihtiyaç vardır?","Rüzgâra","Yağmura","Kara","Gölgeye"],["Kumsalda yapılan ünlü yapı hangisidir?","Kumdan kale","Kardan adam","Buzdan ev","Taş duvar"],["Kartopu savaşı hangi mevsimde yapılır?","Kış","Yaz","İlkbahar","Sonbahar"],["Piknikte yere serilen şey nedir?","Örtü / battaniye","Halı saha","Yorgan","Perde"],["Kamp ateşinde şişe takılıp ısıtılan şekerleme nedir?","Marshmallow","Lokum","Akide","Sakız"],["Hangisi bir film türü değildir?","Pazarlama","Komedi","Korku","Animasyon"],["Sinemada film başlamadan önce ne olur?","Fragmanlar gösterilir","Işıklar parlar","Film biter","Koltuklar döner"],["3D filmler için ne takılır?","Özel gözlük","Kulaklık","Eldiven","Şapka"],["Bir şarkının tekrarlanan bölümüne ne denir?","Nakarat","Giriş","Final","Ara"],["Karaokede ne yapılır?","Ekrandaki sözlere bakarak şarkı söylenir","Dans yarışması yapılır","Yemek yapılır","Film izlenir"],["DJ ne yapar?","Müzik çalar ve karıştırır","Yemek pişirir","Resim yapar","Saç keser"],["Dans ederken en çok ne kullanılır?","Ayaklar ve beden","Sadece kulaklar","Sadece gözler","Kalem"],["Selfie nedir?","Kişinin kendi kendini çektiği fotoğraf","Bir tür yemek","Bir dans","Bir oyun"],["Hangisi bir sosyal medya etkileşimi değildir?","Bulaşık yıkamak","Beğenmek","Yorum yapmak","Paylaşmak"],["Telefonun şarjı bitince ne yaparız?","Şarja takarız","Buzdolabına koyarız","Suya batırırız","Sallarız"],["\"Wi-Fi\" ne işe yarar?","Kablosuz internet bağlantısı sağlar","Telefonu soğutur","Fotoğraf çeker","Müziği yükseltir"],["Hangisi bir sabah alışkanlığı sayılır?","Diş fırçalamak","Uyumak için yatmak","Akşam yemeği","Yıldız izlemek"],["Hangisi uyumadan önce yapılır?","Pijama giymek","Kahvaltı etmek","İşe gitmek","Okula koşmak"],["İyi bir uyku için oda nasıl olmalı?","Karanlık ve sessiz","Çok gürültülü","Çok aydınlık","Çok sıcak"],["Esneyince genellikle ne hissederiz?","Uykumuz geldiğini","Acıktığımızı","Üşüdüğümüzü","Kızdığımızı"],["Kahkaha atmak neye iyi gelir?","Moralimize","Diş ağrısına","Saç uzamasına","Göz rengine"],["Sarılmak için en az kaç kişi gerekir?","2","1","3","5"],["\"Elmanın yarısı o, yarısı ben\" deyimi neyi anlatır?","Birbirine çok benzemeyi","Kavgalı olmayı","Aç olmayı","Uzak olmayı"],["\"Göz göre göre\" ne demektir?","Bile bile","Kör olarak","Uzaktan","Sessizce"],["\"Kulak misafiri olmak\" ne demektir?","İstemeden konuşma duymak","Misafirliğe gitmek","Kulak ağrısı","Şarkı dinlemek"],["\"Ağzı kulaklarına varmak\" ne demektir?","Çok sevinmek","Çok kızmak","Çok acıkmak","Çok yorulmak"],["\"Kalbi kırılmak\" ne demektir?","Üzülmek","Hastalanmak","Koşmak","Gülmek"],["\"Yüreği ağzına gelmek\" ne demektir?","Çok korkmak","Çok gülmek","Çok yemek","Çok uyumak"],["\"Pireyi deve yapmak\" ne demektir?","Küçük şeyi büyütmek","Hayvan sevmek","Hızlı koşmak","Az konuşmak"],["\"Etekleri zil çalmak\" ne demektir?","Çok sevinmek","Çok üzülmek","Çok korkmak","Çok yorulmak"],["\"Burnu havada olmak\" ne demektir?","Kibirli olmak","Üşümek","Hapşırmak","Mutlu olmak"],["\"Dört gözle beklemek\" ne demektir?","Sabırsızlıkla beklemek","Gözlük takmak","Uykuda olmak","Unutmak"],["\"Kılı kırk yarmak\" ne demektir?","Çok titiz davranmak","Saç kesmek","Kavga etmek","Acele etmek"],["\"Ateş pahası\" ne demektir?","Çok pahalı","Çok sıcak","Çok ucuz","Çok hızlı"],["\"Damlaya damlaya göl olur\" atasözü neyi anlatır?","Az az biriktirmenin önemini","Yağmuru","Gölde yüzmeyi","Su israfını"],["\"Sakla samanı gelir zamanı\" atasözü neyi anlatır?","Her şeyin bir gün işe yarayacağını","Çiftçiliği","Saklambaç oyununu","Hayvan bakımını"],["\"Tatlı dil yılanı deliğinden çıkarır\" atasözü neyi anlatır?","Güzel sözün etkisini","Yılanları","Tatlı yemeyi","Bahçeyi"],["\"Bir elin nesi var, iki elin sesi var\" neyi anlatır?","Birlikte daha güçlü olunduğunu","Alkışlamayı","El yıkamayı","Müzik yapmayı"],["\"Gülü seven dikenine katlanır\" neyi anlatır?","Sevdiğimiz şeyin zorluğuna katlanmayı","Bahçıvanlığı","Gül kokusunu","Dikenlerden kaçmayı"],["\"Aşk gözü kördür\" sözü neyi anlatır?","Sevenin kusur görmediğini","Göz hastalığını","Karanlığı","Uykuyu"],["Bir ilişkide \"ilk buluşma\"ya ne ad verilir?","İlk randevu","Son durak","İlk ders","Final"],["Sevgililer Günü'nde en sık verilen çiçek hangisidir?","Kırmızı gül","Papatya","Kaktüs","Lale"],["Bir yüzüğün içine çoğu zaman ne kazınır?","İsim ya da tarih","Hava durumu","Telefon numarası","Adres"],["Bir mektubun sonuna sevgiyle ne eklenir?","İmza / not","Fatura","Harita","Reklam"],["Romantik bir akşam yemeğinde masaya sık konan şey nedir?","Mum","Takvim","Hesap makinesi","Cetvel"],["Gün batımını izlemenin en güzel yerlerinden biri neresidir?","Deniz kenarı","Bodrum katı","Asansör","Otopark"],["\"Kelebek etkisi\" deyiminin günlük kullanımı nedir?","Küçük şeylerin büyük sonuçlar doğurması","Kelebek toplamak","Hızlı uçmak","Bahar gelmesi"],["\"Ay tutulması\"nda ne olur?","Dünya'nın gölgesi Ay'ın üstüne düşer","Ay kaybolur ve geri gelmez","Güneş batmaz","Yıldızlar söner"],["Gökkuşağı ne zaman görülür?","Yağmurdan sonra güneş çıkınca","Gece yarısı","Kar yağarken karanlıkta","Hiçbir zaman"],["Şimşek çaktıktan sonra ne duyulur?","Gök gürültüsü","Kuş sesi","Müzik","Sessizlik"],["Dolu nedir?","Buz taneleri halinde yağış","Sıcak hava","Kum fırtınası","Sis"],["Sisli havada ne olur?","Görüş mesafesi azalır","Her şey daha net görünür","Hava kurur","Güneş daha parlar"],["Rüzgârın çok güçlüsüne ne denir?","Fırtına","Esinti","Meltem","Sis"],["Deniz kenarında esen hafif rüzgâra ne denir?","Meltem","Kasırga","Tipi","Hortum"],["Kar yağışıyla birlikte esen sert rüzgâra ne denir?","Tipi","Meltem","Esinti","Çisenti"],["Hangisi bir kış giysisidir?","Mont","Şort","Atlet","Terlik"],["Hangisi bir yaz aksesuarıdır?","Güneş gözlüğü","Atkı","Eldiven","Bere"],["Hangisi plaja götürülür?","Havlu","Kar küreği","Kayak","Kazak"],["Hangisi bir mutfak eşyası değildir?","Yastık","Tencere","Kepçe","Tava"],["Hangisi bir banyo eşyası değildir?","Tava","Havlu","Diş fırçası","Sabun"],["Hangisi bir okul eşyası değildir?","Süzgeç","Kalem","Defter","Silgi"],["Hangisi bir bahçe aracı değildir?","Kaşık","Kürek","Tırmık","Hortum"],["Kaç tane \"çift\" bir düzine eder?","6","12","4","3"],["Bir yüzyıl kaç on yıldır?","10","100","5","20"],["Bir futbol topunun üstünde genellikle hangi şekiller vardır?","Beşgen ve altıgen","Kare ve üçgen","Daire","Yıldız"],["Satrançta en önemli taş hangisidir?","Şah","Vezir","At","Piyon"],["Bir iskambil kartında kaç farklı simge (tür) vardır?","4","2","3","5"],["Kupa, karo, maça ve … dördüncü iskambil türü hangisidir?","Sinek","Yonca","Yıldız","Kalp"],["Monopoly oyununda ne alınıp satılır?","Mülkler","Hayvanlar","Kıyafetler","Yemekler"],["Tabu oyununda hangi kelimeler söylenemez?","Kartta yasaklı olanlar","Hiçbiri","Sadece sayılar","Sadece renkler"],["Tombala oyununda ne çekilir?","Numaralı pullar","Kartlar","Zarlar","Çubuklar"],["Hangisi ekip halinde oynanan bir spor değildir?","Tenis tekler","Futbol","Voleybol","Basketbol"],["Hangi sporda \"file\" vardır?","Voleybol","Golf","Boks","Atletizm"],["Golfte top nereye sokulmaya çalışılır?","Deliğe","Potaya","Kaleye","Fileye"],["Maratonda sporcular ne yapar?","Uzun mesafe koşar","Yüzer","Ata biner","Bisiklet sürer"],["Sörf hangi ortamda yapılır?","Dalgalarda","Karda","Kumda","Buzda"],["Kaykay ile ne yapılır?","Kayılır ve figür yapılır","Yüzülür","Uçulur","Tırmanılır"],["Paten nereye takılır?","Ayaklara","Ellere","Başa","Sırta"]],"s":[["Sevgilin sabah 6'da \"Kalk, gün doğumunu izleyelim\" derse ne yaparsın?","Hemen kalkarım, harika fikir","Söylenerek kalkarım","\"5 dakika daha\" derim","Yorganı başıma çekerim"],["Sevgilin sana sürpriz bir hafta sonu tatili ayarlarsa ne yaparsın?","Çığlık atıp sarılırım","Hemen bavulu hazırlarım","Önce nereye diye sorarım","Duygulanıp ağlarım"],["Sevgilin en sevdiğin yemeği yakarsa ne yaparsın?","Gülerim, birlikte dışarıdan söyleriz","Yine de yerim, emeğine sağlık","Hemen ben pişiririm","Fotoğrafını çekip anı yaparım"],["Sevgilin bir film sırasında uyuyakalırsa ne yaparsın?","Üstünü örterim","Uyandırıp sonunu anlatırım","Filmi durdururum","Fotoğrafını çekerim"],["Sevgilin seni gece yarısı arayıp \"Seni özledim\" derse ne yaparsın?","Hemen yanına giderim","Saatlerce konuşuruz","\"Ben de\" deyip uyurum","Sesli mesajla şarkı yollarım"],["Sevgilin kıskanırsa ne yaparsın?","Sarılıp içini rahatlatırım","Tatlı tatlı gülerim","Konuşup açıklarım","Ben de biraz kıskanırım"],["Sevgilin sana \"Bugün sadece ikimiz\" derse ne yaparsın?","Telefonu kapatırım","Plan yapmaya başlarım","Evde film gecesi öneririm","Uzun bir yürüyüş öneririm"],["Sevgilin yağmurda şemsiyesiz kalırsa ne yaparsın?","Şemsiyemi ona veririm","Birlikte ıslanırız","Koşarak bir yere sığınırız","Yağmurda dans ederiz"],["Sevgilin bir tartışmadan sonra sessiz kalırsa ne yaparsın?","Yanına gidip sarılırım","Biraz zaman tanırım","Sevdiği bir şey hazırlarım","Komik bir mesaj atarım"],["Sevgilin sana el yazısıyla mektup yazarsa ne yaparsın?","Saklarım, yıllarca okurum","Hemen cevap yazarım","Duvarıma asarım","Okurken ağlarım"],["Sevgilin piyangodan büyük ikramiye kazanırsa ne yapar?","Dünya turuna çıkarız","Ev alırız","Hepsini biriktiririz","Önce kocaman bir parti veririz"],["Sevgilin hastalanırsa ne yaparsın?","Çorba yapıp bakarım","Doktora götürürüm","Yanından ayrılmam","Film açıp moral veririm"],["Sevgilin dans etmeye başlarsa ne yaparsın?","Hemen eşlik ederim","Gülerek izlerim","Videoya çekerim","Utanırım ama katılırım"],["Sevgilin \"Yeni bir hobiye başlayalım\" derse hangisini seçersin?","Dans kursu","Yemek kursu","Doğa yürüyüşü","Seramik atölyesi"],["Sevgilin seni ailesiyle tanıştırmak isterse ne yaparsın?","Heyecanla kabul ederim","Biraz gerilirim","Hediye hazırlarım","Önce ailesini sorarım"],["Sevgilin sana bir şarkı söylerse ne yaparsın?","Eşlik ederim","Duygulanırım","Videoya çekerim","Alkışlarım"],["Sevgilin gece aniden dondurma isterse ne yaparsın?","Hemen çıkıp alırım","Birlikte gideriz","Evde ne varsa hazırlarım","Yarına söz veririm"],["Sevgilin bir yolculukta yolu kaybederse ne yaparsın?","Haritayı ben açarım","Gülerek maceraya devam ederiz","Bir yerde mola veririz","Birine sorarım"],["Sevgilin sinirlenirse onu en çok ne sakinleştirir?","Sarılmak","Yemek","Biraz yalnız kalmak","Şaka yapmak"],["Sevgilin sana pahalı bir hediye alırsa ne yaparsın?","Çok sevinirim","\"Gerek yoktu\" derim","Ben de ona alırım","Biraz kızarım"],["Sevgilin bir gün bütün işi bırakıp \"Kaçalım\" derse ne yaparsın?","Hemen çantamı alırım","Önce planlayalım derim","Hafta sonuna erteleriz","Gülüp geçerim"],["Sevgilin sabah kahvaltıyı yatağa getirirse ne yaparsın?","Öpücükle teşekkür ederim","Ertesi gün ben hazırlarım","Fotoğrafını çekerim","Duygulanırım"],["Sevgilin sana yeni bir lakap takarsa ne yaparsın?","Bayılırım","Ben de ona takarım","Biraz itiraz ederim","Herkese anlatırım"],["Sevgilin bir yemek tarifinde ısrar ederse ne yaparsın?","Birlikte deneriz","Ona bırakırım","Kendi bildiğimi yaparım","Dışarıdan söyleriz"],["Sevgilin telefonuna dalıp seni duymazsa ne yaparsın?","Telefonu tatlıca alırım","Ben de telefonuma dalarım","Gıdıklarım","Sessizce beklerim"],["Sevgilin sana \"Gözlerini kapat\" derse ilk ne düşünürsün?","Sürpriz var!","Öpücük geliyor","Bir şaka var","Biraz korkarım"],["Sevgilin bir yıl dönümünü unutursa ne yaparsın?","Hatırlatıp gülerim","Biraz küserim","Sürprizi ben yaparım","Hiç belli etmem"],["Sevgilin karlı bir günde dışarı çıkmak isterse ne yaparsın?","Kartopu savaşı başlatırım","Kardan adam yaparız","Sıcak çikolata isterim","Evde kalalım derim"],["Sevgilin bir korku filmi seçerse ne yaparsın?","Ona sarılarak izlerim","Gözümü kapatırım","Gülerek izlerim","Komedi öneririm"],["Sevgilin bir hayalini anlatırsa ne yaparsın?","Gerçekleşmesi için plan yaparız","Dinler, cesaret veririm","Hayal kumbarasına eklerim","Ben de hayalimi anlatırım"],["Sevgilin uzun bir iş gününden yorgun dönerse ne yaparsın?","Masaj yaparım","Yemek hazırlarım","Sessizce yanında olurum","Onu güldürürüm"],["Sevgilin seninle bir dövme yaptırmak isterse ne yaparsın?","Hemen evet derim","Küçük bir şey olursa olur","Biraz düşünürüm","Geçici dövme öneririm"],["Sevgilin bir gün saçını kökten değiştirirse ne yaparsın?","\"Çok yakışmış!\" derim","Önce şaşırırım","Fotoğrafını isterim","Ben de değiştiririm"],["Sevgilin seninle bir evcil hayvan sahiplenmek isterse hangisini seçersin?","Köpek","Kedi","Kuş","Balık"],["Sevgilin sana \"Bana bir sır söyle\" derse ne yaparsın?","Utangaç bir sır söylerim","Komik bir sır uydururum","Önce o söylesin derim","Kulağına fısıldarım"],["Sevgilin sana kızgın bir mesaj atarsa ne yaparsın?","Hemen ararım","Sakince cevap yazarım","Yanına giderim","Biraz beklerim"],["Sevgilin bir oyunda seni yenerse ne yaparsın?","Rövanş isterim","Tebrik ederim","Gülüp geçerim","Biraz surat asarım"],["Sevgilin sana kendi yaptığı bir resmi hediye ederse ne yaparsın?","Çerçeveletip asarım","Saklarım","Fotoğrafını paylaşırım","Ben de ona çizerim"],["Sevgilin dağda kamp yapalım derse ne yaparsın?","Çadırı ben kurarım","Yıldızları izlemeye hazırım","Biraz çekinirim","Bungalov öneririm"],["Sevgilin sabahları huysuzsa ne yaparsın?","Kahvesini hazırlarım","Hiç konuşmam","Gıdıklarım","Şarkı söylerim"],["Sevgilin bir şeyi kaybettiğinde ne yaparsın?","Birlikte ararız","Önce sakinleştiririm","Nerede bıraktığını hatırlatırım","Yenisini alırım"],["Sevgilin seni bir arkadaşının düğününe götürürse ne yaparsın?","Pistten inmem","Herkesle tanışırım","Ona yapışık dururum","Fotoğrafçıyı oynarım"],["Sevgilin \"Bu akşam ben pişiriyorum\" derse ne yaparsın?","Masayı hazırlarım","Mutfakta yardımcı olurum","Yemeği beklerken müzik açarım","Dışarıdan tatlı alırım"],["Sevgilin bir anda \"Seni seviyorum\" diye bağırırsa ne yaparsın?","Ben de bağırırım","Utanıp gülerim","Koşup sarılırım","Etrafa bakarım"],["Sevgilin seninle uzun bir yürüyüşe çıkmak isterse ne yaparsın?","Hemen ayakkabıları giyerim","Sahil yolunu öneririm","Müzik listesi hazırlarım","Yarı yolda kahve molası isterim"],["Sevgilin sana bir şiir okursa ne yaparsın?","Gözlerim dolar","Alkışlarım","Ben de bir şiir okurum","Kaydedip saklarım"],["Sevgilin bir bebek görünce ne yapar?","Hemen sever","Bize bakar ve gülümser","Fotoğraf çeker","Uzaktan bakar"],["Sevgilin gece yarısı \"Aç mısın?\" derse ne yaparsın?","Mutfağa koşarız","Gece atıştırmalığı söyleriz","\"Yarın\" derim","Hemen tost yaparım"],["Sevgilin bir gün işten erken gelip sürpriz yaparsa ne yaparsın?","Her şeyi bırakırım","Sevinçten zıplarım","Hemen dışarı çıkarız","Sarılıp kalırım"],["Sevgilin bir hata yaptığında özür dilerse ne yaparsın?","Hemen affederim","Sarılırım","Konuşuruz","Biraz nazlanırım"],["Sevgilin sana yeni bir dil öğrenelim derse hangisini seçersin?","İtalyanca","İspanyolca","Japonca","Fransızca"],["Sevgilin seninle bir yemek yarışmasına katılmak isterse ne yaparsın?","Kazanmaya gideriz","Eğlenmek için katılırım","Tatlıyı ben yaparım","Seyirci kalırım"],["Sevgilin sana ilk buluşmanızı sorarsa ne yaparsın?","Her detayı anlatırım","Gülerek hatırlarım","O anlatsın derim","Aynı yere gitmeyi öneririm"],["Sevgilin bir gün \"Bir gün boyunca rol değiştirelim\" derse ne yaparsın?","Hemen başlarım","Gülmekten yapamam","Kuralları ben koyarım","Önce o başlasın"],["Sevgilin sana bir sabah aşk notu bırakırsa ne yaparsın?","Cevap notu bırakırım","Cüzdanımda taşırım","Fotoğrafını çekerim","Ararım"],["Sevgilin plaja gidelim derse ne yaparsın?","Havlu, şemsiye hazırım","Gün batımına gidelim derim","Kumdan kale yaparız","Kitabımı alırım"],["Sevgilin bir şarkıyı \"bizim şarkımız\" ilan ederse ne yaparsın?","Her duyduğumda onu ararım","Listemize eklerim","Dans ederiz","Sözlerini ezberlerim"],["Sevgilin bir hafta uzakta kalırsa ne yaparsın?","Her gece görüntülü ararım","Sürpriz bir paket yollarım","Günleri sayarım","Ona mektup yazarım"],["Sevgilin sana sabah \"Günaydın\" demeyi unutursa ne yaparsın?","Önce ben derim","Bir kalp yollarım","Biraz bozulurum","Akşam hatırlatırım"],["Sevgilin bir yerde kaybolup gecikirse ne yaparsın?","Hemen ararım","Konumunu isterim","Sakin beklerim","Almaya giderim"],["Sevgilin eski fotoğraflarına bakarken seni çağırırsa ne yaparsın?","Hemen yanına otururum","Gülerek yorum yaparım","En komiğini seçerim","Benimkileri de çıkarırım"],["Sevgilin seninle sabaha kadar sohbet etmek isterse ne yaparsın?","Çay demlerim","Battaniyeleri getiririm","Uykum gelse de dinlerim","Soru oyunu öneririm"],["Sevgilin bir fotoğrafını sana sorarsa (\"Nasıl olmuşum?\") ne dersin?","\"Harikasın\"","\"Bir de şöyle çekelim\"","\"Bence en güzeli bu\"","Kalp atarım"],["Sevgilin bir günü tamamen sana ayırırsa ne yapmak istersin?","Uzun bir kahvaltı","Bir gezi","Evde tembellik","Sürpriz bir etkinlik"],["Sevgilin sana masaj teklif ederse ne yaparsın?","Hemen kabul ederim","Ben de ona yaparım","Önce o dinlensin","Gıdıklanırım"],["Sevgilin seninle birlikte gönüllü bir işe katılmak isterse ne yaparsın?","Hemen katılırım","Hayvan barınağını öneririm","Ağaç dikmeyi öneririm","Önce araştırırım"],["Sevgilin bir ünlüye hayran olduğunu söylerse ne yaparsın?","Gülerim","Biraz kıskanırım","Ben de birini söylerim","Konserine bilet alırım"],["Sevgilin bir kavgada haklı çıkarsa ne yaparsın?","Kabul ederim","Sarılıp konuyu kapatırım","Biraz bozulurum","\"Sen kazandın\" diye dondurma ısmarlarım"],["Sevgilin bir gece aniden yıldızlara bakmak isterse ne yaparsın?","Balkona battaniye taşırım","Şehir dışına çıkarız","Takımyıldızları ararız","Dilek tutarız"],["Sevgilin sana \"Hayatımın en güzel günü hangisiydi bil\" derse ne yaparsın?","Tahmin ederim","Kendi en güzel günümü söylerim","Bir ipucu isterim","Birlikte yeni bir tane yapalım derim"],["Sevgilin bir anda kucağına atlarsa ne yaparsın?","Yakalarım","Birlikte düşeriz","Döndürürüm","Kahkaha atarım"],["Sevgilin bir kitabı çok severse ne yaparsın?","Ben de okurum","Bana anlatmasını isterim","Yazarın başka kitabını hediye ederim","Film uyarlamasını izleriz"],["Sevgilin seninle ortak bir oyun listesi yapmak isterse ne yaparsın?","Kutu oyunları eklerim","Video oyunları eklerim","Kart oyunlarını seçerim","Hepsini oynayalım derim"],["Sevgilin bir anı defteri tutalım derse ne yaparsın?","Bunu zaten yapıyoruz ♡","Fotoğraf eklerim","Her gün bir cümle yazarım","Çizimler yaparım"],["Sevgilin sana \"Bana bir isim koy\" derse ne seçersin?","Tatlı bir yiyecek adı","Bir hayvan adı","Bir yıldız adı","Komik bir lakap"],["Sevgilin en sevdiğin dizinin finalini spoilerlarsa ne yaparsın?","Bir hafta küserim","Gülerim","Ben de onunkini spoilerlarım","Hiç belli etmem"],["Sevgilin bir gün ev işlerini yapmayı unutursa ne yaparsın?","Ben yaparım","Tatlı bir not bırakırım","Birlikte yaparız","Hatırlatırım"],["Sevgilin bir anda \"Hadi şarkı söyleyelim\" derse ne yaparsın?","Mikrofon diye kaşık alırım","Düet yaparız","Ritim tutarım","Utanırım ama söylerim"],["Sevgilin bir hedef koyarsa ne yaparsın?","Ona destek olurum","Ben de hedef koyarım","Takvimini takip ederim","Başarınca kutlama hazırlarım"],["Sevgilin sana \"Seni neden seviyorum biliyor musun?\" derse ne yaparsın?","Dikkatle dinlerim","\"Söyle bakalım\" derim","Utanırım","Ben de sayarım"],["Sevgilin bir sabah kötü uyanırsa ne yaparsın?","Bir sarılma veririm","Kahvaltıyı ben hazırlarım","Komik bir video gösteririm","Sessizce beklerim"],["Sevgilin seninle bir yıl sonrasını hayal etmek isterse ne dersin?","Birlikte bir yerde tatil","Yeni bir ev","Yeni bir macera","Bugünden daha mutlu ikimiz"],["Sevgilin seni bir sınavda / işte başarı için tebrik ederse ne yaparsın?","Kocaman sarılırım","Kutlama yapalım derim","Ona teşekkür ederim","Duygulanırım"],["Sevgilin kahveni yanlış yaparsa ne yaparsın?","Yine de içerim","Gülerek tarif veririm","Ertesi gün birlikte yaparız","Fark etmem bile"],["Sevgilin bir gün \"Bugün evde kamp yapalım\" derse ne yaparsın?","Battaniyeden çadır kurarız","Fener ve hikâyeler","Marshmallow isterim","Film maratonu"],["Sevgilin sana bir bulmaca hazırlarsa ne yaparsın?","Hemen çözmeye koyulurum","İpucu isterim","Birlikte çözeriz","Ben de ona hazırlarım"],["Sevgilin ilk kez senin için yemek yaparsa ne dersin?","\"Harika olmuş\"","\"Tarifini ver\"","\"Bir dahakine ben\"","Tabağı silip süpürürüm"],["Sevgilin bir anda \"Seninle gurur duyuyorum\" derse ne yaparsın?","Gözlerim dolar","Sarılırım","\"Ben de seninle\" derim","Gülümserim"],["Sevgilin bir kır gezisinde çiçek toplarsa ne yaparsın?","Saçıma takarım","Kurutup saklarım","Fotoğrafını çekerim","Ben de ona toplarım"],["Sevgilin bir oyun gecesi düzenlerse hangisini oynamak istersin?","Tabu","Okey","Kart oyunu","Bu oyunu ♡"],["Sevgilin sana \"Bugün neye ihtiyacın var?\" diye sorarsa ne dersin?","Bir sarılma","Sessiz bir akşam","Güzel bir yemek","Bol kahkaha"],["Sevgilin bir anda seni öperse ne yaparsın?","Ben de öperim","Kızarırım","Gülümserim","Bir daha isterim"],["Sevgilin seninle bir bitki yetiştirmek isterse ne seçersin?","Çiçek","Sukulent","Domates","Fesleğen"],["Sevgilin sana en sevdiği çocukluk anısını anlatırsa ne yaparsın?","Dikkatle dinlerim","Benimkini anlatırım","Fotoğraf isterim","O yere gitmeyi öneririm"],["Sevgilin bir gün \"Telefonsuz bir gün geçirelim\" derse ne yaparsın?","Hemen kabul ederim","Sadece yarım gün derim","Zorlanırım ama denerim","Fotoğraf için bir istisna isterim"],["Sevgilin bir anda seni kucaklayıp döndürürse ne yaparsın?","Kahkaha atarım","Başım döner","Sıkı tutunurum","Bir tur daha isterim"],["Sevgilin sana bir yılın en güzel anısını sorarsa ne seçersin?","Birlikte gittiğimiz bir yer","Sıradan ama güzel bir akşam","Bir sürpriz","Tanıştığımız gün"]]};
+const gameKinds=['g','e','g','e','s','g','e','g','e','g'];
+const gameKindName={g:'Genel kültür',e:'Eğlenceli',s:'Sevgilim'};
+const gameKey='ikimize-ait-oyun';
+let game={state:null,day:'',busy:false,run:null,timer:0};
+// questions are never asked twice: the next game takes the first ones you two have not seen yet
+const gameOrders={};
+function gameOrderOf(k){
+ if(!gameOrders[k]){const n=gameBank[k].length,o=[...Array(n).keys()];let seed=gameSeed('ikimize-ait/'+k);
+  for(let i=n-1;i>0;i--){seed=Math.imul(seed^(seed>>>15),2246822507)>>>0;const j=seed%(i+1);[o[i],o[j]]=[o[j],o[i]]}
+  gameOrders[k]=o}
+ return gameOrders[k];
+}
+function gameSetFor(seen){
+ const used=new Set(Array.isArray(seen)?seen:[]),out=[];
+ for(const k of gameKinds){
+  const o=gameOrderOf(k);
+  let i=o.find(x=>!used.has(k+x)&&!out.includes(k+x));
+  if(i===undefined)i=o.find(x=>!out.includes(k+x));
+  out.push(k+i);
+ }
+ return out.join(',');
+}
+function gameSeed(text){let h=2166136261;for(const c of text){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function gameQ(id,day){
+ const k=id[0],row=gameBank[k]?.[Number(id.slice(1))];
+ if(!row)return null;
+ let seed=gameSeed(day+'/'+id);const order=[0,1,2,3];
+ for(let i=3;i>0;i--){seed=Math.imul(seed^(seed>>>15),2246822507)>>>0;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ return {id,kind:k,text:row[0],options:row.slice(1),order,right:k==='s'?-1:0};
+}
+function gameHarmony(qset,a,b){
+ if(!a||!b)return 0;
+ return qset.split(',').reduce((sum,id,i)=>sum+(id[0]==='s'&&a[i]!=='-'&&a[i]===b[i]?10:0),0);
+}
+function gameSummary(st){
+ const qset=st?.qset||'',mine=st?.mine,theirs=st?.theirs,h=gameHarmony(qset,mine?.picks,theirs?.picks);
+ const ids=qset.split(','),right=p=>p?ids.reduce((n,id,i)=>n+(id[0]!=='s'&&p.picks[i]==='0'?1:0),0):0;
+ return {mine:mine?mine.score+h:null,theirs:theirs?theirs.score+h:null,harmony:h,rightMine:right(mine),rightTheirs:right(theirs),knowledge:ids.filter(id=>id[0]!=='s').length};
+}
+async function loadGame(){
+ if(!cloudMode||!cloudStatus?.together||!ready){renderGameCard();return}
+ try{game.state=await rpc('ia_game_state',{p_day:today});game.day=today}catch{}
+ renderGameCard();
+}
+function renderGameCard(){
+ const card=$('gameCard'),on=cloudMode&&cloudStatus?.together&&ready;
+ card.hidden=!on;if(!on)return;
+ const st=game.day===today?game.state:null,sum=gameSummary(st),mini=$('gameMini');
+ const lv=live,name=lv?.other_name||'Sevgilin';
+ const waiting=lv?.status==='waiting',started=lv?.status==='started';
+ card.classList.toggle('played',!!(st?.mine&&st?.theirs));
+ card.classList.toggle('invite',waiting&&lv.host!==role);
+ mini.hidden=true;
+ if(st?.mine&&st?.theirs){
+  $('gamePlay').textContent='Sonuçlar';
+  $('gameLine').textContent=sum.mine>sum.theirs?'Bugün sen kazandın 🏆':sum.mine<sum.theirs?'Bugün '+name+' kazandı 💐':'Bugün berabere kaldınız 🤝';
+  mini.hidden=false;mini.replaceChildren(element('span','Sen '+sum.mine,'gm'),element('span',name+' '+sum.theirs,'gm'));
+ }else if(waiting&&lv.host!==role){$('gamePlay').textContent='Katıl';$('gameLine').textContent=name+' seni yarışmaya çağırıyor 🎮'}
+ else if(waiting){$('gamePlay').textContent='Aç';$('gameLine').textContent=name+' bekleniyor… Hazır olunca yarışma başlayacak.'}
+ else if(started){$('gamePlay').textContent='Dön';$('gameLine').textContent='Yarışma sürüyor!'}
+ else{$('gamePlay').textContent='Oyna';$('gameLine').textContent='10 soru, ikiniz aynı anda. Bakalım kim daha iyi bilecek?'}
+}
+function gameBodyOf(...nodes){$('gameBody').replaceChildren(...nodes);$('gameBody').scrollTop=0}
+function gameButton(text,cls,fn){const b=element('button',text,cls);b.type='button';b.onclick=fn;return b}
+// ---- played together: one opens, the other says ready, both phones run on the server's clock
+const gameAns=10000,gameRev=4000;
+// when each question opens and when its answers show: ten seconds, or as soon as you both answered
+function gameLine(run){
+ const at=live?.attempt===run.attempt?live?.picks?.at:null,out=[];let t=run.start;
+ for(let i=0;i<10;i++){const mk=Number(at?.[i])||0,rev=mk>0?Math.min(t+gameAns,mk):t+gameAns;out.push({open:t,rev,next:rev+gameRev});t=rev+gameRev}
+ return out;
+}
+let live=null,liveOff=0,liveBusy2=false,gameScreen='',gameRunAt=null,gameInviteShown=0;
+const sNow=()=>Date.now()+liveOff;
+const otherName=()=>live?.other_name||'Sevgilin';
+async function loadLive(){
+ if(!cloudMode||!cloudStatus?.together)return null;
+ try{const t0=Date.now(),r=await rpc('ia_game_live_state'),t1=Date.now();if(r&&Number.isFinite(r.now))liveOff=r.now-(t0+t1)/2;live=r}catch{}
+ return live;
+}
+function gameTop(step,kind){$('gameStep').textContent=step;$('gameKind').textContent=kind||'';$('gameTime').hidden=true}
+function scoreOf(qset,p,secs){
+ const ids=qset.split(',');let n=0;
+ ids.forEach((id,i)=>{if(id[0]!=='s'&&p?.[i]==='0')n+=10+Math.min(5,Math.ceil(Math.max(0,10-(Number.isFinite(Number(secs?.[i]))?Number(secs[i]):10))/2))});
+ return n;
+}
+async function openGame(){
+ if(!cloudMode||!cloudStatus?.together)return;
+ closeInbox();
+ if(!$('gameDialog').open)$('gameDialog').showModal();
+ gameTop('Günün oyunu');gameBodyOf(element('p','Yükleniyor…','game-wait'));
+ await Promise.all([loadLive(),loadGame()]);
+ routeGame(true);
+}
+function routeGame(fromOpen){
+ if(!$('gameDialog').open)return;
+ const st=live?.status||'none';
+ if(st==='started'&&sNow()<live.start+10*(gameAns+gameRev)+3000){if(gameScreen!=='run')gameRun();return}
+ if(st==='waiting'){if(live.host===role){if(gameScreen!=='host')gameHost()}else if(gameScreen!=='guest')gameGuest();return}
+ if(game.state?.mine||live?.played?.mine||live?.played?.theirs){if(gameScreen!=='end')gameResults(false);return}
+ if(st==='cancelled'&&!fromOpen&&live.cancelled_by&&live.cancelled_by!==role){gameCancelled();return}
+ if(fromOpen)gameStart();
+}
+async function gameStart(){
+ gameScreen='opening';gameTop('Günün oyunu');gameBodyOf(element('p','Oyun hazırlanıyor…','game-wait'));
+  try{
+  const t0=Date.now(),r=await rpc('ia_game_open',{p_qset:gameSetFor(live?.seen)}),t1=Date.now();
+  liveOff=r.now-(t0+t1)/2;live=r;
+  if(r.status==='waiting'&&r.host===role){notifyPartner('gameInvite');gameHost()}else routeGame(false);
+ }catch(e){gameScreen='err';gameBodyOf(element('p',e.api?e.message:'Oyun başlatılamadı. İnternetini kontrol edip tekrar dene.','game-wait'),gameButton('Kapat','game-primary',()=>$('gameDialog').close()))}
+ renderGameCard();
+}
+function gameRules(){
+ const rules=element('ul','','game-rules');
+ for(const t of ['10 soru: genel kültür, eğlenceli sorular ve bir “sevgilim” sorusu','Her soru için 10 saniye; ikiniz de cevaplayınca beklemeden açılır','Doğru cevap 10 puan; hızlı olana +5’e kadar bonus','Sorular hiç tekrar etmez; her oyunda yenileri gelir'])rules.append(element('li',t));
+ return rules;
+}
+function gameHost(){
+ gameScreen='host';gameTop('Oyun daveti');
+ const box=element('div','','game-intro');
+ const wait=element('div','','game-waiting');wait.append(element('span','','game-pulse'),element('span',otherName()+' bekleniyor…'));
+ box.append(element('div','🎮','game-hero'),element('h2','Davet gönderildi','game-h'),wait,element('p',otherName()+' hazır olunca yarışma ikiniz için aynı anda başlayacak.','game-sub'),gameRules());
+ const again=gameButton('Bir daha hatırlat','game-ghost',()=>{notifyPartner('gameInvite');again.disabled=true;again.textContent='Hatırlattık ✓'});
+ gameBodyOf(box,again,element('p','Vazgeçersen sağ üstteki ✕ ile kapat; oyun ikiniz için de iptal olur.','game-foot'));
+}
+function gameGuest(){
+ gameScreen='guest';gameTop('Oyun daveti');
+ const box=element('div','','game-intro');
+ box.append(element('div','🎮','game-hero'),element('h2',otherName()+' seni yarışmaya çağırıyor!','game-h'),element('p','Hazır olduğunda başla; 3 saniyelik geri sayımdan sonra ikinizde aynı anda başlayacak.','game-sub'),gameRules());
+ const go=gameButton('Hazırım, başlayalım!','game-primary',async()=>{
+  go.disabled=true;go.textContent='Başlıyor…';
+  try{const t0=Date.now(),r=await rpc('ia_game_ready'),t1=Date.now();liveOff=r.now-(t0+t1)/2;live=r;routeGame(false)}
+  catch(e){go.disabled=false;go.textContent='Hazırım, başlayalım!';await loadLive();if(live?.status!=='waiting')gameCancelled(e.api?e.message:'')}
+ });
+ gameBodyOf(box,go);
+}
+function gameCancelled(text){
+ gameScreen='cancelled';gameRunAt=null;cancelAnimationFrame(game.timer);gameTop('Günün oyunu');
+ const box=element('div','','game-intro');
+ box.append(element('div','🙈','game-hero'),element('h2',text||(live?.cancelled_by&&live.cancelled_by!==role?otherName()+' oyunu kapattı':'Oyun iptal edildi'),'game-h'),element('p','İsterseniz yeniden başlatabilirsiniz; yeni sorular gelir.','game-sub'));
+ gameBodyOf(box,gameButton('Yeniden başlat','game-primary',gameStart),gameButton('Kapat','game-ghost',()=>$('gameDialog').close()));
+}
+// the run: everything is worked out from the start time, so both phones show the same question at the same moment
+function gameRun(){
+ gameScreen='run';
+ const run={attempt:live.attempt,qset:live.qset,start:live.start,picks:Array(10).fill(null),secs:Array(10).fill(0),shown:-1,phase:'',fetched:-1,finishing:false};
+ gameRunAt=run;
+ const step=()=>{
+  if(gameRunAt!==run||!$('gameDialog').open)return;
+  if(live?.status==='started'&&live.attempt===run.attempt&&live.start&&live.start!==run.start)run.start=live.start;
+  const t=sNow()-run.start;
+  if(t<0){
+   if(run.phase!=='count'){run.phase='count';gameTop('Hazır olun');$('gameTime').hidden=true;gameBodyOf(element('div','','game-count'))}
+   const n=Math.ceil(-t/1000),box=document.querySelector('.game-count');
+   if(box&&box.dataset.n!==String(n)){box.dataset.n=String(n);box.textContent=n>3?'Hazır…':String(n);box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop')}
+  }else{
+   const line=gameLine(run),now=sNow();
+   const i=line.findIndex(x=>now<x.next);
+   if(i<0){gameEndRun(run);return}
+   const q=line[i];
+   if(run.shown!==i){run.shown=i;run.phase='ask';gameAsk(run,i)}
+   if(now<q.rev){
+    const rest=q.rev-now;$('gameTimeFill').style.width=(100*Math.min(1,rest/gameAns))+'%';
+    $('gameTime').classList.toggle('late',rest<3500&&run.picks[i]===null);
+    $('gameStep').textContent='Soru '+(i+1)+'/10 · '+Math.ceil(rest/1000)+' sn';
+   }else if(run.phase==='ask'){run.phase='reveal';gameReveal(run,i)}
+   else{const nx=Math.max(1,Math.ceil((q.next-now)/1000));const n=document.querySelector('.game-next');if(n)n.textContent=i>=9?'Sonuçlar '+nx+' sn sonra…':'Sonraki soru '+nx+' sn sonra…'}
+  }
+  game.timer=requestAnimationFrame(step);
+ };
+ game.timer=requestAnimationFrame(step);
+}
+function gameAsk(run,i){
+ const q=gameQ(run.qset.split(',')[i],today);
+ $('gameKind').textContent=q?gameKindName[q.kind]:'';$('gameKind').dataset.kind=q?.kind||'';$('gameTime').hidden=false;
+ if(!q){gameBodyOf(element('p','Bu soru yüklenemedi.','game-wait'));return}
+ const box=element('div','','game-q');
+ box.append(element('h2',q.text,'game-qtext'));
+ if(q.kind==='s')box.append(element('p','Doğru cevap yok: ikiniz aynı şıkkı seçerseniz +10 uyum puanı.','game-hint'));
+ const opts=element('div','','game-opts');
+ for(const orig of q.order){
+  const b=gameButton(q.options[orig],'game-opt',()=>{
+   if(run.picks[i]!==null)return;
+   const slot=gameLine(run)[i],t=sNow()-slot.open;if(sNow()>=slot.rev)return;
+   run.picks[i]=String(orig);run.secs[i]=Math.min(10,Math.max(0,Math.round(t/1000)));
+   for(const x of opts.children){x.disabled=true;x.classList.toggle('chosen',x===b)}
+   document.querySelector('.game-status').textContent='Seçimin kilitlendi. '+otherName()+' de cevaplayınca açılacak.';
+   rpc('ia_game_pick',{p_attempt:run.attempt,p_i:i,p_pick:String(orig),p_secs:run.secs[i]}).catch(()=>{});
+  });
+  b.dataset.orig=String(orig);opts.append(b);
+ }
+ const note=element('p','','game-status');note.setAttribute('aria-live','polite');
+ box.append(opts,note);
+ gameBodyOf(box);
+}
+async function gameReveal(run,i){
+ $('gameTime').hidden=true;$('gameStep').textContent='Soru '+(i+1)+'/10';
+ const q=gameQ(run.qset.split(',')[i],today);if(!q)return;
+ if(run.picks[i]===null){run.picks[i]='-';run.secs[i]=10;rpc('ia_game_pick',{p_attempt:run.attempt,p_i:i,p_pick:'-',p_secs:10}).catch(()=>{})}
+ const opts=[...document.querySelectorAll('.game-opt')];
+ for(const b of opts)b.disabled=true;
+ const note=document.querySelector('.game-status');if(note)note.textContent='Cevaplar açılıyor…';
+ await new Promise(r=>setTimeout(r,350));await loadLive();
+ if(gameRunAt!==run||run.shown!==i)return;
+ const other=live?.picks?.[otherRole()]?.p?.[i],mine=run.picks[i];
+ for(const b of opts){
+  const orig=b.dataset.orig;
+  if(q.right>=0&&orig==='0')b.classList.add('right');
+  if(orig===mine&&q.right>=0&&orig!=='0')b.classList.add('wrong');
+  const tags=element('span','','game-tags');
+  if(orig===mine)tags.append(element('span','Sen','tag me'));
+  if(other&&other!=='-'&&orig===other)tags.append(element('span',otherName(),'tag them'));
+  if(tags.children.length)b.append(tags);
+ }
+ const pts=q.right>=0&&mine==='0'?10+Math.min(5,Math.ceil(Math.max(0,10-run.secs[i])/2)):0;
+ let line;
+ if(q.kind==='s')line=mine==='-'?'Süre doldu ⏰':other==='-'||!other?otherName()+' bu soruda süreyi kaçırdı.':mine===other?'Aynı cevap! İkinize de +10 uyum puanı ✨':'Farklı düşündünüz 🙂';
+ else line=mine==='-'?'Süre doldu ⏰ Doğru cevap yeşil olan.':pts?'Doğru! +'+pts+' puan ⭐':'Olmadı. Doğru cevap yeşil olan.';
+ if(note){note.textContent=line;note.classList.toggle('good',pts>0||line.startsWith('Aynı'))}
+ const theirOk=q.right>=0&&other==='0';
+ const bar=element('div','','game-duo');
+ bar.append(element('span','Sen: '+scoreOf(run.qset,run.picks.map(x=>x||'-').join(''),run.secs)+' puan','duo me'),element('span',otherName()+': '+scoreOf(run.qset,live?.picks?.[otherRole()]?.p||'',live?.picks?.[otherRole()]?.s||[])+' puan'+(theirOk?' ✓':''),'duo them'));
+ $('gameBody').append(bar,element('p','','game-next'));
+ if(pts>0){const g=motion();if(g)g.fromTo('.game-opt.right',{scale:1},{keyframes:{scale:[1,1.05,1]},duration:.4})}
+}
+async function gameEndRun(run){
+ if(run.finishing)return;run.finishing=true;cancelAnimationFrame(game.timer);
+ gameTop('Günün oyunu');gameBodyOf(element('p','Sonuçlar hesaplanıyor…','game-wait'));
+ for(let k=0;k<6;k++){
+  try{game.state=await rpc('ia_game_finish',{p_attempt:run.attempt});game.day=today;break}
+  catch{await new Promise(r=>setTimeout(r,1000))}
+ }
+ gameRunAt=null;
+ await loadLive();xpSoon();
+ gameResults(true);renderGameCard();
+}
+function gameResults(fresh){
+ gameScreen='end';
+ const st=game.state,sum=gameSummary(st),both=sum.theirs!==null&&sum.mine!==null;
+ gameTop('Günün oyunu');
+ const win=both&&sum.mine>sum.theirs,lose=both&&sum.mine<sum.theirs;
+ const top=element('div','','game-end'+(win?' win':''));
+ top.append(element('div',win?'🏆':lose?'💐':both?'🤝':'🎉','game-trophy'),
+  element('h2',!both?'Oyun bitti':win?'Kazandın!':lose?otherName()+' kazandı':'Berabere!','game-h'),
+  element('p',!both?'Sonuçlar birazdan görünecek.':win?'Bugünün şampiyonu sensin. Bir dilek hakkın var 😉':lose?'Bugün '+otherName()+' kazandı. Yarın rövanş!':'İkiniz de aynı puanı aldınız. Tam bir uyum!','game-sub'));
+ const scores=element('div','','game-scores');
+ const card=(who,score,rightN,isWin)=>{const c=element('div','','game-score'+(isWin?' lead':''));c.append(element('span',who,'gs-who'),element('b',score===null?'…':String(score),'gs-num'),element('small',score===null?'':rightN+'/'+sum.knowledge+' doğru'+(sum.harmony?' · +'+sum.harmony+' uyum':''),'gs-sub'));return c};
+ scores.append(card('Sen',sum.mine,sum.rightMine,win),card(otherName(),sum.theirs,sum.rightTheirs,lose));
+ const review=element('details','','game-review');
+ review.append(element('summary','Soruları ve cevapları gör'));
+ (st?.qset||'').split(',').forEach((id,i)=>{
+  const q=id&&gameQ(id,st.day||today);if(!q)return;
+  const row=element('div','','gr-row');
+  const m=st.mine?.picks?.[i],t=st.theirs?.picks?.[i],name=p=>p&&p!=='-'?q.options[Number(p)]:'süre doldu';
+  row.append(element('strong',(i+1)+'. '+q.text));
+  if(q.right>=0)row.append(element('span','Doğru: '+q.options[0],'gr-right'));
+  row.append(element('span','Sen: '+name(m)+(q.right>=0&&m==='0'?' ✓':''),'gr-pick'));
+  if(st.theirs)row.append(element('span',otherName()+': '+name(t)+(q.right>=0&&t==='0'?' ✓':''),'gr-pick'));
+  review.append(row);
+ });
+ gameBodyOf(top,scores,review,gameButton('Kapat','game-primary',()=>$('gameDialog').close()));
+ if(fresh){confetti(win?180:both?100:60);const g=motion();if(g)g.from('.game-trophy',{scale:.3,rotate:-20,duration:.7,ease:'back.out(2)'})}
+}
+$('gamePlay').onclick=openGame;
+$('gameDialog').addEventListener('close',()=>{
+ if(['host','guest','run','opening'].includes(gameScreen)&&live&&(live.status==='waiting'||live.status==='started'))rpc('ia_game_cancel').then(r=>{live=r;renderGameCard()}).catch(()=>{});
+ gameScreen='';gameRunAt=null;cancelAnimationFrame(game.timer);renderGameCard();
+});
+$('gameDialog').addEventListener('cancel',e=>{if(gameScreen==='run'&&!confirm('Çıkarsan oyun ikiniz için de iptal olur. Çıkılsın mı?'))e.preventDefault()});
+$('gameClose').onclick=()=>{if(gameScreen==='run'&&!confirm('Çıkarsan oyun ikiniz için de iptal olur. Çıkılsın mı?'))return;$('gameDialog').close()};
+// a change on the server: follow it on the open screen; an invite opens the game by itself
+async function onGameChange(){
+ await Promise.all([loadLive(),loadGame()]);
+ if($('gameDialog').open){
+  if(live?.status==='cancelled'&&['host','guest','run'].includes(gameScreen)&&live.cancelled_by!==role){gameCancelled();return}
+  if(gameScreen!=='end'&&gameScreen!=='cancelled'&&gameScreen!=='err')routeGame(false);
+ }else if(live?.status==='waiting'&&live.host!==role&&gameInviteShown!==live.attempt&&!document.hidden&&ready){
+  gameInviteShown=live.attempt;
+  for(const d of document.querySelectorAll('dialog[open]'))if(d!==$('gameDialog')&&d.id!=='chatSheet')return;
+  if(chatOpen())$('chatSheet').close();
+  openGame();
+ }
+ renderGameCard();
+}
+
+// ---- long pages get a small switch on top: one part at a time, always in the same order
+function paneParts(paneId,defs){
+ const pane=$(paneId),head=pane?.querySelector('.responses-head');if(!pane||!head)return;
+ const bar=element('div','','seg-bar');bar.setAttribute('role','group');bar.setAttribute('aria-label','Bölümler');
+ head.after(bar);
+ const els=d=>d.sel.flatMap(q=>[...pane.querySelectorAll(q)]);
+ let current=0;
+ const pick=k=>{current=k;defs.forEach((d,j)=>{btns[j].setAttribute('aria-pressed',String(j===k));for(const el of els(d))el.classList.toggle('seg-off',j!==k)});try{localStorage.setItem('ikimize-ait-bolum-'+paneId,String(k))}catch{}};
+ const btns=defs.map((d,j)=>{const b=element('button',d.name,'seg');b.type='button';b.onclick=()=>{pick(j);const y=pane.getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:Math.max(0,y)})};bar.append(b);return b});
+ pane.partOf=el=>{const j=defs.findIndex(d=>els(d).some(x=>x===el||x.contains(el)));if(j>=0&&j!==current)pick(j)};
+ let saved=0;try{saved=Number(localStorage.getItem('ikimize-ait-bolum-'+paneId))||0}catch{}
+ pick(Math.min(saved,defs.length-1));
+}
+paneParts('skyPane',[
+ {name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},
+ {name:'Başarılar',sel:['#badgeWall','#guessBoard']},
+ {name:'Albüm',sel:['#memories','#personalAlbum','.card.album']},
+ {name:'Takvim',sel:['#monthOverview']}]);
+paneParts('togetherPane',[
+ {name:'Bu hafta',sel:['#weeklyGoal','#yearCard','#relationship']},
+ {name:'Hayaller',sel:['#jarCard','#plansSection']},
+ {name:'Sürprizler',sel:['#capsuleSection','#sharedSketches']},
+ {name:'Yedek',sel:['#backupSection','#accountCard']}]);
+{
+ const plainFocus=focusSection;
+ focusSection=function(section){section?.closest?.('[role=tabpanel]')?.partOf?.(section);return plainFocus(section)};
 }
 render();controls();refresh(true);loadMedia();
 $('startupNotice').hidden=true;

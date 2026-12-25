@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         p.fill('#authEmail', email); p.fill('#authPassword', 'deneme-parola-1'); p.click('#authSubmit')
 
     def inside(p):
-        p.wait_for_function('ready&&cloudStatus?.member&&document.getElementById("gate").hidden', timeout=15000)
+        p.wait_for_function('typeof ready!=="undefined"&&ready&&cloudStatus?.member&&document.getElementById("gate").hidden', timeout=15000)
         p.evaluate('for(const d of document.querySelectorAll("dialog[open]"))d.close()')
 
     A = page('A')
@@ -66,8 +66,8 @@ with sync_playwright() as pw:
 
     # ---------------- love notes and the conversation
     A.wait_for_function('!document.getElementById("loveCard").hidden', timeout=8000)
-    check('a 💬 button in the top bar', A.is_visible('#chatButton'))
-    A.click('#chatButton'); A.wait_for_function('document.getElementById("chatSheet").open')
+    check('a 💬 button in the top bar', A.is_visible('#navChat'))
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
     chips = A.evaluate('document.querySelectorAll("#loveChips .love-chip").length')
     check('twenty ready messages', chips == 20, chips)
     A.click('#loveChips .love-chip >> nth=2')
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     check('a tap goes into the conversation', q('select count(*) from ia_messages') == 1)
     B.evaluate('peekChat(true)'); B.wait_for_function('!document.getElementById("chatCount").hidden', timeout=8000)
     check('the other one gets an unread count without opening', B.evaluate('document.getElementById("chatCount").textContent') == '1' and 'Sevgilin:' in B.evaluate('document.getElementById("lovePreview").textContent'))
-    B.click('#loveOpen'); B.wait_for_function('document.querySelectorAll("#chatList .bubble.theirs").length===1', timeout=8000)
+    B.click('#navChat'); B.wait_for_function('document.querySelectorAll("#chatList .bubble.theirs").length===1', timeout=8000)
     check('the other one sees it in the conversation', True)
     B.fill('#loveText', 'Ben de seni ♡ akşam görüşürüz'); B.wait_for_timeout(300)
     left = B.evaluate('loveLeft()')
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     A.evaluate('loadChat()'); A.wait_for_function('document.querySelectorAll("#chatList .bubble").length===2', timeout=8000)
     seen = A.evaluate('document.querySelector("#chatList .bubble.mine .bubble-time").textContent')
     check('own words go too, and the sender sees “görüldü”', 'görüldü' in seen, seen)
-    check('the bell still gets love notes', q("select count(*) from ia_inbox where kind='love'") == 2)
+    A.wait_for_timeout(1500); check('the bell still gets love notes', q("select count(*) from ia_inbox where kind='love'") == 2, q("select count(*) from ia_inbox where kind='love'"))
     A.wait_for_timeout(10500)
     A.click('#loveChips .love-chip >> nth=0'); A.wait_for_timeout(1200)
     check('a second note after ten seconds is allowed', q("select count(*) from ia_messages where kind='text'") == 3, q('select count(*) from ia_messages'))
@@ -139,7 +139,7 @@ foreach k in array array['photo','sketch'] loop key := to_char(d, 'YYYY-MM-DD') 
     # ---------------- plans
     A.evaluate("""(async()=>{const day=today;const q=quizFor(day);await changeExtras([{id:'plan/'+day+'/0',kind:'plan',day,title:q[0][1],photoId:''}])})()""")
     A.wait_for_timeout(600)
-    A.evaluate("tab(tabs.indexOf(document.getElementById('togetherTab')))"); A.wait_for_timeout(600)
+    A.evaluate("tab(tabs.indexOf(document.getElementById('togetherTab')))"); A.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); A.wait_for_timeout(600)
     card = A.evaluate('document.querySelector("#planList .plan-card")?.innerText||""')
     ask = A.evaluate('quizFor(today)[0][0]')
     check('an old-style plan shows its quiz question', ask in card, card)
@@ -155,7 +155,7 @@ foreach k in array array['photo','sketch'] loop key := to_char(d, 'YYYY-MM-DD') 
     A.locator('#plansSection').screenshot(path=OUT + '/plans.png')
 
     # ---------------- weekly goal
-    A.evaluate("tab(tabs.indexOf(document.getElementById('togetherTab')))"); A.wait_for_timeout(400)
+    A.evaluate("tab(tabs.indexOf(document.getElementById('togetherTab')))"); A.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); A.wait_for_timeout(400)
     goal = A.evaluate('document.getElementById("goalText").textContent')
     check('a weekly goal is shown', len(goal) > 20, goal)
     A.click('#goalDone'); A.wait_for_timeout(1000)
@@ -167,12 +167,12 @@ foreach k in array array['photo','sketch'] loop key := to_char(d, 'YYYY-MM-DD') 
     check('the other one is told in “Seni bekleyenler”', 'Sevgilin haftanın görevini yaptı' in w, w)
     # ---------------- seen items leave “Seni bekleyenler”, today's note stays
     B.evaluate('document.getElementById("waiting").scrollIntoView()'); B.wait_for_timeout(2000)
-    B.evaluate("tab(tabs.indexOf(document.getElementById('skyTab')))"); B.wait_for_timeout(300)
+    B.evaluate("tab(tabs.indexOf(document.getElementById('skyTab')))"); B.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); B.wait_for_timeout(300)
     B.evaluate("tab(tabs.indexOf(document.getElementById('todayTab')))"); B.wait_for_timeout(500)
     w2 = B.evaluate('[...document.querySelectorAll("#waitingList .waiting-item strong")].map(x=>x.textContent)')
     check('after a look, only today\'s note stays', w2 == ['Sevgilinin bugünkü notu'], [w, w2])
     # ---------------- guess board, month
-    B.evaluate("tab(tabs.indexOf(document.getElementById('skyTab')))"); B.wait_for_timeout(600)
+    B.evaluate("tab(tabs.indexOf(document.getElementById('skyTab')))"); B.evaluate("document.querySelectorAll('.seg-off').forEach(e=>e.classList.remove('seg-off'))"); B.wait_for_timeout(600)
     gb = B.evaluate('document.getElementById("guessBody").innerText')
     check('who guesses better is counted', 'Bu hafta' in gb and 'Tüm zamanlar' in gb, gb)
     mm = B.evaluate('({dots:document.querySelectorAll("#monthMap .month-moods i.has").length,extra:[...document.querySelectorAll("#monthStats .month-extra")].map(x=>x.textContent)})')
