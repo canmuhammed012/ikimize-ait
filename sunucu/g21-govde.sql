@@ -34,6 +34,7 @@ create table if not exists public.ia_places (
   note text not null default '',
   created_at timestamptz not null default now());
 create index if not exists ia_places_space on public.ia_places(space_id, day);
+alter table public.ia_places add column if not exists photos jsonb not null default '[]'::jsonb;
 alter table public.ia_places enable row level security;
 revoke all on public.ia_places from public, anon, authenticated;
 
@@ -115,7 +116,7 @@ declare m public.ia_members;
 begin
   m := public.ia_member();
   return (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'mine', person = m.person, 'day', to_char(day, 'YYYY-MM-DD'),
-            'name', name, 'lat', lat, 'lng', lng, 'note', note) order by day desc, id desc), '[]'::jsonb)
+            'name', name, 'lat', lat, 'lng', lng, 'note', note, 'photos', photos) order by day desc, id desc), '[]'::jsonb)
           from public.ia_places where space_id = m.space_id);
 end $$;
 revoke all on function public.ia_places() from public, anon;
@@ -151,6 +152,27 @@ end $$;
 revoke all on function public.ia_place_delete(bigint) from public, anon;
 grant execute on function public.ia_place_delete(bigint) to authenticated;
 
+-- photos of a place: pictures in the journal's own storage folder, at most 8; either of you can add them
+create or replace function public.ia_place_photos(p_id bigint, p_photos jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members; x jsonb;
+begin
+  m := public.ia_member();
+  if jsonb_typeof(p_photos) is distinct from 'array' or jsonb_array_length(p_photos) > 8 then
+    raise exception 'Bir yere en çok 8 fotoğraf eklenebilir.' using errcode = 'P0001';
+  end if;
+  for x in select * from jsonb_array_elements(p_photos) loop
+    if jsonb_typeof(x) <> 'string' or (x #>> '{}') !~ ('^' || m.space_id::text || '/[0-9a-f-]{36}\.(jpg|png|webp)$') then
+      raise exception 'Fotoğraf okunamadı.' using errcode = 'P0001';
+    end if;
+  end loop;
+  update public.ia_places set photos = p_photos where id = p_id and space_id = m.space_id;
+  if not found then raise exception 'Bu yer bulunamadı.' using errcode = 'P0001'; end if;
+  return public.ia_places();
+end $$;
+revoke all on function public.ia_place_photos(bigint, jsonb) from public, anon;
+grant execute on function public.ia_place_photos(bigint, jsonb) to authenticated;
+
 -- ------------------------------------------------------------------ the live screen and points know the new parts
 create or replace function public.ia_pulse(p_stamp text default '', p_wait numeric default 4) returns jsonb
 language plpgsql volatile security definer set search_path = public, pg_temp as $$
@@ -173,7 +195,7 @@ begin
              coalesce((select md5(status || attempt || coalesce(start_at::text, '') || picks::text || updated_at::text) from public.ia_game_live where space_id = m.space_id), ''),
       'tch', (select coalesce(max(id), 0) from public.ia_touches where space_id = m.space_id),
       'abt', (select coalesce(md5(string_agg(person || updated_at::text, ',' order by person)), '') from public.ia_about where space_id = m.space_id),
-      'plc', (select count(*) || ':' || coalesce(max(id), 0) from public.ia_places where space_id = m.space_id),
+      'plc', (select count(*) || ':' || coalesce(max(id), 0) || ':' || md5(coalesce(string_agg(photos::text, ',' order by id), '')) from public.ia_places where space_id = m.space_id),
       'mem', (select md5(coalesce(string_agg(person || ':' || coalesce(love_at::text, ''), ',' order by person), '')) from public.ia_members where space_id = m.space_id));
     typing := exists (select 1 from public.ia_live l where l.space_id = m.space_id and l.person = other
                         and l.typing_at > now() - interval '7 seconds'

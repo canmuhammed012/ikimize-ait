@@ -32,7 +32,7 @@ rep('<section class="card extras-card backup-info" id="accountCard"', ABOUT + '<
 
 MAP = ('<section class="card map-card" id="mapCard" aria-labelledby="mapTitle" hidden>'
        '<div class="step">📍 Anı haritası</div><h3 id="mapTitle">Birlikte gittiğimiz yerler</h3>'
-       '<p class="muted">Bir yer ekleyin, o günün fotoğrafları haritada onunla birlikte dursun. Haritaya dokunarak da yer seçebilirsiniz.</p>'
+       '<p class="muted">Gittiğiniz yerleri fotoğraflarıyla ekleyin; o günün kareleri de yanında dursun. Haritaya dokunarak da yer seçebilirsiniz.</p>'
        '<div class="map-box" id="mapBox" aria-label="Anı haritası"></div>'
        '<div class="map-actions"><button type="button" class="action" id="placeAdd">+ Yer ekle</button><span class="map-count" id="mapCount"></span></div>'
        '<div class="place-list" id="placeList"></div></section>')
@@ -57,7 +57,9 @@ DIALOGS = ('<dialog id="placeDialog" class="quiz-dialog place-dialog" aria-label
            '<div class="place-form" id="placeForm" hidden><p class="place-picked" id="placePicked"></p>'
            '<label>Adı<input type="text" id="placeName" maxlength="80"></label>'
            '<label>Tarih<input type="date" id="placeDay"></label>'
-           '<label>Küçük bir not (isteğe bağlı)<textarea id="placeNote" maxlength="300" rows="2" placeholder="ör. İlk gün batımımız"></textarea></label></div>'
+           '<label>Küçük bir not (isteğe bağlı)<textarea id="placeNote" maxlength="300" rows="2" placeholder="ör. İlk gün batımımız"></textarea></label>'
+           '<div class="place-pics" id="placePics"></div>'
+           '<label class="place-addpic">📷 Fotoğraf ekle<input type="file" id="placePicInput" accept="image/*" multiple hidden></label></div>'
            '<p class="creative-small" id="placeStatus" role="status"></p>'
            '<div class="tour-actions"><button type="button" class="quiz-back" id="placeCancel">Vazgeç</button>'
            '<button type="button" class="action" id="placeSave" disabled>Kaydet</button></div></dialog>'
@@ -278,7 +280,8 @@ function renderPlaces(){
  if(card.hidden)return;
  $('mapCount').textContent=places.length?places.length+' yer':'';
  $('placeList').replaceChildren(...(places.length?places.map(p=>{const b=element('button','','place-row');b.type='button';
-  b.append(element('span','📍','pr-pin'),element('span',p.name,'pr-name'),element('small',placeDate(p.day),'pr-day'));
+  const pin=element('span',(p.photos||[]).length?'':'📍','pr-pin');if((p.photos||[]).length){pin.classList.add('pr-thumb');picThumb(p.photos[0],pin)}
+  b.append(pin,element('span',p.name,'pr-name'),element('small',placeDate(p.day)+((p.photos||[]).length?' · 📷 '+p.photos.length:''),'pr-day'));
   b.onclick=()=>focusPlace(p);return b}):[element('p','Henüz yer yok. İlk yerinizi ekleyin: tanıştığınız kafe, ilk tatiliniz, en sevdiğiniz sahil…','creative-small')]));
  if(!card.classList.contains('seg-off'))drawMap();
 }
@@ -288,8 +291,7 @@ async function drawMap(){
  try{await loadLeaflet()}catch{box.replaceChildren(element('p','Harita yüklenemedi. İnternetini kontrol et.','creative-small'));return}
  if(!mapObj){
   mapObj=L.map(box,{zoomControl:true,attributionControl:true,worldCopyJump:true}).setView([20,40],2);
-  const dark=document.documentElement.dataset.theme==='dark';
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/'+(dark?'dark_all':'voyager')+'/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(mapObj);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar'}).addTo(mapObj);
   mapLayer=L.layerGroup().addTo(mapObj);
   mapObj.on('click',e=>openPlace({lat:e.latlng.lat,lng:e.latlng.lng,name:''}));
   mapObj._fitted=false;
@@ -300,18 +302,63 @@ async function drawMap(){
  for(const p of places){const mk=L.marker([p.lat,p.lng],{icon}).addTo(mapLayer);mk.bindPopup(()=>placePopup(p),{maxWidth:260});placeMarkers.set(p.id,mk)}
  if(places.length&&!mapObj._fitted){mapObj._fitted=true;const b=L.latLngBounds(places.map(p=>[p.lat,p.lng]));mapObj.fitBounds(b.pad(.3),{maxZoom:13})}
 }
+const placeImgs=new Map();
+function placeImg(path){
+ if(!placeImgs.has(path))placeImgs.set(path,storeGet(path).then(b=>URL.createObjectURL(b)).catch(e=>{placeImgs.delete(path);throw e}));
+ return placeImgs.get(path);
+}
+function zoomPic(src){const view=element('button','','photo-zoom');view.type='button';view.setAttribute('aria-label','Fotoğrafı kapat');const big=element('img');big.src=src;big.alt='Yerin fotoğrafı';view.append(big);view.style.zIndex='300';view.onclick=()=>view.remove();document.body.append(view)}
+function picThumb(path,box){
+ const img=element('img');img.alt='Bu yerin fotoğrafı';img.className='pp-wait';box.append(img);
+ placeImg(path).then(src=>{img.src=src;img.className='';img.onclick=()=>zoomPic(src)}).catch(()=>{img.remove()});
+ return img;
+}
+async function addPlacePics(p,files,status){
+ const list=[...files].slice(0,8-(p.photos||[]).length);
+ if(!list.length){status.textContent='Bir yere en çok 8 fotoğraf eklenebilir.';return}
+ const paths=[...(p.photos||[])];
+ for(const [i,f] of list.entries()){
+  status.textContent='Fotoğraf yükleniyor '+(i+1)+'/'+list.length+'…';
+  try{
+   const blob=await (await fetch(await shrinkImage(f))).blob();
+   const stored=await storePut(blob,true);
+   if(!stored)throw Error('store');
+   const path=stored.slice(6);placeImgs.set(path,Promise.resolve(URL.createObjectURL(blob)));paths.push(path);
+  }catch{status.textContent='Bir fotoğraf yüklenemedi. JPEG ya da PNG deneyebilirsin.';break}
+ }
+ if(paths.length===(p.photos||[]).length)return false;
+ places=await rpc('ia_place_photos',{p_id:p.id,p_photos:paths});
+ status.textContent='';return true;
+}
 function placePopup(p){
  const box=element('div','','place-pop');
  box.append(element('strong',p.name),element('small',placeDate(p.day)));
  if(p.note)box.append(element('p',p.note));
  const pics=element('div','','pp-pics');
- for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';img.src=URL.createObjectURL(item.blob);pics.append(img)}}
+ for(const path of p.photos||[])picThumb(path,pics);
+ for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);pics.append(img)}}
  if(pics.children.length)box.append(pics);
+ const st=element('p','','pp-status');
+ if((p.photos||[]).length<8){
+  const add=element('label','📷 Fotoğraf ekle','pp-add');const inp=element('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.hidden=true;add.append(inp);
+  inp.onchange=async()=>{const files=inp.files;if(!files?.length)return;try{if(await addPlacePics(p,files,st)){renderPlaces();const np=places.find(x=>x.id===p.id);if(np)setTimeout(()=>placeMarkers.get(np.id)?.openPopup(),120)}}catch(e){st.textContent=e.api?e.message:'Kaydedilemedi.'}inp.value=''};
+  box.append(add);
+ }
+ box.append(st);
  if(p.mine){const del=element('button','Bu yeri sil','pp-del');del.type='button';del.onclick=async()=>{if(!confirm('“'+p.name+'” haritadan silinsin mi?'))return;try{places=await rpc('ia_place_delete',{p_id:p.id});mapObj?.closePopup();renderPlaces()}catch(e){alert(e.api?e.message:'Silinemedi.')}};box.append(del)}
  return box;
 }
 function focusPlace(p){if(!mapObj)return;mapObj.flyTo([p.lat,p.lng],Math.max(mapObj.getZoom(),13),{duration:.8});setTimeout(()=>placeMarkers.get(p.id)?.openPopup(),850)}
+let placeFiles=[];
+function drawPlaceFiles(){
+ $('placePics').replaceChildren(...placeFiles.map((f,i)=>{const w=element('span','','pp-new');const img=element('img');img.alt='Eklenecek fotoğraf';img.src=f.url;const x=element('button','✕','ab-x');x.type='button';x.setAttribute('aria-label','Fotoğrafı çıkar');x.onclick=()=>{URL.revokeObjectURL(f.url);placeFiles.splice(i,1);drawPlaceFiles()};w.append(img,x);return w}));
+}
+$('placePicInput').onchange=()=>{
+ for(const f of $('placePicInput').files){if(placeFiles.length>=8)break;placeFiles.push({file:f,url:URL.createObjectURL(f)})}
+ $('placePicInput').value='';drawPlaceFiles();
+};
 function openPlace(pre){
+ placeFiles.forEach(f=>URL.revokeObjectURL(f.url));placeFiles=[];drawPlaceFiles();
  placePick=pre&&Number.isFinite(pre.lat)?{lat:pre.lat,lng:pre.lng,name:pre.name||''}:null;
  $('placeQuery').value='';$('placeResults').replaceChildren();$('placeStatus').textContent='';
  $('placeDay').value=today;$('placeDay').max=today;$('placeNote').value='';
@@ -355,10 +402,14 @@ $('placeSave').onclick=async()=>{
  $('placeSave').disabled=true;
  try{
   places=await rpc('ia_place_add',{p_day:$('placeDay').value||today,p_name:name,p_lat:placePick.lat,p_lng:placePick.lng,p_note:$('placeNote').value.trim()});
+  if(placeFiles.length){
+   const mine=places.filter(x=>x.mine).sort((a,b)=>b.id-a.id)[0];
+   if(mine){try{await addPlacePics(mine,placeFiles.map(f=>f.file),$('placeStatus'))}catch{}}
+  }
   $('placeDialog').close();xpToast('Haritaya eklendi 📍');xpSoon();
   if(mapObj)mapObj._fitted=true;
   renderPlaces();
-  const p=places.find(x=>x.name===name);if(p)setTimeout(()=>focusPlace(p),300);
+  const p=places.filter(x=>x.mine&&x.name===name).sort((a,b)=>b.id-a.id)[0];if(p)setTimeout(()=>focusPlace(p),300);
  }catch(e){$('placeStatus').textContent=e.api?e.message:'Kaydedilemedi. İnternetini kontrol et.';$('placeSave').disabled=false}
 };
 $('placeAdd').onclick=()=>openPlace(null);
@@ -575,6 +626,19 @@ html.ia-locked body>*:not(#lockScreen):not(script){visibility:hidden}
 .place-form input,.place-form textarea{min-height:46px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:16px var(--sans);background:var(--card);color:var(--ink)}
 .place-picked{margin:0;font-size:13px;color:var(--sub)}
 .leaflet-container{font-family:var(--sans)}
+html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
+.place-pics{display:flex;flex-wrap:wrap;gap:8px}
+.pp-new{position:relative;display:block}
+.pp-new img{width:72px;height:72px;object-fit:cover;border-radius:12px;display:block}
+.pp-new .ab-x{position:absolute;top:-8px;right:-8px;background:var(--card);box-shadow:0 1px 4px #0003}
+.place-addpic{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px dashed var(--line);border-radius:14px;color:var(--ink);font:650 15px var(--sans);cursor:pointer}
+.pp-pics{flex-wrap:wrap}
+.pp-pics img{cursor:zoom-in}
+.pp-pics img.pp-wait{background:#eee}
+.pp-add{margin-top:8px;align-self:flex-start;padding:7px 12px;border-radius:999px;background:#f6e4ee;color:#5b2150;font:650 13px var(--sans);cursor:pointer}
+.pp-status{margin:4px 0 0!important;font-size:12.5px;color:#76606e}
+.pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
+.pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* the lock */
 .lock-screen{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:none;margin:0;padding:calc(40px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));border:0;background:linear-gradient(160deg,#4a1f45,#2a1030);color:#fff;display:none;flex-direction:column;align-items:center;gap:8px}
 .lock-screen[open]{display:flex}
