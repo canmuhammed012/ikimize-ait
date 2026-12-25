@@ -198,10 +198,23 @@ with sync_playwright() as pw:
     A.evaluate("[...document.querySelectorAll('.game-opt')].find(b=>b.dataset.orig==='0').click()")
     A.wait_for_timeout(1500)
     check('his pick alone does not open the answers', A.evaluate("!document.querySelector('.game-opt.right')"))
+    A.evaluate("[...document.querySelectorAll('.game-opt')].find(b=>b.dataset.orig==='1').click()")
+    A.wait_for_timeout(700)
+    check('he can change his answer', A.evaluate("document.querySelector('.game-opt.chosen')?.dataset.orig") == '1' and (q("select picks->'self'->>'p' from ia_game_live") or '')[:1] == '1', q("select picks::text from ia_game_live"))
     B.click('.game-opt >> nth=0')
     t0 = time.time()
+    B.wait_for_function("document.querySelector('.game-status')?.textContent.includes('İkiniz de cevapladınız')", timeout=5000)
+    check('when both answered, 2 seconds are left to change', time.time() - t0 < 2.2)
+    A.evaluate("[...document.querySelectorAll('.game-opt')].find(b=>b.dataset.orig==='0').click()")
     A.wait_for_selector('.game-opt.right', timeout=20000); B.wait_for_selector('.game-opt.right, .game-tags', timeout=20000)
-    check('when both answered, the answers open at once', time.time() - t0 < 3, round(time.time() - t0, 1))
+    el = time.time() - t0
+    check('…then the answers open, not 10 s later', 1.4 < el < 4.5, round(el, 1))
+    check('a change in those 2 seconds counts', (q("select picks->'self'->>'p' from ia_game_live") or '')[:1] == '0')
+    try:
+        A.evaluate("rpc('ia_game_pick',{p_attempt:live.attempt,p_i:0,p_pick:'2',p_secs:5})"); ok = A.evaluate("rpc('ia_game_pick',{p_attempt:live.attempt,p_i:0,p_pick:'2',p_secs:5})") is False
+    except Exception:
+        ok = False
+    check('after the answers open nobody can change', ok and (q("select picks->'self'->>'p' from ia_game_live") or '')[:1] == '0')
     A.wait_for_timeout(900)
     tags = A.evaluate("[...document.querySelectorAll('.game-tags .tag')].map(t=>t.textContent)")
     check('after the time both picks show', 'Sen' in tags and len(tags) == 2, tags)
