@@ -125,61 +125,23 @@ rep("""function fitChat(){
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
  root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
-}""","""// Messages is its own screen: not a layer over the home page, so nothing of the home page can show under it
+}""","""// Messages is a plain page of its own, at the top of the document. Nothing is fixed or shifted:
+// when the keyboard opens the phone scrolls the page by itself, and the box ends up right on the keyboard.
+let chatScroll=0;
 {
  const cs=$('chatSheet');
- cs.showModal=function(){if(!this.open)HTMLDialogElement.prototype.show.call(this)};
+ document.body.append(cs);
+ cs.showModal=function(){
+  if(this.open)return;
+  chatScroll=scrollY;
+  HTMLDialogElement.prototype.show.call(this);
+  scrollTo(0,0);
+ };
+ const plainClose=cs.close.bind(cs);
+ cs.close=function(...a){const was=this.open;plainClose(...a);if(was)requestAnimationFrame(()=>scrollTo(0,chatScroll))};
 }
-const chatAnchor=document.createElement('div');
-chatAnchor.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden';
-document.body.prepend(chatAnchor);
-let fitUntil=0,preUntil=0;
-// Before the keyboard opens, the box is lifted to the middle of the screen: the phone then has no reason to
-// slide the whole screen up, and when the keyboard is in place the box is set right on top of it.
-$('loveText').addEventListener('pointerdown',()=>{
- if(document.activeElement===$('loveText')||innerWidth>=700)return;
- preUntil=Date.now()+1500;
- document.documentElement.style.setProperty('--vvh',Math.round(innerHeight*0.5)+'px');
- document.documentElement.style.setProperty('--vvt','0px');
- fitChatSoon();
-},{passive:true});
-function fitChat(){
- const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
- if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
- const typing=document.activeElement===$('loveText');
- const keyboard=vv.height<innerHeight-80;
- if(!keyboard||!typing){
-  if(Date.now()<preUntil)return;          // the keyboard is still on its way
-  root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');chatProbe();return
- }
- preUntil=0;
- root.style.setProperty('--vvh',Math.round(vv.height)+'px');
- // if the phone still slid the screen, follow it: measure how far the sheet is carried, never shift twice
- root.style.setProperty('--vvt','0px');
- let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
- const carried=(sheet.getBoundingClientRect().top-moved)-(chatAnchor.getBoundingClientRect().top+scrollY);
- const shift=Math.max(0,Math.min(vv.offsetTop,vv.offsetTop-carried));
- root.style.setProperty('--vvt',Math.round(shift)+'px');
- chatProbe(carried,shift);
-}
-// while the keyboard comes and goes the phone moves the screen in steps: follow it for a moment
-function fitChatSoon(){
- fitUntil=Date.now()+1600;
- const step=()=>{fitChat();if(Date.now()<fitUntil)requestAnimationFrame(step)};
- requestAnimationFrame(step);
-}
-$('loveText').addEventListener('focus',fitChatSoon);
-$('loveText').addEventListener('blur',fitChatSoon);
-if(window.visualViewport)visualViewport.addEventListener('resize',fitChatSoon);
-// five taps on the title show what the phone reports, for when a screen still looks wrong
-let probeOn=false,probeTaps=0,probeAt=0;
-function chatProbe(carried=0,shift=0){
- if(!probeOn)return;
- const vv=window.visualViewport,r=$('chatSheet').getBoundingClientRect(),i=$('loveText').getBoundingClientRect();
- let box=$('chatProbe');if(!box){box=element('p','','chat-probe');box.id='chatProbe';$('chatSheet').append(box)}
- box.textContent='vv '+Math.round(vv?.height||0)+'/'+Math.round(vv?.offsetTop||0)+' · win '+innerHeight+' · y '+Math.round(scrollY)+' · sheet '+Math.round(r.top)+'/'+Math.round(r.height)+' · box '+Math.round(i.bottom)+' · c '+Math.round(carried)+' s '+Math.round(shift);
-}
-$('chatTitle').addEventListener('click',()=>{const now=Date.now();probeTaps=now-probeAt<600?probeTaps+1:1;probeAt=now;if(probeTaps>=5){probeOn=!probeOn;probeTaps=0;if(!probeOn)$('chatProbe')?.remove();else fitChat()}});""")
+function fitChat(){const root=document.documentElement;root.style.removeProperty('--vvh');root.style.removeProperty('--vvt')}
+$('loveText').addEventListener('focus',()=>{setTimeout(()=>{const box=$('chatList');box.scrollTop=box.scrollHeight},350)});""")
 
 # the long pages get their new parts
 rep("{name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},",
@@ -800,12 +762,10 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pv-status{min-height:0;margin:8px 0 0;color:var(--sub);font-size:13px}
 .pv-status:empty{display:none}
 html.chat-on,html.chat-on body{background:var(--paper)}
-html.chat-on body>*:not(script){visibility:hidden}
+html.chat-on body>*:not(#chatSheet):not(script){visibility:hidden}
 html.chat-on #chatSheet,html.chat-on dialog[open],html.chat-on .xp-toast,html.chat-on .touch-show,html.chat-on .photo-zoom,html.chat-on .touch-fly{visibility:visible}
-#chatSheet[open]{z-index:1000}
-@media(max-width:699px){#chatSheet[open]{position:fixed;inset:0 auto auto 0;margin:0;width:100vw;max-width:100vw;height:var(--vvh,100dvh);max-height:none;transform:translateY(var(--vvt,0px));box-shadow:none}}
-@media(min-width:700px){#chatSheet[open]{position:fixed;inset:0;margin:auto}}
-.chat-probe{position:absolute;left:8px;right:8px;top:56px;z-index:9;margin:0;padding:6px 8px;border-radius:10px;background:#000c;color:#fff;font:12px/1.3 ui-monospace,monospace}
+@media(max-width:699px){#chatSheet[open]{position:absolute;inset:0 auto auto 0;margin:0;z-index:1000;width:100%;max-width:100%;height:100dvh;max-height:none;transform:none;box-shadow:none;border-radius:0}}
+@media(min-width:700px){#chatSheet[open]{position:fixed;inset:0;margin:auto;z-index:1000}}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* the lock */

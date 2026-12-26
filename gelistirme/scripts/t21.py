@@ -231,31 +231,18 @@ with sync_playwright() as pw:
     check('the lock can be removed with the PIN', A.evaluate("!lockGet()"))
     A.screenshot(path=OUT + '/lock-card.png')
 
-    # ---------------- Messages is its own screen; the keyboard shift is measured, never doubled
-    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(1200)
-    own = A.evaluate("""(()=>{const c=document.getElementById('chatSheet');return {modal:c.matches(':modal'),main:getComputedStyle(document.querySelector('main')).visibility,sheet:getComputedStyle(c).visibility,top:Math.round(c.getBoundingClientRect().top),h:Math.round(c.getBoundingClientRect().height),win:innerHeight}})()""")
-    check('Messages is a screen of its own, the home page is not shown under it', own['modal'] is False and own['main'] == 'hidden' and own['sheet'] == 'visible' and own['top'] == 0 and own['h'] == own['win'], own)
-    shifts = A.evaluate("""(()=>{
-      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),root=document.documentElement,out=[],v=()=>getComputedStyle(root).getPropertyValue('--vvh').trim()+'/'+getComputedStyle(root).getPropertyValue('--vvt').trim();
-      const box=document.getElementById('loveText');
-      box.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));out.push(v());
-      box.focus();fitChat();out.push(v());
-      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:0,addEventListener(){}}});
-      fitChat();out.push(v());
-      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:300,addEventListener(){}}});
-      fitChat();out.push(v());
-      sheet.style.top='300px';fitChat();out.push(v());sheet.style.top='';
-      box.blur();preUntil=0;fitChat();out.push(v());
-      Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
-      return out})()""")
-    want = [str(round(844*0.5))+'px/0px', str(round(844*0.5))+'px/0px', '500px/0px', '500px/300px', '500px/0px', '/0px']
-    check('the box rises before the keyboard, then sits right on it; a slide is followed, never doubled', shifts == want, shifts)
+    # ---------------- Messages is a plain page of its own; tapping the box focuses it at once
+    A.evaluate("scrollTo(0,400)")
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(800)
+    own = A.evaluate("""(()=>{const c=document.getElementById('chatSheet');const r=c.getBoundingClientRect();return {modal:c.matches(':modal'),parent:c.parentElement.tagName,pos:getComputedStyle(c).position,main:getComputedStyle(document.querySelector('main')).visibility,top:Math.round(r.top),h:Math.round(r.height),win:innerHeight,y:scrollY,vvt:getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim()}})()""")
+    check('Messages is a plain page of its own at the top, nothing fixed or shifted', own['modal'] is False and own['parent'] == 'BODY' and own['pos'] == 'absolute' and own['main'] == 'hidden' and own['top'] == 0 and own['h'] == own['win'] and own['y'] == 0 and own['vvt'] == '', own)
+    A.click('#loveText')
+    check('tapping the box focuses it at once', A.evaluate("document.activeElement.id") == 'loveText')
+    geo = A.evaluate("(()=>{const r=document.getElementById('loveText').getBoundingClientRect();return Math.round(innerHeight-r.bottom)})()")
+    check('the box sits at the bottom of the page', 0 < geo < 40, geo)
     A.screenshot(path=OUT + '/chat-own.png')
-    for _ in range(5): A.click('#chatTitle')
-    check('five taps on the title show the screen numbers', 'vv ' in (A.evaluate("document.getElementById('chatProbe')?.textContent||''")))
-    for _ in range(5): A.click('#chatTitle')
     A.click('#chatClose')
-    check('closing Messages brings the home page back', A.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible')
+    check('closing Messages brings the home page back where it was', A.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible' and abs(A.evaluate("scrollY") - 400) < 5, A.evaluate("scrollY"))
 
     # ---------------- voice notes: Safari labels its audio as video/mp4
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')

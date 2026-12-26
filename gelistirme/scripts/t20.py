@@ -110,10 +110,8 @@ with sync_playwright() as pw:
     A.evaluate('chatStatus("Gönderildi ♡ Sevgilin bildirimleri açmamış; uygulamayı açınca görecek.",4000)')
     y1 = A.evaluate('document.getElementById("loveText").getBoundingClientRect().top')
     check('a status note does not push the writing box up', abs(y1 - y0) < 0.5, (y0, y1))
-    A.evaluate('document.documentElement.style.setProperty("--vvh","500px")')
-    y2 = A.evaluate('document.getElementById("loveText").getBoundingClientRect().bottom')
-    check('the sheet follows the visible screen (keyboard)', 440 < y2 <= 500, y2)
-    A.evaluate('document.documentElement.style.removeProperty("--vvh")')
+    y2 = A.evaluate('innerHeight-document.getElementById("loveText").getBoundingClientRect().bottom')
+    check('the writing box sits at the bottom of the messages page', 0 < y2 < 40, y2)
     check('the page behind does not scroll while the chat is open', A.evaluate('document.documentElement.classList.contains("chat-on")'))
     A.screenshot(path=OUT + '/chat.png')
     # typing reaches the other side
