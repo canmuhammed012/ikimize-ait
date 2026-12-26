@@ -242,13 +242,13 @@ with sync_playwright() as pw:
     kb = A.evaluate("""(()=>{
       const real=window.visualViewport,root=document.documentElement,out=[],v=()=>getComputedStyle(root).getPropertyValue('--vvh').trim()+'/'+getComputedStyle(root).getPropertyValue('--vvt').trim();
       Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:0,addEventListener(){}}});
-      fitChat();out.push(v(),Math.round(document.getElementById('loveText').getBoundingClientRect().bottom),Math.round(document.getElementById('chatTitle').getBoundingClientRect().top));
+      fitChat();out.push(v(),Math.round(document.getElementById('loveText').getBoundingClientRect().bottom),Math.round(document.getElementById('chatTitle').getBoundingClientRect().top),Math.round(500-document.getElementById('loveOwn').getBoundingClientRect().bottom));
       Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:200,addEventListener(){}}});
       fitChat();out.push(v());
       document.getElementById('loveText').blur();fitChat();out.push(v());
       Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
       return out})()""")
-    check('while typing: title on top, box right on the keyboard; a slide the phone keeps is followed', kb[0] == '500px/0px' and 460 < kb[1] <= 500 and kb[2] < 40 and kb[3] == '500px/200px' and kb[4] == '/0px', kb)
+    check('while typing: title on top, box right on the keyboard; a slide the phone keeps is followed', kb[0] == '500px/0px' and 480 < kb[1] <= 500 and kb[2] < 40 and kb[3] <= 8 and kb[4] == '500px/200px' and kb[5] == '/0px', kb)
     A.click('#loveText')
     geo = A.evaluate("(()=>{const r=document.getElementById('loveText').getBoundingClientRect();return Math.round(innerHeight-r.bottom)})()")
     check('the box sits at the bottom of the page', 0 < geo < 40, geo)

@@ -668,6 +668,9 @@ html.chat-on body>*:not(#chatSheet):not(script){visibility:hidden}
 html.chat-on #chatSheet,html.chat-on dialog[open],html.chat-on .xp-toast,html.chat-on .touch-show,html.chat-on .photo-zoom,html.chat-on .touch-fly{visibility:visible}
 @media(max-width:699px){#chatSheet[open]{position:fixed;inset:0 auto auto 0;margin:0;z-index:1000;width:100%;max-width:100%;height:var(--vvh,100dvh);max-height:none;transform:translateY(var(--vvt,0px));box-shadow:none;border-radius:0;transition:none}}
 @media(min-width:700px){#chatSheet[open]{position:fixed;inset:0;margin:auto;z-index:1000}}
+/* with the keyboard open the screen's bottom edge is the keyboard: no room for the home bar there */
+html.chat-typing #chatSheet[open]{padding-bottom:6px}
+html.chat-typing #chatSheet .love-status{bottom:60px}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* the lock */
@@ -6364,7 +6367,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612260516';
+const appVersion='202612260527';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -6836,10 +6839,11 @@ let chatScroll=0,fitUntil=0;
 }
 function fitChat(){
  const vv=window.visualViewport,root=document.documentElement;
- if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ if(!vv||!chatOpen()){root.classList.remove('chat-typing');root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
  if(innerWidth>=700){root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');return}
  const typing=document.activeElement===$('loveText');
  if(scrollY)scrollTo(0,0);
+ root.classList.toggle('chat-typing',typing&&vv.height<innerHeight-80);
  if(!typing){root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');return}
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
  if(vv.offsetTop>0.5)scrollTo(0,0);
