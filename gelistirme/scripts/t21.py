@@ -231,16 +231,18 @@ with sync_playwright() as pw:
     check('the lock can be removed with the PIN', A.evaluate("!lockGet()"))
     A.screenshot(path=OUT + '/lock-card.png')
 
-    # ---------------- the keyboard: the sheet is shifted only as far as the phone has not done it already
+    # ---------------- the keyboard: the sheet takes the height above it and is not shifted
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(1200)
     shifts = A.evaluate("""(()=>{
-      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),out=[];
+      const real=window.visualViewport,out=[];
       Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:300,addEventListener(){}}});
-      fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
-      sheet.style.top='300px';fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
-      sheet.style.top='';Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
+      fitChat();const cs=getComputedStyle(document.documentElement);out.push(cs.getPropertyValue('--vvt').trim(),cs.getPropertyValue('--vvh').trim());
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
       return out})()""")
-    check('the keyboard shift is measured, never doubled', shifts == ['300px', '0px'], shifts)
+    check('with the keyboard open the sheet is not pushed down', shifts == ['0px', '500px'], shifts)
+    for _ in range(5): A.click('#chatTitle')
+    check('five taps on the title show the screen numbers', 'vv ' in (A.evaluate("document.getElementById('chatProbe')?.textContent||''")))
+    for _ in range(5): A.click('#chatTitle')
     A.click('#chatClose')
 
     # ---------------- voice notes: Safari labels its audio as video/mp4

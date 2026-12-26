@@ -663,6 +663,7 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pv-del{border:0;background:none;color:#b03a5b;font:600 14px var(--sans);cursor:pointer;padding:8px 4px}
 .pv-status{min-height:0;margin:8px 0 0;color:var(--sub);font-size:13px}
 .pv-status:empty{display:none}
+.chat-probe{position:absolute;left:8px;right:8px;top:56px;z-index:9;margin:0;padding:6px 8px;border-radius:10px;background:#000c;color:#fff;font:12px/1.3 ui-monospace,monospace}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 /* the lock */
@@ -6359,7 +6360,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612260420';
+const appVersion='202612260445';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -6814,20 +6815,24 @@ try{const kept=Number(localStorage.getItem('ikimize-ait-xp'));if(Number.isFinite
 
 // ---- the chat sheet follows the visible part of the screen, so the keyboard never pushes the writing box away
 function fitChat(){
- const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
+ const vv=window.visualViewport,root=document.documentElement;
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
  if(vv.height<160)return;
+ // the sheet only takes the height left above the keyboard; the phone itself keeps it in view, so it is not shifted
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
- // newer iPhones already carry the sheet up with the keyboard: measure where it sits before shifting it
  root.style.setProperty('--vvt','0px');
- const running=sheet.getAnimations?.().filter(x=>x.playState==='running')||[];
- if(running.length){running.forEach(x=>x.finished.then(()=>fitChat(),()=>{}));}
- let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
- try{const tr=getComputedStyle(sheet).translate;if(tr&&tr!=='none')moved+=parseFloat(tr.split(' ')[1]||'0')||0}catch{}
- const base=sheet.getBoundingClientRect().top-moved;
- const shift=Math.max(0,Math.min(vv.offsetTop,vv.offsetTop-base));
- root.style.setProperty('--vvt',Math.round(shift)+'px');
+ chatProbe();
 }
+// five taps on the title show what the phone reports, for when a screen still looks wrong
+let probeOn=false,probeTaps=0,probeAt=0;
+function chatProbe(){
+ if(!probeOn)return;
+ const vv=window.visualViewport,r=$('chatSheet').getBoundingClientRect(),i=$('loveText').getBoundingClientRect();
+ let box=$('chatProbe');if(!box){box=element('p','','chat-probe');box.id='chatProbe';$('chatSheet').append(box)}
+ box.textContent='vv '+Math.round(vv?.height||0)+'/'+Math.round(vv?.offsetTop||0)+' · win '+innerHeight+' · y '+Math.round(scrollY)+' · sheet '+Math.round(r.top)+'/'+Math.round(r.height)+' · box '+Math.round(i.bottom);
+}
+$('chatTitle').addEventListener('click',()=>{const now=Date.now();probeTaps=now-probeAt<600?probeTaps+1:1;probeAt=now;if(probeTaps>=5){probeOn=!probeOn;probeTaps=0;if(!probeOn)$('chatProbe')?.remove();else chatProbe()}});
+if(window.visualViewport)visualViewport.addEventListener('scroll',()=>chatProbe())
 if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
 $('loveText').addEventListener('focus',()=>{setTimeout(()=>{fitChat();const box=$('chatList');box.scrollTop=box.scrollHeight},250)});
 {
