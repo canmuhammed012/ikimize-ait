@@ -236,13 +236,20 @@ with sync_playwright() as pw:
     own = A.evaluate("""(()=>{const c=document.getElementById('chatSheet');return {modal:c.matches(':modal'),main:getComputedStyle(document.querySelector('main')).visibility,sheet:getComputedStyle(c).visibility,top:Math.round(c.getBoundingClientRect().top),h:Math.round(c.getBoundingClientRect().height),win:innerHeight}})()""")
     check('Messages is a screen of its own, the home page is not shown under it', own['modal'] is False and own['main'] == 'hidden' and own['sheet'] == 'visible' and own['top'] == 0 and own['h'] == own['win'], own)
     shifts = A.evaluate("""(()=>{
-      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),out=[];
+      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),root=document.documentElement,out=[],v=()=>getComputedStyle(root).getPropertyValue('--vvh').trim()+'/'+getComputedStyle(root).getPropertyValue('--vvt').trim();
+      const box=document.getElementById('loveText');
+      box.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));out.push(v());
+      box.focus();fitChat();out.push(v());
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:0,addEventListener(){}}});
+      fitChat();out.push(v());
       Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:300,addEventListener(){}}});
-      fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
-      sheet.style.top='300px';fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
-      sheet.style.top='';Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
+      fitChat();out.push(v());
+      sheet.style.top='300px';fitChat();out.push(v());sheet.style.top='';
+      box.blur();preUntil=0;fitChat();out.push(v());
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
       return out})()""")
-    check('the keyboard shift is measured, never doubled', shifts == ['300px', '0px'], shifts)
+    want = [str(round(844*0.5))+'px/0px', str(round(844*0.5))+'px/0px', '500px/0px', '500px/300px', '500px/0px', '/0px']
+    check('the box rises before the keyboard, then sits right on it; a slide is followed, never doubled', shifts == want, shifts)
     A.screenshot(path=OUT + '/chat-own.png')
     for _ in range(5): A.click('#chatTitle')
     check('five taps on the title show the screen numbers', 'vv ' in (A.evaluate("document.getElementById('chatProbe')?.textContent||''")))

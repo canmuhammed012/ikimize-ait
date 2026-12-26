@@ -133,14 +133,28 @@ rep("""function fitChat(){
 const chatAnchor=document.createElement('div');
 chatAnchor.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden';
 document.body.prepend(chatAnchor);
-let fitUntil=0;
+let fitUntil=0,preUntil=0;
+// Before the keyboard opens, the box is lifted to the middle of the screen: the phone then has no reason to
+// slide the whole screen up, and when the keyboard is in place the box is set right on top of it.
+$('loveText').addEventListener('pointerdown',()=>{
+ if(document.activeElement===$('loveText')||innerWidth>=700)return;
+ preUntil=Date.now()+1500;
+ document.documentElement.style.setProperty('--vvh',Math.round(innerHeight*0.5)+'px');
+ document.documentElement.style.setProperty('--vvt','0px');
+ fitChatSoon();
+},{passive:true});
 function fitChat(){
  const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
- if(vv.height<160)return;
+ const typing=document.activeElement===$('loveText');
+ const keyboard=vv.height<innerHeight-80;
+ if(!keyboard||!typing){
+  if(Date.now()<preUntil)return;          // the keyboard is still on its way
+  root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');chatProbe();return
+ }
+ preUntil=0;
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
- // How far is the screen sheet already carried along with the keyboard? Compare it with a mark on the page itself:
- // where the phone keeps fixed screens in view by itself, the sheet is not shifted at all.
+ // if the phone still slid the screen, follow it: measure how far the sheet is carried, never shift twice
  root.style.setProperty('--vvt','0px');
  let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
  const carried=(sheet.getBoundingClientRect().top-moved)-(chatAnchor.getBoundingClientRect().top+scrollY);
@@ -150,7 +164,7 @@ function fitChat(){
 }
 // while the keyboard comes and goes the phone moves the screen in steps: follow it for a moment
 function fitChatSoon(){
- fitUntil=Date.now()+1200;
+ fitUntil=Date.now()+1600;
  const step=()=>{fitChat();if(Date.now()<fitUntil)requestAnimationFrame(step)};
  requestAnimationFrame(step);
 }
