@@ -125,25 +125,47 @@ rep("""function fitChat(){
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
  root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
-}""","""function fitChat(){
- const vv=window.visualViewport,root=document.documentElement;
+}""","""// Messages is its own screen: not a layer over the home page, so nothing of the home page can show under it
+{
+ const cs=$('chatSheet');
+ cs.showModal=function(){if(!this.open)HTMLDialogElement.prototype.show.call(this)};
+}
+const chatAnchor=document.createElement('div');
+chatAnchor.style.cssText='position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden';
+document.body.prepend(chatAnchor);
+let fitUntil=0;
+function fitChat(){
+ const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
  if(vv.height<160)return;
- // the sheet only takes the height left above the keyboard; the phone itself keeps it in view, so it is not shifted
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ // How far is the screen sheet already carried along with the keyboard? Compare it with a mark on the page itself:
+ // where the phone keeps fixed screens in view by itself, the sheet is not shifted at all.
  root.style.setProperty('--vvt','0px');
- chatProbe();
+ let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
+ const carried=(sheet.getBoundingClientRect().top-moved)-(chatAnchor.getBoundingClientRect().top+scrollY);
+ const shift=Math.max(0,Math.min(vv.offsetTop,vv.offsetTop-carried));
+ root.style.setProperty('--vvt',Math.round(shift)+'px');
+ chatProbe(carried,shift);
 }
+// while the keyboard comes and goes the phone moves the screen in steps: follow it for a moment
+function fitChatSoon(){
+ fitUntil=Date.now()+1200;
+ const step=()=>{fitChat();if(Date.now()<fitUntil)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+$('loveText').addEventListener('focus',fitChatSoon);
+$('loveText').addEventListener('blur',fitChatSoon);
+if(window.visualViewport)visualViewport.addEventListener('resize',fitChatSoon);
 // five taps on the title show what the phone reports, for when a screen still looks wrong
 let probeOn=false,probeTaps=0,probeAt=0;
-function chatProbe(){
+function chatProbe(carried=0,shift=0){
  if(!probeOn)return;
  const vv=window.visualViewport,r=$('chatSheet').getBoundingClientRect(),i=$('loveText').getBoundingClientRect();
  let box=$('chatProbe');if(!box){box=element('p','','chat-probe');box.id='chatProbe';$('chatSheet').append(box)}
- box.textContent='vv '+Math.round(vv?.height||0)+'/'+Math.round(vv?.offsetTop||0)+' · win '+innerHeight+' · y '+Math.round(scrollY)+' · sheet '+Math.round(r.top)+'/'+Math.round(r.height)+' · box '+Math.round(i.bottom);
+ box.textContent='vv '+Math.round(vv?.height||0)+'/'+Math.round(vv?.offsetTop||0)+' · win '+innerHeight+' · y '+Math.round(scrollY)+' · sheet '+Math.round(r.top)+'/'+Math.round(r.height)+' · box '+Math.round(i.bottom)+' · c '+Math.round(carried)+' s '+Math.round(shift);
 }
-$('chatTitle').addEventListener('click',()=>{const now=Date.now();probeTaps=now-probeAt<600?probeTaps+1:1;probeAt=now;if(probeTaps>=5){probeOn=!probeOn;probeTaps=0;if(!probeOn)$('chatProbe')?.remove();else chatProbe()}});
-if(window.visualViewport)visualViewport.addEventListener('scroll',()=>chatProbe())""")
+$('chatTitle').addEventListener('click',()=>{const now=Date.now();probeTaps=now-probeAt<600?probeTaps+1:1;probeAt=now;if(probeTaps>=5){probeOn=!probeOn;probeTaps=0;if(!probeOn)$('chatProbe')?.remove();else fitChat()}});""")
 
 # the long pages get their new parts
 rep("{name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},",
@@ -763,6 +785,12 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pv-del{border:0;background:none;color:#b03a5b;font:600 14px var(--sans);cursor:pointer;padding:8px 4px}
 .pv-status{min-height:0;margin:8px 0 0;color:var(--sub);font-size:13px}
 .pv-status:empty{display:none}
+html.chat-on,html.chat-on body{background:var(--paper)}
+html.chat-on body>*:not(script){visibility:hidden}
+html.chat-on #chatSheet,html.chat-on dialog[open],html.chat-on .xp-toast,html.chat-on .touch-show,html.chat-on .photo-zoom,html.chat-on .touch-fly{visibility:visible}
+#chatSheet[open]{z-index:1000}
+@media(max-width:699px){#chatSheet[open]{position:fixed;inset:0 auto auto 0;margin:0;width:100vw;max-width:100vw;height:var(--vvh,100dvh);max-height:none;transform:translateY(var(--vvt,0px));box-shadow:none}}
+@media(min-width:700px){#chatSheet[open]{position:fixed;inset:0;margin:auto}}
 .chat-probe{position:absolute;left:8px;right:8px;top:56px;z-index:9;margin:0;padding:6px 8px;border-radius:10px;background:#000c;color:#fff;font:12px/1.3 ui-monospace,monospace}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}

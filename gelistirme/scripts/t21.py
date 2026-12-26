@@ -231,19 +231,24 @@ with sync_playwright() as pw:
     check('the lock can be removed with the PIN', A.evaluate("!lockGet()"))
     A.screenshot(path=OUT + '/lock-card.png')
 
-    # ---------------- the keyboard: the sheet takes the height above it and is not shifted
+    # ---------------- Messages is its own screen; the keyboard shift is measured, never doubled
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(1200)
+    own = A.evaluate("""(()=>{const c=document.getElementById('chatSheet');return {modal:c.matches(':modal'),main:getComputedStyle(document.querySelector('main')).visibility,sheet:getComputedStyle(c).visibility,top:Math.round(c.getBoundingClientRect().top),h:Math.round(c.getBoundingClientRect().height),win:innerHeight}})()""")
+    check('Messages is a screen of its own, the home page is not shown under it', own['modal'] is False and own['main'] == 'hidden' and own['sheet'] == 'visible' and own['top'] == 0 and own['h'] == own['win'], own)
     shifts = A.evaluate("""(()=>{
-      const real=window.visualViewport,out=[];
+      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),out=[];
       Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:300,addEventListener(){}}});
-      fitChat();const cs=getComputedStyle(document.documentElement);out.push(cs.getPropertyValue('--vvt').trim(),cs.getPropertyValue('--vvh').trim());
-      Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
+      fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
+      sheet.style.top='300px';fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
+      sheet.style.top='';Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
       return out})()""")
-    check('with the keyboard open the sheet is not pushed down', shifts == ['0px', '500px'], shifts)
+    check('the keyboard shift is measured, never doubled', shifts == ['300px', '0px'], shifts)
+    A.screenshot(path=OUT + '/chat-own.png')
     for _ in range(5): A.click('#chatTitle')
     check('five taps on the title show the screen numbers', 'vv ' in (A.evaluate("document.getElementById('chatProbe')?.textContent||''")))
     for _ in range(5): A.click('#chatTitle')
     A.click('#chatClose')
+    check('closing Messages brings the home page back', A.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible')
 
     # ---------------- voice notes: Safari labels its audio as video/mp4
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
