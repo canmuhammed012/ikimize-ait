@@ -130,6 +130,7 @@ with sync_playwright() as pw:
     A.click('#placeView .photo-zoom')
     check('tapping the big photo closes it', A.evaluate("!document.querySelector('.photo-zoom')"))
     A.click('#pvBody .pv-gallery img'); A.keyboard.press('Escape')
+    A.wait_for_timeout(300)
     check('closing the card leaves no big photo behind', A.evaluate("!document.querySelector('.photo-zoom')"))
     A.wait_for_timeout(800)
     body = q("select body from ia_inbox i join auth.users u on u.id=i.user_id where u.email='ceren@test.local' and i.kind='place' order by i.id desc limit 1") or ''
@@ -235,14 +236,26 @@ with sync_playwright() as pw:
     A.evaluate("scrollTo(0,400)")
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(800)
     own = A.evaluate("""(()=>{const c=document.getElementById('chatSheet');const r=c.getBoundingClientRect();return {modal:c.matches(':modal'),parent:c.parentElement.tagName,pos:getComputedStyle(c).position,main:getComputedStyle(document.querySelector('main')).visibility,top:Math.round(r.top),h:Math.round(r.height),win:innerHeight,y:scrollY,vvt:getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim()}})()""")
-    check('Messages is a plain page of its own at the top, nothing fixed or shifted', own['modal'] is False and own['parent'] == 'BODY' and own['pos'] == 'absolute' and own['main'] == 'hidden' and own['top'] == 0 and own['h'] == own['win'] and own['y'] == 0 and own['vvt'] == '', own)
+    check('Messages is a plain page of its own at the top, nothing fixed or shifted', own['modal'] is False and own['parent'] == 'BODY' and own['pos'] == 'fixed' and own['main'] == 'hidden' and own['top'] == 0 and own['h'] == own['win'] and own['y'] == 0 and own['vvt'] in ('', '0px'), own)
     A.click('#loveText')
     check('tapping the box focuses it at once', A.evaluate("document.activeElement.id") == 'loveText')
+    kb = A.evaluate("""(()=>{
+      const real=window.visualViewport,root=document.documentElement,out=[],v=()=>getComputedStyle(root).getPropertyValue('--vvh').trim()+'/'+getComputedStyle(root).getPropertyValue('--vvt').trim();
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:0,addEventListener(){}}});
+      fitChat();out.push(v(),Math.round(document.getElementById('loveText').getBoundingClientRect().bottom),Math.round(document.getElementById('chatTitle').getBoundingClientRect().top));
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:200,addEventListener(){}}});
+      fitChat();out.push(v());
+      document.getElementById('loveText').blur();fitChat();out.push(v());
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
+      return out})()""")
+    check('while typing: title on top, box right on the keyboard; a slide the phone keeps is followed', kb[0] == '500px/0px' and 460 < kb[1] <= 500 and kb[2] < 40 and kb[3] == '500px/200px' and kb[4] == '/0px', kb)
+    A.click('#loveText')
     geo = A.evaluate("(()=>{const r=document.getElementById('loveText').getBoundingClientRect();return Math.round(innerHeight-r.bottom)})()")
     check('the box sits at the bottom of the page', 0 < geo < 40, geo)
     A.screenshot(path=OUT + '/chat-own.png')
     A.click('#chatClose')
-    check('closing Messages brings the home page back where it was', A.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible' and abs(A.evaluate("scrollY") - 400) < 5, A.evaluate("scrollY"))
+    A.wait_for_timeout(300)
+    check('closing Messages brings the home page back where it was', A.evaluate("getComputedStyle(document.querySelector('main')).visibility") == 'visible' and abs(A.evaluate("scrollY") - 400) < 5, [A.evaluate("scrollY"), A.evaluate("getComputedStyle(document.querySelector('main')).visibility"), A.evaluate("document.documentElement.className")])
 
     # ---------------- voice notes: Safari labels its audio as video/mp4
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')

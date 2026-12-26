@@ -666,7 +666,7 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 html.chat-on,html.chat-on body{background:var(--paper)}
 html.chat-on body>*:not(#chatSheet):not(script){visibility:hidden}
 html.chat-on #chatSheet,html.chat-on dialog[open],html.chat-on .xp-toast,html.chat-on .touch-show,html.chat-on .photo-zoom,html.chat-on .touch-fly{visibility:visible}
-@media(max-width:699px){#chatSheet[open]{position:absolute;inset:0 auto auto 0;margin:0;z-index:1000;width:100%;max-width:100%;height:100dvh;max-height:none;transform:none;box-shadow:none;border-radius:0}}
+@media(max-width:699px){#chatSheet[open]{position:fixed;inset:0 auto auto 0;margin:0;z-index:1000;width:100%;max-width:100%;height:var(--vvh,100dvh);max-height:none;transform:translateY(var(--vvt,0px));box-shadow:none;border-radius:0;transition:none}}
 @media(min-width:700px){#chatSheet[open]{position:fixed;inset:0;margin:auto;z-index:1000}}
 .pr-thumb{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:none}
 .pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -6364,7 +6364,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612260510';
+const appVersion='202612260516';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -6818,9 +6818,10 @@ try{const kept=Number(localStorage.getItem('ikimize-ait-xp'));if(Number.isFinite
 }
 
 // ---- the chat sheet follows the visible part of the screen, so the keyboard never pushes the writing box away
-// Messages is a plain page of its own, at the top of the document. Nothing is fixed or shifted:
-// when the keyboard opens the phone scrolls the page by itself, and the box ends up right on the keyboard.
-let chatScroll=0;
+// Messages is a screen of its own, like a chat app: the title stays on top, the list in the middle and the
+// writing box right on the keyboard. While typing, the screen takes exactly the height above the keyboard and
+// the page is held at the top, so the phone has nothing to slide.
+let chatScroll=0,fitUntil=0;
 {
  const cs=$('chatSheet');
  document.body.append(cs);
@@ -6831,10 +6832,29 @@ let chatScroll=0;
   scrollTo(0,0);
  };
  const plainClose=cs.close.bind(cs);
- cs.close=function(...a){const was=this.open;plainClose(...a);if(was)requestAnimationFrame(()=>scrollTo(0,chatScroll))};
+ cs.close=function(...a){const was=this.open;plainClose(...a);if(was){fitChat();requestAnimationFrame(()=>scrollTo(0,chatScroll))}};
 }
-function fitChat(){const root=document.documentElement;root.style.removeProperty('--vvh');root.style.removeProperty('--vvt')}
-$('loveText').addEventListener('focus',()=>{setTimeout(()=>{const box=$('chatList');box.scrollTop=box.scrollHeight},350)});
+function fitChat(){
+ const vv=window.visualViewport,root=document.documentElement;
+ if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ if(innerWidth>=700){root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');return}
+ const typing=document.activeElement===$('loveText');
+ if(scrollY)scrollTo(0,0);
+ if(!typing){root.style.removeProperty('--vvh');root.style.setProperty('--vvt','0px');return}
+ root.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ if(vv.offsetTop>0.5)scrollTo(0,0);
+ // if the phone would not give the slide back, the screen goes along with it
+ root.style.setProperty('--vvt',Math.round(Math.max(0,vv.offsetTop))+'px');
+}
+function fitChatSoon(){
+ fitUntil=Date.now()+1500;
+ const step=()=>{fitChat();if(Date.now()<fitUntil)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+$('loveText').addEventListener('focus',()=>{fitChatSoon();setTimeout(()=>{const box=$('chatList');box.scrollTop=box.scrollHeight},350)});
+$('loveText').addEventListener('blur',fitChatSoon);
+if(window.visualViewport){visualViewport.addEventListener('resize',fitChatSoon);visualViewport.addEventListener('scroll',fitChat)}
+addEventListener('scroll',()=>{if(chatOpen()&&innerWidth<700&&scrollY)scrollTo(0,0)},{passive:true});
 if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
 $('loveText').addEventListener('focus',()=>{setTimeout(()=>{fitChat();const box=$('chatList');box.scrollTop=box.scrollHeight},250)});
 {
