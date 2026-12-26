@@ -125,7 +125,15 @@ with sync_playwright() as pw:
     A.wait_for_function("document.getElementById('placeView').open&&document.querySelector('#pvBody .pv-gallery img')?.src?.startsWith('blob:')", timeout=8000)
     check('tapping the heart opens a card with the photo', 'Uluwatu' in A.inner_text('#pvTitle') and 'gün batımımız' in A.inner_text('#pvBody'))
     A.screenshot(path=OUT + '/place-popup.png')
-    A.click('#pvClose')
+    A.click('#pvBody .pv-gallery img')
+    check('a photo opens big inside the card', A.evaluate("!!document.querySelector('#placeView .photo-zoom')"))
+    A.click('#placeView .photo-zoom')
+    check('tapping the big photo closes it', A.evaluate("!document.querySelector('.photo-zoom')"))
+    A.click('#pvBody .pv-gallery img'); A.keyboard.press('Escape')
+    check('closing the card leaves no big photo behind', A.evaluate("!document.querySelector('.photo-zoom')"))
+    A.wait_for_timeout(800)
+    body = q("select body from ia_inbox i join auth.users u on u.id=i.user_id where u.email='ceren@test.local' and i.kind='place' order by i.id desc limit 1") or ''
+    check('she is told about the new place', 'Uluwatu' in body and '1 fotoğrafla' in body, body)
     A.evaluate("rpc('ia_place_add',{p_day:today,p_name:'Galata Kulesi',p_lat:41.0256,p_lng:28.9741,p_note:''}).then(r=>{places=r;renderPlaces()})")
     A.wait_for_timeout(800)
     A.screenshot(path=OUT + '/map.png')
@@ -143,7 +151,26 @@ with sync_playwright() as pw:
     check('she can add a photo to his place and he sees it', True)
     B.wait_for_function("document.querySelectorAll('#pvBody .pv-gallery img').length===2", timeout=8000)
     check('her open card shows both photos', 'Onun eklediği' in B.inner_text('#pvSub'))
+    A.wait_for_timeout(800)
+    body = q("select body from ia_inbox i join auth.users u on u.id=i.user_id where u.email='yaso@test.local' and i.kind='place' order by i.id desc limit 1") or ''
+    check('he is told about her photo', 'Uluwatu' in body and '1 fotoğraf ekledi' in body, body)
+    check('only her own photo has a trash button', B.evaluate("document.querySelectorAll('#pvBody .pv-trash').length") == 1)
     B.screenshot(path=OUT + '/place-view.png')
+    B.click('#pvBody .pv-trash')
+    check('the trash asks first', B.is_visible('#pvAsk') and 'Geri alınamaz' in B.inner_text('#pvAsk'))
+    B.screenshot(path=OUT + '/place-ask.png')
+    B.click('#pvAskNo')
+    check('“Vazgeç” keeps it', not B.is_visible('#pvAsk') and B.evaluate("document.querySelectorAll('#pvBody .pv-slide').length") == 2)
+    B.click('#pvBody .pv-trash'); B.click('#pvAskYes')
+    A.wait_for_function(f"(places.find(p=>p.id==={pid})?.photos||[]).length===1", timeout=12000)
+    check('“Sil” deletes it for both', B.evaluate("document.querySelectorAll('#pvBody .pv-slide').length") == 1)
+    other = A.evaluate(f"places.find(p=>p.id==={pid}).photos[0].p")
+    try:
+        B.evaluate(f"rpc('ia_place_photo_delete',{{p_id:{pid},p_path:'{other}'}})"); ok = False
+    except Exception as e:
+        ok = 'kendi' in str(e)
+    check('she cannot delete his photo', ok)
+    check('the nightly sweep keeps map photos', q(f"select count(*) from jsonb_array_elements(public.ia_store_orphans()) e where e#>>'{{}}' = '{other}'") == 0)
     B.click('#pvClose')
     try:
         B.evaluate(f"rpc('ia_place_delete',{{p_id:{A.evaluate('places[0].id')}}})"); ok = False
@@ -203,6 +230,31 @@ with sync_playwright() as pw:
     A.wait_for_timeout(400)
     check('the lock can be removed with the PIN', A.evaluate("!lockGet()"))
     A.screenshot(path=OUT + '/lock-card.png')
+
+    # ---------------- voice notes: Safari labels its audio as video/mp4
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
+    A.evaluate("""(()=>{
+      navigator.mediaDevices.getUserMedia=async()=>({getTracks:()=>[{stop(){}}]});
+      window.MediaRecorder=class{static isTypeSupported(t){return t==='audio/mp4'}
+        constructor(){this.state='inactive'}
+        start(){this.state='recording'}
+        stop(){this.state='inactive';const b=new Blob([new Uint8Array(4000).fill(65)],{type:'video/mp4'});this.ondataavailable({data:b});this.onstop()}};
+    })()""")
+    A.wait_for_timeout(4500)
+    A.click('#chatVoice'); A.wait_for_timeout(600); A.click('#recSend')
+    A.wait_for_function("document.getElementById('loveStatus').textContent.includes('Gönderildi')", timeout=8000)
+    head = q("select left(media, 24) from ia_messages where kind='voice' order by id desc limit 1") or ''
+    check('a voice note from an iPhone is sent as audio', head.startswith('data:audio/mp4;base64,'), head)
+    try:
+        A.evaluate("rpc('ia_message_put',{p_kind:'voice',p_media:'data:audio/mp4;codecs=mp4a.40.2;base64,AAAA'})"); ok = True
+    except Exception as e:
+        ok = 'yavaş' in str(e)
+    check('the server takes audio with codec details', ok)
+    A.wait_for_timeout(4500)
+    A.evaluate("$('loveStatus').textContent='Sesli mesaj okunamadı. Tekrar kaydetmeyi dene.'")
+    A.wait_for_timeout(6600)
+    check('a warning under the message box goes away by itself', A.inner_text('#loveStatus') == '')
+    A.click('#chatClose')
 
     # ---------------- points and dark
     A.evaluate('loadXp()'); A.wait_for_timeout(800)

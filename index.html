@@ -635,15 +635,25 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pp-pics img.pp-wait{background:#eee}
 .pp-add{margin-top:8px;align-self:flex-start;padding:7px 12px;border-radius:999px;background:#f6e4ee;color:#5b2150;font:650 13px var(--sans);cursor:pointer}
 .pp-status{margin:4px 0 0!important;font-size:12.5px;color:#76606e}
-.place-view{text-align:left;max-width:460px;width:calc(100vw - 24px);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+.place-view{position:relative;text-align:left;max-width:460px;width:calc(100vw - 24px);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
 .pv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .pv-head h3{text-align:left;margin:0;font:800 20px/1.2 var(--sans);color:var(--ink)}
 .pv-sub{margin:4px 0 0;color:var(--sub);font-size:13.5px}
 .pv-close{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--blush);color:var(--ink);font-size:15px;cursor:pointer}
 .pv-gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
 .pv-gallery::-webkit-scrollbar{display:none}
-.pv-gallery img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:center;cursor:zoom-in;background:var(--blush)}
-.pv-gallery img.pp-wait{min-height:200px}
+.pv-slide{position:relative;flex:0 0 100%;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:var(--blush)}
+.pv-slide img{display:block;width:100%;height:min(52vh,380px);object-fit:contain;cursor:zoom-in}
+.pv-trash{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#2a1026b3;color:#fff;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pv-tag{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:#2a1026a6;color:#fff;font:600 12px var(--sans)}
+.pv-ask{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#2a102680;border-radius:inherit}
+.pv-ask[hidden]{display:none}
+.pv-ask-card{width:min(320px,100%);padding:20px;border-radius:20px;background:var(--card);text-align:center;box-shadow:0 20px 40px -16px #0007}
+.pv-ask-icon{margin:0 0 6px;font-size:30px}
+.pv-ask-card p{margin:0 0 16px;color:var(--ink);font-size:15.5px;line-height:1.45}
+.pv-ask-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-ask-btns button{min-height:46px;margin:0}
+.pv-ask-yes{background:#b03a5b!important}
 .pv-count{margin:6px 0 0;text-align:center;color:var(--sub);font-size:12.5px}
 .pv-empty{display:grid;place-items:center;min-height:120px;border:1px dashed var(--line);border-radius:16px;color:var(--sub);font-size:14px}
 .pv-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--blush);color:var(--ink);font-size:15px;line-height:1.45}
@@ -925,7 +935,7 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
  <p id="relayDialogStatus" class="creative-small" role="status"></p>
 </dialog>
 </main>
-<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="touch-row chat-touch" id="chatTouch" aria-label="Dokunuş gönder"></div><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="300" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend" aria-label="Gönder"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg><span class="send-word">Gönder</span></button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><dialog id="levelDialog" class="quiz-dialog level-dialog" aria-labelledby="levelTitle"><div class="level-top"><span class="lv-badge big" id="lvdBadge">1</span><div><h3 id="levelTitle">İlk Kıvılcım</h3><p class="muted" id="lvdNext"></p></div></div><span class="lv-bar wide" aria-hidden="true"><i id="lvdFill"></i></span><div class="level-split" id="lvdSplit"></div><h4>Puan nasıl kazanılır?</h4><ul class="level-ways"><li><span>Ruh hâli, günün sorusu, quiz, not</span><b>+10 her biri</b></li><li><span>Fotoğraf ve çizim</span><b>+10 her biri</b></li><li><span>İkiniz de sayfayı bitirince</span><b>+30</b></li><li><span>Günaydın ya da iyi geceler</span><b>+5</b></li><li><span>İkiniz de aynı gün deyince</span><b>+30</b></li><li><span>Mesaj (günde 10’a kadar)</span><b>+2</b></li><li><span>İkiniz de aynı gün yazınca</span><b>+20</b></li><li><span>Kumbaraya katkı (günde 3’e kadar)</span><b>+5</b></li><li><span>Kumbara dolunca</span><b>+100</b></li><li><span>Haftanın görevi</span><b>+25</b></li><li><span>Tamamlanan ortak plan</span><b>+15</b></li></ul><h4>Sıradaki seviyeler</h4><div class="level-ladder" id="lvdLadder"></div><div class="tour-actions"><button type="button" class="action" id="levelClose">Tamam</button></div></dialog><dialog id="gameDialog" class="game-sheet" aria-labelledby="gameHead"><header class="game-top"><span class="game-step" id="gameStep"></span><span class="game-kind" id="gameKind"></span><button type="button" class="game-x" id="gameClose" aria-label="Oyunu kapat">✕</button></header><div class="game-time" id="gameTime" aria-hidden="true"><i id="gameTimeFill"></i></div><div class="game-body" id="gameBody"></div></dialog><dialog id="placeDialog" class="quiz-dialog place-dialog" aria-labelledby="placeTitle"><h3 id="placeTitle">Haritaya yer ekle</h3><div class="place-search"><input type="search" id="placeQuery" placeholder="Yer ara: ör. Uluwatu, Galata Kulesi" autocomplete="off" enterkeyhint="search"><button type="button" class="quiz-back" id="placeFind">Ara</button></div><button type="button" class="place-here" id="placeHere">📍 Şu an bulunduğum yer</button><div class="place-results" id="placeResults"></div><div class="place-form" id="placeForm" hidden><p class="place-picked" id="placePicked"></p><label>Adı<input type="text" id="placeName" maxlength="80"></label><label>Tarih<input type="date" id="placeDay"></label><label>Küçük bir not (isteğe bağlı)<textarea id="placeNote" maxlength="300" rows="2" placeholder="ör. İlk gün batımımız"></textarea></label><div class="place-pics" id="placePics"></div><label class="place-addpic">📷 Fotoğraf ekle<input type="file" id="placePicInput" accept="image/*" multiple hidden></label></div><p class="creative-small" id="placeStatus" role="status"></p><div class="tour-actions"><button type="button" class="quiz-back" id="placeCancel">Vazgeç</button><button type="button" class="action" id="placeSave" disabled>Kaydet</button></div></dialog><dialog id="placeView" class="quiz-dialog place-view" aria-labelledby="pvTitle"><div class="pv-head"><div><h3 id="pvTitle"></h3><p class="pv-sub" id="pvSub"></p></div><button type="button" class="pv-close" id="pvClose" aria-label="Kapat">✕</button></div><div class="pv-body" id="pvBody"></div></dialog><dialog id="lockScreen" class="lock-screen" aria-label="Uygulama kilidi"><img class="lock-logo" src="icon-192.png" alt="" width="84" height="84"><p class="lock-title" id="lockTitle">İkimize Ait</p><p class="lock-sub" id="lockSub">Kilidi açmak için PIN’ini gir</p><div class="lock-dots" id="lockDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="lock-msg" id="lockMsg" role="alert"></p><div class="lock-pad" id="lockPad"></div><div class="lock-foot"><button type="button" class="lock-link" id="lockForgot">PIN’imi unuttum</button><button type="button" class="lock-link" id="lockCancel" hidden>Vazgeç</button></div></dialog><div class="touch-show" id="touchShow" hidden><div class="touch-hearts" id="touchHearts" aria-hidden="true"></div><div class="touch-big" id="touchBig" aria-hidden="true"></div><p class="touch-text" id="touchText" role="status"></p><p class="touch-back-title">Karşılık ver</p><div class="touch-row" id="touchBack"></div></div><p class="xp-toast" id="xpToast" role="status" aria-live="polite" hidden></p><div class="confetti" id="confetti" aria-hidden="true"></div>
+<dialog id="chatSheet" class="chat-sheet" aria-labelledby="chatTitle"><header class="chat-top"><div><strong id="chatTitle">Mesajlarımız 💌</strong><span class="love-wait" id="loveWait"></span></div><button type="button" class="quiz-back" id="chatClose" aria-label="Mesajları kapat">✕</button></header><div class="chat" id="chatList" role="log" aria-label="Mesaj geçmişi" tabindex="0"></div><p class="chat-typing" id="chatTyping" hidden>Sevgilin yazıyor<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p><p class="chat-hint" id="chatHint" hidden>İpucu: bir mesaja dokun; tepki bırak ya da kendi mesajını sil.</p><button type="button" class="chat-more" id="chatMore" hidden>↑ Daha eski mesajlar</button><div class="touch-row chat-touch" id="chatTouch" aria-label="Dokunuş gönder"></div><div class="love-chips" id="loveChips" role="group" aria-label="Hazır mesajlar"></div><div class="chat-pending" id="chatPending" hidden></div><div class="chat-record" id="chatRecord" hidden><span class="rec-dot" aria-hidden="true"></span><span id="recTime">0:00</span><span class="rec-word">Kaydediliyor…</span><button type="button" class="quiz-back" id="recCancel">Vazgeç</button><button type="button" class="action" id="recSend">Gönder ♡</button></div><form class="love-own" id="loveOwn"><label class="chat-attach" title="Fotoğraf gönder"><input type="file" id="chatPhoto" accept="image/*" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></svg><span class="sr">Fotoğraf gönder</span></label><button type="button" class="chat-attach" id="chatVoice" aria-label="Sesli mesaj kaydet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><input type="text" id="loveText" aria-label="Kendi mesajın" maxlength="300" placeholder="Mesaj yaz…" autocomplete="off" enterkeyhint="send"><button type="submit" class="action" id="loveSend" aria-label="Gönder"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></svg><span class="send-word">Gönder</span></button></form><p class="love-status" id="loveStatus" role="status" aria-live="polite"></p></dialog><dialog id="tourDialog" class="quiz-dialog tour-dialog" aria-labelledby="tourTitle"><div class="tour-emoji" id="tourEmoji" aria-hidden="true"></div><h3 id="tourTitle"></h3><p class="muted" id="tourText"></p><div class="tour-dots" id="tourDots" aria-hidden="true"></div><div class="tour-actions"><button type="button" class="quiz-back" id="tourSkip">Atla</button><button type="button" class="quiz-back" id="tourBack">Geri</button><button type="button" class="action" id="tourNext">İleri →</button></div></dialog><dialog id="yearDialog" class="year-story" aria-labelledby="yearBig"><div class="year-bars" id="yearBars" aria-hidden="true"></div><button type="button" class="year-close" id="yearClose" aria-label="Yıl hikâyesini kapat">✕</button><div class="year-slide" id="yearSlide" aria-live="polite"><div class="year-emoji" id="yearEmoji" aria-hidden="true"></div><p class="year-kicker" id="yearKicker"></p><h2 class="year-big" id="yearBig"></h2><p class="year-text" id="yearText"></p><div class="year-extra" id="yearExtra"></div></div><div class="year-actions" id="yearActions" hidden><button type="button" class="action" id="yearSave">Yıl kartını kaydet ⤓</button><button type="button" class="quiz-back" id="yearAgain">Baştan izle</button></div><button type="button" class="year-nav prev" id="yearPrev" aria-label="Önceki"></button><button type="button" class="year-nav next" id="yearNext" aria-label="Sonraki"></button><p class="year-hint" id="yearHint">Dokun, ilerlesin →</p></dialog><dialog id="levelDialog" class="quiz-dialog level-dialog" aria-labelledby="levelTitle"><div class="level-top"><span class="lv-badge big" id="lvdBadge">1</span><div><h3 id="levelTitle">İlk Kıvılcım</h3><p class="muted" id="lvdNext"></p></div></div><span class="lv-bar wide" aria-hidden="true"><i id="lvdFill"></i></span><div class="level-split" id="lvdSplit"></div><h4>Puan nasıl kazanılır?</h4><ul class="level-ways"><li><span>Ruh hâli, günün sorusu, quiz, not</span><b>+10 her biri</b></li><li><span>Fotoğraf ve çizim</span><b>+10 her biri</b></li><li><span>İkiniz de sayfayı bitirince</span><b>+30</b></li><li><span>Günaydın ya da iyi geceler</span><b>+5</b></li><li><span>İkiniz de aynı gün deyince</span><b>+30</b></li><li><span>Mesaj (günde 10’a kadar)</span><b>+2</b></li><li><span>İkiniz de aynı gün yazınca</span><b>+20</b></li><li><span>Kumbaraya katkı (günde 3’e kadar)</span><b>+5</b></li><li><span>Kumbara dolunca</span><b>+100</b></li><li><span>Haftanın görevi</span><b>+25</b></li><li><span>Tamamlanan ortak plan</span><b>+15</b></li></ul><h4>Sıradaki seviyeler</h4><div class="level-ladder" id="lvdLadder"></div><div class="tour-actions"><button type="button" class="action" id="levelClose">Tamam</button></div></dialog><dialog id="gameDialog" class="game-sheet" aria-labelledby="gameHead"><header class="game-top"><span class="game-step" id="gameStep"></span><span class="game-kind" id="gameKind"></span><button type="button" class="game-x" id="gameClose" aria-label="Oyunu kapat">✕</button></header><div class="game-time" id="gameTime" aria-hidden="true"><i id="gameTimeFill"></i></div><div class="game-body" id="gameBody"></div></dialog><dialog id="placeDialog" class="quiz-dialog place-dialog" aria-labelledby="placeTitle"><h3 id="placeTitle">Haritaya yer ekle</h3><div class="place-search"><input type="search" id="placeQuery" placeholder="Yer ara: ör. Uluwatu, Galata Kulesi" autocomplete="off" enterkeyhint="search"><button type="button" class="quiz-back" id="placeFind">Ara</button></div><button type="button" class="place-here" id="placeHere">📍 Şu an bulunduğum yer</button><div class="place-results" id="placeResults"></div><div class="place-form" id="placeForm" hidden><p class="place-picked" id="placePicked"></p><label>Adı<input type="text" id="placeName" maxlength="80"></label><label>Tarih<input type="date" id="placeDay"></label><label>Küçük bir not (isteğe bağlı)<textarea id="placeNote" maxlength="300" rows="2" placeholder="ör. İlk gün batımımız"></textarea></label><div class="place-pics" id="placePics"></div><label class="place-addpic">📷 Fotoğraf ekle<input type="file" id="placePicInput" accept="image/*" multiple hidden></label></div><p class="creative-small" id="placeStatus" role="status"></p><div class="tour-actions"><button type="button" class="quiz-back" id="placeCancel">Vazgeç</button><button type="button" class="action" id="placeSave" disabled>Kaydet</button></div></dialog><dialog id="placeView" class="quiz-dialog place-view" aria-labelledby="pvTitle"><div class="pv-head"><div><h3 id="pvTitle"></h3><p class="pv-sub" id="pvSub"></p></div><button type="button" class="pv-close" id="pvClose" aria-label="Kapat">✕</button></div><div class="pv-body" id="pvBody"></div><div class="pv-ask" id="pvAsk" hidden><div class="pv-ask-card" role="alertdialog" aria-labelledby="pvAskText"><p class="pv-ask-icon" aria-hidden="true">🗑️</p><p id="pvAskText"></p><div class="pv-ask-btns"><button type="button" class="quiz-back" id="pvAskNo">Vazgeç</button><button type="button" class="action pv-ask-yes" id="pvAskYes">Sil</button></div></div></div></dialog><dialog id="lockScreen" class="lock-screen" aria-label="Uygulama kilidi"><img class="lock-logo" src="icon-192.png" alt="" width="84" height="84"><p class="lock-title" id="lockTitle">İkimize Ait</p><p class="lock-sub" id="lockSub">Kilidi açmak için PIN’ini gir</p><div class="lock-dots" id="lockDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="lock-msg" id="lockMsg" role="alert"></p><div class="lock-pad" id="lockPad"></div><div class="lock-foot"><button type="button" class="lock-link" id="lockForgot">PIN’imi unuttum</button><button type="button" class="lock-link" id="lockCancel" hidden>Vazgeç</button></div></dialog><div class="touch-show" id="touchShow" hidden><div class="touch-hearts" id="touchHearts" aria-hidden="true"></div><div class="touch-big" id="touchBig" aria-hidden="true"></div><p class="touch-text" id="touchText" role="status"></p><p class="touch-back-title">Karşılık ver</p><div class="touch-row" id="touchBack"></div></div><p class="xp-toast" id="xpToast" role="status" aria-live="polite" hidden></p><div class="confetti" id="confetti" aria-hidden="true"></div>
 <div id="reactPicker" class="react-picker" role="group" aria-label="Tepki seç" hidden></div><footer>♡ &nbsp; İkimizin arasında.</footer>
 </div><script>
 const $=id=>document.getElementById(id);
@@ -1843,7 +1853,7 @@ $('soundToggle').onclick=()=>{
 renderSound();
 // the bell: every notice the server sent this person, and the page each one belongs to
 let unread=0;
-const inboxRoutes={touch:['todayTab','touchCard'],aboutAsk:['togetherTab','aboutCard'],game:['todayTab','gameCard'],gameDone:['todayTab','gameCard'],gameInvite:['todayTab','gameCard'],midnight:['todayTab','dailyFlow'],tipYear:['todayTab','yearBanner'],tipGoal:['togetherTab','weeklyGoal'],tipJar:['togetherTab','jarCard'],tipMsg:['todayTab','questCard'],update:['todayTab'],morning:['todayTab','ritualCard'],night:['todayTab','ritualCard'],jar:['togetherTab','jarCard'],jarNew:['togetherTab','jarCard'],jarDone:['togetherTab','jarCard'],quiz:['todayTab','waiting'],love:['todayTab','loveCard'],goal:['togetherTab','weeklyGoal'],capsuleDue:['todayTab','waiting'],nudge:['todayTab','dailyFlow'],react:['todayTab','waiting'],flow:['responsesTab'],note:['responsesTab','responseTopic-note'],song:['responsesTab','responseTopic-song'],remind:['todayTab','dailyFlow'],special:['togetherTab','relationship'],capsule:['togetherTab','capsuleSection'],relay:['todayTab','waiting'],relayDone:['responsesTab'],birthday:['profileTab','accountCard']};
+const inboxRoutes={place:['skyTab','mapCard'],touch:['todayTab','touchCard'],aboutAsk:['togetherTab','aboutCard'],game:['todayTab','gameCard'],gameDone:['todayTab','gameCard'],gameInvite:['todayTab','gameCard'],midnight:['todayTab','dailyFlow'],tipYear:['todayTab','yearBanner'],tipGoal:['togetherTab','weeklyGoal'],tipJar:['togetherTab','jarCard'],tipMsg:['todayTab','questCard'],update:['todayTab'],morning:['todayTab','ritualCard'],night:['todayTab','ritualCard'],jar:['togetherTab','jarCard'],jarNew:['togetherTab','jarCard'],jarDone:['togetherTab','jarCard'],quiz:['todayTab','waiting'],love:['todayTab','loveCard'],goal:['togetherTab','weeklyGoal'],capsuleDue:['todayTab','waiting'],nudge:['todayTab','dailyFlow'],react:['todayTab','waiting'],flow:['responsesTab'],note:['responsesTab','responseTopic-note'],song:['responsesTab','responseTopic-song'],remind:['todayTab','dailyFlow'],special:['togetherTab','relationship'],capsule:['togetherTab','capsuleSection'],relay:['todayTab','waiting'],relayDone:['responsesTab'],birthday:['profileTab','accountCard']};
 function goTo(kind){
  if(/^jar/.test(kind))loadJar(true);
  if(kind==='morning'||kind==='night')loadRitual(true);
@@ -3578,7 +3588,7 @@ $('chatVoice').onclick=async()=>{
  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
  catch{$('loveStatus').textContent='Mikrofon izni verilmedi. Telefonun ayarlarından mikrofona izin verebilirsin.';return}
  const type=recMime();
- try{recorder=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:48000}:undefined)}catch{recorder=new MediaRecorder(stream)}
+ try{recorder=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:undefined)}catch{recorder=new MediaRecorder(stream)}
  recChunks=[];recSend=false;
  recorder.ondataavailable=event=>{if(event.data?.size)recChunks.push(event.data)};
  recorder.onstop=()=>{
@@ -3586,9 +3596,15 @@ $('chatVoice').onclick=async()=>{
   clearInterval(recTimer);$('chatRecord').hidden=true;$('loveOwn').hidden=false;
   const send=recSend;recorder=null;
   if(!send||!recChunks.length)return;
-  const blob=new Blob(recChunks,{type:(recChunks[0].type||type||'audio/webm')});
+  const plain=t=>String(t||'').split(';')[0].trim().toLowerCase().replace(/^video\//,'audio/');
+  const okType=t=>/^audio\/(mp4|webm|ogg|mpeg|aac|x-m4a)$/.test(t);
+  const base=[plain(recChunks[0].type),plain(type)].find(okType)||(/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'audio/mp4':'audio/webm');
+  const blob=new Blob(recChunks,{type:base});
+  if(blob.size<200){$('loveStatus').textContent='Ses kaydedilemedi. Mikrofonu kontrol edip tekrar dene.';return}
+  if(blob.size>2100000){$('loveStatus').textContent='Kayıt çok uzun oldu. Biraz daha kısa bir sesli mesaj dene.';return}
   const reader=new FileReader();
-  reader.onload=()=>sendMedia('voice',String(reader.result),'',null);
+  reader.onload=()=>{const url=String(reader.result).replace(/^data:[^,]*?;base64,/,'data:'+base+';base64,');sendMedia('voice',url,'',null)};
+  reader.onerror=()=>{$('loveStatus').textContent='Ses kaydı okunamadı. Tekrar dene.'};
   reader.readAsDataURL(blob);
  };
  recorder.start(500);recStart=Date.now();
@@ -6343,7 +6359,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612251955';
+const appVersion='202612260347';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -7411,7 +7427,7 @@ function renderPlaces(){
  if(card.hidden)return;
  $('mapCount').textContent=places.length?places.length+' yer':'';
  $('placeList').replaceChildren(...(places.length?places.map(p=>{const b=element('button','','place-row');b.type='button';
-  const pin=element('span',(p.photos||[]).length?'':'📍','pr-pin');if((p.photos||[]).length){pin.classList.add('pr-thumb');picThumb(p.photos[0],pin)}
+  const pin=element('span',(p.photos||[]).length?'':'📍','pr-pin');if((p.photos||[]).length){pin.classList.add('pr-thumb');picThumb(p.photos[0].p,pin)}
   b.append(pin,element('span',p.name,'pr-name'),element('small',placeDate(p.day)+((p.photos||[]).length?' · 📷 '+p.photos.length:''),'pr-day'));
   b.onclick=()=>focusPlace(p);return b}):[element('p','Henüz yer yok. İlk yerinizi ekleyin: tanıştığınız kafe, ilk tatiliniz, en sevdiğiniz sahil…','creative-small')]));
  if(!card.classList.contains('seg-off'))drawMap();
@@ -7438,16 +7454,16 @@ function placeImg(path){
  if(!placeImgs.has(path))placeImgs.set(path,storeGet(path).then(b=>URL.createObjectURL(b)).catch(e=>{placeImgs.delete(path);throw e}));
  return placeImgs.get(path);
 }
-function zoomPic(src){const view=element('button','','photo-zoom');view.type='button';view.setAttribute('aria-label','Fotoğrafı kapat');const big=element('img');big.src=src;big.alt='Yerin fotoğrafı';view.append(big);view.style.zIndex='300';view.onclick=()=>view.remove();document.body.append(view)}
+function zoomPic(src){const view=element('button','','photo-zoom');view.type='button';view.setAttribute('aria-label','Fotoğrafı kapat');const big=element('img');big.src=src;big.alt='Yerin fotoğrafı';view.append(big);view.style.zIndex='300';view.onclick=()=>view.remove();topHost().append(view)}
 function picThumb(path,box){
  const img=element('img');img.alt='Bu yerin fotoğrafı';img.className='pp-wait';box.append(img);
  placeImg(path).then(src=>{img.src=src;img.className='';img.onclick=()=>zoomPic(src)}).catch(()=>{img.remove()});
  return img;
 }
-async function addPlacePics(p,files,status){
+async function addPlacePics(p,files,status,quiet=false){
  const list=[...files].slice(0,8-(p.photos||[]).length);
- if(!list.length){status.textContent='Bir yere en çok 8 fotoğraf eklenebilir.';return}
- const paths=[...(p.photos||[])];
+ if(!list.length){status.textContent='Bir yere en çok 8 fotoğraf eklenebilir.';return false}
+ const paths=[];
  for(const [i,f] of list.entries()){
   status.textContent='Fotoğraf yükleniyor '+(i+1)+'/'+list.length+'…';
   try{
@@ -7457,19 +7473,36 @@ async function addPlacePics(p,files,status){
    const path=stored.slice(6);placeImgs.set(path,Promise.resolve(URL.createObjectURL(blob)));paths.push(path);
   }catch{status.textContent='Bir fotoğraf yüklenemedi. JPEG ya da PNG deneyebilirsin.';break}
  }
- if(paths.length===(p.photos||[]).length)return false;
- places=await rpc('ia_place_photos',{p_id:p.id,p_photos:paths});
+ if(!paths.length)return false;
+ places=await rpc('ia_place_photo_add',{p_id:p.id,p_paths:paths});
+ if(!quiet)notifyPartner('placePhoto:'+p.id+':'+paths.length);
  status.textContent='';return true;
+}
+function askPlace(text,yes,onYes){
+ const box=$('pvAsk');
+ $('pvAskText').textContent=text;$('pvAskYes').textContent=yes;
+ $('pvAskYes').onclick=async()=>{$('pvAskYes').disabled=true;try{await onYes()}finally{$('pvAskYes').disabled=false;box.hidden=true}};
+ box.hidden=false;$('pvAskNo').focus();
 }
 let viewing=null;
 function openPlaceView(p){
- viewing=p.id;
+ viewing=p.id;$('pvAsk').hidden=true;
  $('pvTitle').textContent=p.name;
  $('pvSub').textContent=placeDate(p.day)+' · '+(p.mine?'Senin eklediğin':'Onun eklediği');
  const body=$('pvBody'),nodes=[];
  const gal=element('div','','pv-gallery');
- for(const path of p.photos||[])picThumb(path,gal);
- for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);gal.append(img)}}
+ for(const ph of p.photos||[]){
+  const slide=element('div','','pv-slide');picThumb(ph.p,slide);
+  if(ph.mine){const del=element('button','','pv-trash');del.type='button';del.setAttribute('aria-label','Bu fotoğrafı sil');
+   del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>';
+   del.onclick=e=>{e.stopPropagation();askPlace('Bu fotoğraf “'+p.name+'” anılarından silinsin mi? Geri alınamaz.','Sil',async()=>{
+    try{places=await rpc('ia_place_photo_delete',{p_id:p.id,p_path:ph.p});xpToast('Fotoğraf silindi');renderPlaces();const np=places.find(x=>x.id===p.id);if(np)openPlaceView(np)}
+    catch(err){xpToast(err.api?err.message:'Silinemedi. Tekrar dene.')}
+   })};
+   slide.append(del)}
+  gal.append(slide);
+ }
+ for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const slide=element('div','','pv-slide');const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);slide.append(img,element('span','Günün karesi','pv-tag'));gal.append(slide)}}
  const count=gal.children.length;
  if(count){
   nodes.push(gal);
@@ -7486,14 +7519,15 @@ function openPlaceView(p){
    add.classList.remove('busy');inp.value=''};
   acts.append(add);
  }
- if(p.mine){const del=element('button','Bu yeri sil','pv-del');del.type='button';del.onclick=async()=>{if(!confirm('“'+p.name+'” haritadan silinsin mi?'))return;try{places=await rpc('ia_place_delete',{p_id:p.id});$('placeView').close();renderPlaces()}catch(e){st.textContent=e.api?e.message:'Silinemedi.'}};acts.append(del)}
+ if(p.mine){const del=element('button','Bu yeri sil','pv-del');del.type='button';del.onclick=()=>askPlace('“'+p.name+'” ve fotoğrafları haritadan silinsin mi? Geri alınamaz.','Yeri sil',async()=>{try{places=await rpc('ia_place_delete',{p_id:p.id});$('placeView').close();renderPlaces()}catch(e){st.textContent=e.api?e.message:'Silinemedi.'}});acts.append(del)}
  nodes.push(acts,st);
  body.replaceChildren(...nodes);
  if(!$('placeView').open)$('placeView').showModal();
 }
 $('pvClose').onclick=()=>$('placeView').close();
-$('placeView').addEventListener('click',e=>{if(e.target===$('placeView'))$('placeView').close()});
-$('placeView').addEventListener('close',()=>{viewing=null});
+$('pvAskNo').onclick=()=>{$('pvAsk').hidden=true};
+$('placeView').addEventListener('click',e=>{if(e.target===$('placeView')&&$('pvAsk').hidden)$('placeView').close()});
+$('placeView').addEventListener('close',()=>{viewing=null;$('pvAsk').hidden=true;$('placeView').querySelectorAll('.photo-zoom').forEach(z=>z.remove())});
 function focusPlace(p){if(mapObj)mapObj.flyTo([p.lat,p.lng],Math.max(mapObj.getZoom(),13),{duration:.8});openPlaceView(p)}
 let placeFiles=[];
 function drawPlaceFiles(){
@@ -7550,8 +7584,9 @@ $('placeSave').onclick=async()=>{
   places=await rpc('ia_place_add',{p_day:$('placeDay').value||today,p_name:name,p_lat:placePick.lat,p_lng:placePick.lng,p_note:$('placeNote').value.trim()});
   if(placeFiles.length){
    const mine=places.filter(x=>x.mine).sort((a,b)=>b.id-a.id)[0];
-   if(mine){try{await addPlacePics(mine,placeFiles.map(f=>f.file),$('placeStatus'))}catch{}}
+   if(mine){try{await addPlacePics(mine,placeFiles.map(f=>f.file),$('placeStatus'),true)}catch{}}
   }
+  {const mine=places.filter(x=>x.mine).sort((a,b)=>b.id-a.id)[0];if(mine)notifyPartner('place:'+mine.id)}
   $('placeDialog').close();xpToast('Haritaya eklendi 📍');xpSoon();
   if(mapObj)mapObj._fitted=true;
   renderPlaces();
@@ -7664,6 +7699,18 @@ lockPad();
 if(lockGet())lockShow('open');else document.documentElement.classList.remove('ia-locked');
 renderLockCard();
 
+
+// ---- a warning under the message box goes away by itself
+{
+ let quietTimer=0;
+ const status=$('loveStatus');
+ new MutationObserver(()=>{
+  clearTimeout(quietTimer);
+  const text=status.textContent;
+  if(!text||/…$/.test(text))return;
+  quietTimer=setTimeout(()=>{if(status.textContent===text)status.textContent=''},6000);
+ }).observe(status,{childList:true,characterData:true,subtree:true});
+}
 // ---- the new parts follow the live screen
 {
  const plainPulse=onPulse;

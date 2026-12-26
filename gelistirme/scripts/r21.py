@@ -66,7 +66,11 @@ DIALOGS = ('<dialog id="placeDialog" class="quiz-dialog place-dialog" aria-label
            '<dialog id="placeView" class="quiz-dialog place-view" aria-labelledby="pvTitle">'
            '<div class="pv-head"><div><h3 id="pvTitle"></h3><p class="pv-sub" id="pvSub"></p></div>'
            '<button type="button" class="pv-close" id="pvClose" aria-label="Kapat">✕</button></div>'
-           '<div class="pv-body" id="pvBody"></div></dialog>'
+           '<div class="pv-body" id="pvBody"></div>'
+           '<div class="pv-ask" id="pvAsk" hidden><div class="pv-ask-card" role="alertdialog" aria-labelledby="pvAskText">'
+           '<p class="pv-ask-icon" aria-hidden="true">🗑️</p><p id="pvAskText"></p>'
+           '<div class="pv-ask-btns"><button type="button" class="quiz-back" id="pvAskNo">Vazgeç</button>'
+           '<button type="button" class="action pv-ask-yes" id="pvAskYes">Sil</button></div></div></div></dialog>'
            '<dialog id="lockScreen" class="lock-screen" aria-label="Uygulama kilidi">'
            '<img class="lock-logo" src="icon-192.png" alt="" width="84" height="84">'
            '<p class="lock-title" id="lockTitle">İkimize Ait</p><p class="lock-sub" id="lockSub">Kilidi açmak için PIN’ini gir</p>'
@@ -97,6 +101,22 @@ rep("""   if(run.picks[i]!==null)return;
 rep("""    $('gameStep').textContent='Soru '+(i+1)+'/10 · '+Math.ceil(rest/1000)+' sn';""",
 """    $('gameStep').textContent='Soru '+(i+1)+'/10 · '+Math.ceil(rest/1000)+' sn';
     if(Number(live?.attempt===run.attempt?live?.picks?.at?.[i]:0)>0&&run.picks[i]!==null){const st=document.querySelector('.game-status');const msg='İkiniz de cevapladınız ✓ '+Math.ceil(rest/1000)+' sn içinde açılıyor, istersen hâlâ değiştirebilirsin.';if(st&&st.textContent!==msg)st.textContent=msg}""")
+
+
+# ---------------------------------------------------------------- voice notes: a plain audio type, a size check, and warnings that go away
+rep("type?{mimeType:type,audioBitsPerSecond:48000}:undefined", "type?{mimeType:type,audioBitsPerSecond:32000}:undefined")
+rep("""  const blob=new Blob(recChunks,{type:(recChunks[0].type||type||'audio/webm')});
+  const reader=new FileReader();
+  reader.onload=()=>sendMedia('voice',String(reader.result),'',null);""",
+"""  const plain=t=>String(t||'').split(';')[0].trim().toLowerCase().replace(/^video\\//,'audio/');
+  const okType=t=>/^audio\\/(mp4|webm|ogg|mpeg|aac|x-m4a)$/.test(t);
+  const base=[plain(recChunks[0].type),plain(type)].find(okType)||(/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'audio/mp4':'audio/webm');
+  const blob=new Blob(recChunks,{type:base});
+  if(blob.size<200){$('loveStatus').textContent='Ses kaydedilemedi. Mikrofonu kontrol edip tekrar dene.';return}
+  if(blob.size>2100000){$('loveStatus').textContent='Kayıt çok uzun oldu. Biraz daha kısa bir sesli mesaj dene.';return}
+  const reader=new FileReader();
+  reader.onload=()=>{const url=String(reader.result).replace(/^data:[^,]*?;base64,/,'data:'+base+';base64,');sendMedia('voice',url,'',null)};
+  reader.onerror=()=>{$('loveStatus').textContent='Ses kaydı okunamadı. Tekrar dene.'};""")
 
 # the long pages get their new parts
 rep("{name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},",
@@ -285,7 +305,7 @@ function renderPlaces(){
  if(card.hidden)return;
  $('mapCount').textContent=places.length?places.length+' yer':'';
  $('placeList').replaceChildren(...(places.length?places.map(p=>{const b=element('button','','place-row');b.type='button';
-  const pin=element('span',(p.photos||[]).length?'':'📍','pr-pin');if((p.photos||[]).length){pin.classList.add('pr-thumb');picThumb(p.photos[0],pin)}
+  const pin=element('span',(p.photos||[]).length?'':'📍','pr-pin');if((p.photos||[]).length){pin.classList.add('pr-thumb');picThumb(p.photos[0].p,pin)}
   b.append(pin,element('span',p.name,'pr-name'),element('small',placeDate(p.day)+((p.photos||[]).length?' · 📷 '+p.photos.length:''),'pr-day'));
   b.onclick=()=>focusPlace(p);return b}):[element('p','Henüz yer yok. İlk yerinizi ekleyin: tanıştığınız kafe, ilk tatiliniz, en sevdiğiniz sahil…','creative-small')]));
  if(!card.classList.contains('seg-off'))drawMap();
@@ -312,16 +332,16 @@ function placeImg(path){
  if(!placeImgs.has(path))placeImgs.set(path,storeGet(path).then(b=>URL.createObjectURL(b)).catch(e=>{placeImgs.delete(path);throw e}));
  return placeImgs.get(path);
 }
-function zoomPic(src){const view=element('button','','photo-zoom');view.type='button';view.setAttribute('aria-label','Fotoğrafı kapat');const big=element('img');big.src=src;big.alt='Yerin fotoğrafı';view.append(big);view.style.zIndex='300';view.onclick=()=>view.remove();document.body.append(view)}
+function zoomPic(src){const view=element('button','','photo-zoom');view.type='button';view.setAttribute('aria-label','Fotoğrafı kapat');const big=element('img');big.src=src;big.alt='Yerin fotoğrafı';view.append(big);view.style.zIndex='300';view.onclick=()=>view.remove();topHost().append(view)}
 function picThumb(path,box){
  const img=element('img');img.alt='Bu yerin fotoğrafı';img.className='pp-wait';box.append(img);
  placeImg(path).then(src=>{img.src=src;img.className='';img.onclick=()=>zoomPic(src)}).catch(()=>{img.remove()});
  return img;
 }
-async function addPlacePics(p,files,status){
+async function addPlacePics(p,files,status,quiet=false){
  const list=[...files].slice(0,8-(p.photos||[]).length);
- if(!list.length){status.textContent='Bir yere en çok 8 fotoğraf eklenebilir.';return}
- const paths=[...(p.photos||[])];
+ if(!list.length){status.textContent='Bir yere en çok 8 fotoğraf eklenebilir.';return false}
+ const paths=[];
  for(const [i,f] of list.entries()){
   status.textContent='Fotoğraf yükleniyor '+(i+1)+'/'+list.length+'…';
   try{
@@ -331,19 +351,36 @@ async function addPlacePics(p,files,status){
    const path=stored.slice(6);placeImgs.set(path,Promise.resolve(URL.createObjectURL(blob)));paths.push(path);
   }catch{status.textContent='Bir fotoğraf yüklenemedi. JPEG ya da PNG deneyebilirsin.';break}
  }
- if(paths.length===(p.photos||[]).length)return false;
- places=await rpc('ia_place_photos',{p_id:p.id,p_photos:paths});
+ if(!paths.length)return false;
+ places=await rpc('ia_place_photo_add',{p_id:p.id,p_paths:paths});
+ if(!quiet)notifyPartner('placePhoto:'+p.id+':'+paths.length);
  status.textContent='';return true;
+}
+function askPlace(text,yes,onYes){
+ const box=$('pvAsk');
+ $('pvAskText').textContent=text;$('pvAskYes').textContent=yes;
+ $('pvAskYes').onclick=async()=>{$('pvAskYes').disabled=true;try{await onYes()}finally{$('pvAskYes').disabled=false;box.hidden=true}};
+ box.hidden=false;$('pvAskNo').focus();
 }
 let viewing=null;
 function openPlaceView(p){
- viewing=p.id;
+ viewing=p.id;$('pvAsk').hidden=true;
  $('pvTitle').textContent=p.name;
  $('pvSub').textContent=placeDate(p.day)+' · '+(p.mine?'Senin eklediğin':'Onun eklediği');
  const body=$('pvBody'),nodes=[];
  const gal=element('div','','pv-gallery');
- for(const path of p.photos||[])picThumb(path,gal);
- for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);gal.append(img)}}
+ for(const ph of p.photos||[]){
+  const slide=element('div','','pv-slide');picThumb(ph.p,slide);
+  if(ph.mine){const del=element('button','','pv-trash');del.type='button';del.setAttribute('aria-label','Bu fotoğrafı sil');
+   del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>';
+   del.onclick=e=>{e.stopPropagation();askPlace('Bu fotoğraf “'+p.name+'” anılarından silinsin mi? Geri alınamaz.','Sil',async()=>{
+    try{places=await rpc('ia_place_photo_delete',{p_id:p.id,p_path:ph.p});xpToast('Fotoğraf silindi');renderPlaces();const np=places.find(x=>x.id===p.id);if(np)openPlaceView(np)}
+    catch(err){xpToast(err.api?err.message:'Silinemedi. Tekrar dene.')}
+   })};
+   slide.append(del)}
+  gal.append(slide);
+ }
+ for(const who of ['self','partner']){const item=media.get(p.day+'/'+who+'/photo');if(item?.blob&&!item.sealed){const slide=element('div','','pv-slide');const img=element('img');img.alt='O günün fotoğrafı';const src=URL.createObjectURL(item.blob);img.src=src;img.onclick=()=>zoomPic(src);slide.append(img,element('span','Günün karesi','pv-tag'));gal.append(slide)}}
  const count=gal.children.length;
  if(count){
   nodes.push(gal);
@@ -360,14 +397,15 @@ function openPlaceView(p){
    add.classList.remove('busy');inp.value=''};
   acts.append(add);
  }
- if(p.mine){const del=element('button','Bu yeri sil','pv-del');del.type='button';del.onclick=async()=>{if(!confirm('“'+p.name+'” haritadan silinsin mi?'))return;try{places=await rpc('ia_place_delete',{p_id:p.id});$('placeView').close();renderPlaces()}catch(e){st.textContent=e.api?e.message:'Silinemedi.'}};acts.append(del)}
+ if(p.mine){const del=element('button','Bu yeri sil','pv-del');del.type='button';del.onclick=()=>askPlace('“'+p.name+'” ve fotoğrafları haritadan silinsin mi? Geri alınamaz.','Yeri sil',async()=>{try{places=await rpc('ia_place_delete',{p_id:p.id});$('placeView').close();renderPlaces()}catch(e){st.textContent=e.api?e.message:'Silinemedi.'}});acts.append(del)}
  nodes.push(acts,st);
  body.replaceChildren(...nodes);
  if(!$('placeView').open)$('placeView').showModal();
 }
 $('pvClose').onclick=()=>$('placeView').close();
-$('placeView').addEventListener('click',e=>{if(e.target===$('placeView'))$('placeView').close()});
-$('placeView').addEventListener('close',()=>{viewing=null});
+$('pvAskNo').onclick=()=>{$('pvAsk').hidden=true};
+$('placeView').addEventListener('click',e=>{if(e.target===$('placeView')&&$('pvAsk').hidden)$('placeView').close()});
+$('placeView').addEventListener('close',()=>{viewing=null;$('pvAsk').hidden=true;$('placeView').querySelectorAll('.photo-zoom').forEach(z=>z.remove())});
 function focusPlace(p){if(mapObj)mapObj.flyTo([p.lat,p.lng],Math.max(mapObj.getZoom(),13),{duration:.8});openPlaceView(p)}
 let placeFiles=[];
 function drawPlaceFiles(){
@@ -424,8 +462,9 @@ $('placeSave').onclick=async()=>{
   places=await rpc('ia_place_add',{p_day:$('placeDay').value||today,p_name:name,p_lat:placePick.lat,p_lng:placePick.lng,p_note:$('placeNote').value.trim()});
   if(placeFiles.length){
    const mine=places.filter(x=>x.mine).sort((a,b)=>b.id-a.id)[0];
-   if(mine){try{await addPlacePics(mine,placeFiles.map(f=>f.file),$('placeStatus'))}catch{}}
+   if(mine){try{await addPlacePics(mine,placeFiles.map(f=>f.file),$('placeStatus'),true)}catch{}}
   }
+  {const mine=places.filter(x=>x.mine).sort((a,b)=>b.id-a.id)[0];if(mine)notifyPartner('place:'+mine.id)}
   $('placeDialog').close();xpToast('Haritaya eklendi 📍');xpSoon();
   if(mapObj)mapObj._fitted=true;
   renderPlaces();
@@ -538,6 +577,18 @@ lockPad();
 if(lockGet())lockShow('open');else document.documentElement.classList.remove('ia-locked');
 renderLockCard();
 
+
+// ---- a warning under the message box goes away by itself
+{
+ let quietTimer=0;
+ const status=$('loveStatus');
+ new MutationObserver(()=>{
+  clearTimeout(quietTimer);
+  const text=status.textContent;
+  if(!text||/…$/.test(text))return;
+  quietTimer=setTimeout(()=>{if(status.textContent===text)status.textContent=''},6000);
+ }).observe(status,{childList:true,characterData:true,subtree:true});
+}
 // ---- the new parts follow the live screen
 {
  const plainPulse=onPulse;
@@ -558,7 +609,7 @@ anchor = "render();controls();refresh(true);loadMedia();\n"
 rep(anchor, JS + anchor)
 
 # the bell knows the new kinds
-rep("const inboxRoutes={game:", "const inboxRoutes={touch:['todayTab','touchCard'],aboutAsk:['togetherTab','aboutCard'],game:")
+rep("const inboxRoutes={game:", "const inboxRoutes={place:['skyTab','mapCard'],touch:['todayTab','touchCard'],aboutAsk:['togetherTab','aboutCard'],game:")
 
 CSS = r"""
 /* ===== güncelleme 21 ===== */
@@ -657,15 +708,25 @@ html[data-theme=dark] .map-box .leaflet-tile-pane{filter:invert(1) hue-rotate(18
 .pp-pics img.pp-wait{background:#eee}
 .pp-add{margin-top:8px;align-self:flex-start;padding:7px 12px;border-radius:999px;background:#f6e4ee;color:#5b2150;font:650 13px var(--sans);cursor:pointer}
 .pp-status{margin:4px 0 0!important;font-size:12.5px;color:#76606e}
-.place-view{text-align:left;max-width:460px;width:calc(100vw - 24px);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+.place-view{position:relative;text-align:left;max-width:460px;width:calc(100vw - 24px);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
 .pv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .pv-head h3{text-align:left;margin:0;font:800 20px/1.2 var(--sans);color:var(--ink)}
 .pv-sub{margin:4px 0 0;color:var(--sub);font-size:13.5px}
 .pv-close{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--blush);color:var(--ink);font-size:15px;cursor:pointer}
 .pv-gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
 .pv-gallery::-webkit-scrollbar{display:none}
-.pv-gallery img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:center;cursor:zoom-in;background:var(--blush)}
-.pv-gallery img.pp-wait{min-height:200px}
+.pv-slide{position:relative;flex:0 0 100%;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:var(--blush)}
+.pv-slide img{display:block;width:100%;height:min(52vh,380px);object-fit:contain;cursor:zoom-in}
+.pv-trash{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#2a1026b3;color:#fff;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pv-tag{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:#2a1026a6;color:#fff;font:600 12px var(--sans)}
+.pv-ask{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#2a102680;border-radius:inherit}
+.pv-ask[hidden]{display:none}
+.pv-ask-card{width:min(320px,100%);padding:20px;border-radius:20px;background:var(--card);text-align:center;box-shadow:0 20px 40px -16px #0007}
+.pv-ask-icon{margin:0 0 6px;font-size:30px}
+.pv-ask-card p{margin:0 0 16px;color:var(--ink);font-size:15.5px;line-height:1.45}
+.pv-ask-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-ask-btns button{min-height:46px;margin:0}
+.pv-ask-yes{background:#b03a5b!important}
 .pv-count{margin:6px 0 0;text-align:center;color:var(--sub);font-size:12.5px}
 .pv-empty{display:grid;place-items:center;min-height:120px;border:1px dashed var(--line);border-radius:16px;color:var(--sub);font-size:14px}
 .pv-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--blush);color:var(--ink);font-size:15px;line-height:1.45}

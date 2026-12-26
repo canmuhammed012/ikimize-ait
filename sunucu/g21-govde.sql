@@ -323,3 +323,117 @@ begin
 end $$;
 revoke all on function public.ia_game_pick(int, int, text, int) from public, anon;
 grant execute on function public.ia_game_pick(int, int, text, int) to authenticated;
+
+-- ------------------------------------------------------------------ place photos: who added each, and delete your own
+-- earlier photos were plain paths: they become {p, by}, "by" from who uploaded the file
+update public.ia_places pl set photos = (
+  select coalesce(jsonb_agg(case when jsonb_typeof(e) = 'string' then jsonb_build_object('p', e #>> '{}', 'by',
+            coalesce((select mm.person from storage.objects o join public.ia_members mm on mm.user_id = o.owner
+                       where o.bucket_id = 'ia-media' and o.name = e #>> '{}' and mm.space_id = pl.space_id limit 1), pl.person))
+          else e end), '[]'::jsonb)
+  from jsonb_array_elements(pl.photos) e)
+where exists (select 1 from jsonb_array_elements(pl.photos) e where jsonb_typeof(e) = 'string');
+drop function if exists public.ia_place_photos(bigint, jsonb);
+
+create or replace function public.ia_places() returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare m public.ia_members;
+begin
+  m := public.ia_member();
+  return (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'mine', person = m.person, 'day', to_char(day, 'YYYY-MM-DD'),
+            'name', name, 'lat', lat, 'lng', lng, 'note', note,
+            'photos', (select coalesce(jsonb_agg(jsonb_build_object('p', e ->> 'p', 'mine', e ->> 'by' = m.person)), '[]'::jsonb)
+                         from jsonb_array_elements(pl.photos) e)) order by day desc, id desc), '[]'::jsonb)
+          from public.ia_places pl where space_id = m.space_id);
+end $$;
+revoke all on function public.ia_places() from public, anon;
+grant execute on function public.ia_places() to authenticated;
+
+create or replace function public.ia_place_photo_add(p_id bigint, p_paths jsonb) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members; pl public.ia_places; x jsonb; add jsonb := '[]'::jsonb;
+begin
+  m := public.ia_member();
+  select * into pl from public.ia_places where id = p_id and space_id = m.space_id for update;
+  if not found then raise exception 'Bu yer bulunamadı.' using errcode = 'P0001'; end if;
+  if jsonb_typeof(p_paths) is distinct from 'array' or jsonb_array_length(p_paths) = 0
+     or jsonb_array_length(pl.photos) + jsonb_array_length(p_paths) > 8 then
+    raise exception 'Bir yere en çok 8 fotoğraf eklenebilir.' using errcode = 'P0001';
+  end if;
+  for x in select * from jsonb_array_elements(p_paths) loop
+    if jsonb_typeof(x) <> 'string' or (x #>> '{}') !~ ('^' || m.space_id::text || '/[0-9a-f-]{36}\.(jpg|png|webp)$') then
+      raise exception 'Fotoğraf okunamadı.' using errcode = 'P0001';
+    end if;
+    add := add || jsonb_build_array(jsonb_build_object('p', x #>> '{}', 'by', m.person));
+  end loop;
+  update public.ia_places set photos = photos || add where id = p_id;
+  return public.ia_places();
+end $$;
+revoke all on function public.ia_place_photo_add(bigint, jsonb) from public, anon;
+grant execute on function public.ia_place_photo_add(bigint, jsonb) to authenticated;
+
+create or replace function public.ia_place_photo_delete(p_id bigint, p_path text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members; pl public.ia_places;
+begin
+  m := public.ia_member();
+  select * into pl from public.ia_places where id = p_id and space_id = m.space_id for update;
+  if not found then raise exception 'Bu yer bulunamadı.' using errcode = 'P0001'; end if;
+  if not exists (select 1 from jsonb_array_elements(pl.photos) e where e ->> 'p' = p_path and e ->> 'by' = m.person) then
+    raise exception 'Yalnızca kendi eklediğin fotoğrafı silebilirsin.' using errcode = 'P0001';
+  end if;
+  update public.ia_places set photos = (select coalesce(jsonb_agg(e), '[]'::jsonb) from jsonb_array_elements(pl.photos) e where e ->> 'p' <> p_path)
+   where id = p_id;
+  return public.ia_places();   -- the file itself goes with the nightly sweep
+end $$;
+revoke all on function public.ia_place_photo_delete(bigint, text) from public, anon;
+grant execute on function public.ia_place_photo_delete(bigint, text) to authenticated;
+
+-- the nightly sweep keeps files that a place on the map still shows
+create or replace function public.ia_store_orphans() returns jsonb
+language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(jsonb_agg(name), '[]'::jsonb) from (
+    select o.name from storage.objects o
+     where o.bucket_id = 'ia-media' and o.created_at < now() - interval '2 hours'
+       and not exists (select 1 from public.ia_records r where r.path = o.name and not r.deleted)
+       and not exists (select 1 from public.ia_places pl, jsonb_array_elements(pl.photos) e
+                        where pl.space_id::text = split_part(o.name, '/', 1) and coalesce(e ->> 'p', e #>> '{}') = o.name)
+     order by o.created_at limit 500) x
+$$;
+revoke all on function public.ia_store_orphans() from public, anon, authenticated;
+grant execute on function public.ia_store_orphans() to service_role;
+
+-- ------------------------------------------------------------------ voice notes: any audio type the phone records
+create or replace function public.ia_message_put(p_kind text, p_media text, p_caption text default '') returns bigint
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare m public.ia_members; t text := btrim(regexp_replace(coalesce(p_caption, ''), '\s+', ' ', 'g')); new_id bigint;
+begin
+  m := public.ia_member();
+  if p_kind = 'photo' then
+    if p_media is null or char_length(p_media) > 1600000 or p_media !~ '^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$' then
+      raise exception 'Fotoğraf gönderilemedi.' using errcode = 'P0001';
+    end if;
+  elsif p_kind = 'voice' then
+    -- Safari labels recorded sound as video/mp4: it is the same file
+    p_media := regexp_replace(coalesce(p_media, ''), '^data:video/(mp4|webm)', 'data:audio/\1');
+    if p_media = '' or p_media !~ '^data:audio/[a-z0-9.+-]{2,20}(;[^;,]{1,100})*;base64,[A-Za-z0-9+/]+={0,2}$' then
+      raise exception 'Sesli mesaj okunamadı. Tekrar kaydetmeyi dene.' using errcode = 'P0001';
+    end if;
+    if char_length(p_media) > 4000000 then
+      raise exception 'Sesli mesaj çok uzun. Biraz daha kısa bir kayıt dene.' using errcode = 'P0001';
+    end if;
+  else
+    raise exception 'Geçersiz mesaj.' using errcode = 'P0001';
+  end if;
+  if char_length(t) > 200 then t := left(t, 200); end if;
+  if exists (select 1 from public.ia_messages where space_id = m.space_id and person = m.person and kind <> 'text'
+              and created_at > now() - interval '4 seconds') then
+    raise exception 'Biraz yavaş ♡ Birkaç saniye sonra tekrar dene.' using errcode = 'P0001';
+  end if;
+  insert into public.ia_messages(space_id, person, body, kind, media)
+  values (m.space_id, m.person, coalesce(nullif(t, ''), case p_kind when 'photo' then '📷 Fotoğraf' else '🎤 Sesli mesaj' end), p_kind, p_media)
+  returning id into new_id;
+  return new_id;
+end $$;
+revoke all on function public.ia_message_put(text, text, text) from public, anon;
+grant execute on function public.ia_message_put(text, text, text) to authenticated;
