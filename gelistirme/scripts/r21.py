@@ -118,6 +118,29 @@ rep("""  const blob=new Blob(recChunks,{type:(recChunks[0].type||type||'audio/we
   reader.onload=()=>{const url=String(reader.result).replace(/^data:[^,]*?;base64,/,'data:'+base+';base64,');sendMedia('voice',url,'',null)};
   reader.onerror=()=>{$('loveStatus').textContent='Ses kaydı okunamadı. Tekrar dene.'};""")
 
+
+# ---------------------------------------------------------------- the message box and the keyboard: shift the sheet only as far as the phone has not
+rep("""function fitChat(){
+ const vv=window.visualViewport,root=document.documentElement;
+ if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ root.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
+}""","""function fitChat(){
+ const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
+ if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ if(vv.height<160)return;
+ root.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ // newer iPhones already carry the sheet up with the keyboard: measure where it sits before shifting it
+ root.style.setProperty('--vvt','0px');
+ const running=sheet.getAnimations?.().filter(x=>x.playState==='running')||[];
+ if(running.length){running.forEach(x=>x.finished.then(()=>fitChat(),()=>{}));}
+ let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
+ try{const tr=getComputedStyle(sheet).translate;if(tr&&tr!=='none')moved+=parseFloat(tr.split(' ')[1]||'0')||0}catch{}
+ const base=sheet.getBoundingClientRect().top-moved;
+ const shift=Math.max(0,Math.min(vv.offsetTop,vv.offsetTop-base));
+ root.style.setProperty('--vvt',Math.round(shift)+'px');
+}""")
+
 # the long pages get their new parts
 rep("{name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},",
     "{name:'Gökyüzü',sel:['.sky','#streakCard','#weekCard','#frequencyCard']},\n {name:'Harita',sel:['#mapCard']},")

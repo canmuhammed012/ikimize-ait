@@ -6359,7 +6359,7 @@ $('qrLater').onclick=()=>$('quizResult').close();
 $('qrSave').onclick=()=>{const steps=quizShow?.steps;if(steps)offerCard(()=>quizCard(steps),'quiz-'+today+'.jpg','Quiz kartı',$('qrVerdict'))};
 $('quizResult').addEventListener('close',()=>{quizShow=null;setTimeout(()=>{if(ready)renderWaiting()},300)});
 // ---- a newer version is out: a small bar, one tap to load it
-const appVersion='202612260347';
+const appVersion='202612260420';
 const updateLaterKey='ikimize-ait-guncelleme-sonra';
 let updateChecked=0;
 async function checkUpdate(){
@@ -6814,10 +6814,19 @@ try{const kept=Number(localStorage.getItem('ikimize-ait-xp'));if(Number.isFinite
 
 // ---- the chat sheet follows the visible part of the screen, so the keyboard never pushes the writing box away
 function fitChat(){
- const vv=window.visualViewport,root=document.documentElement;
+ const vv=window.visualViewport,root=document.documentElement,sheet=$('chatSheet');
  if(!vv||!chatOpen()){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
+ if(vv.height<160)return;
  root.style.setProperty('--vvh',Math.round(vv.height)+'px');
- root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
+ // newer iPhones already carry the sheet up with the keyboard: measure where it sits before shifting it
+ root.style.setProperty('--vvt','0px');
+ const running=sheet.getAnimations?.().filter(x=>x.playState==='running')||[];
+ if(running.length){running.forEach(x=>x.finished.then(()=>fitChat(),()=>{}));}
+ let moved=0;try{moved=new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42||0}catch{}
+ try{const tr=getComputedStyle(sheet).translate;if(tr&&tr!=='none')moved+=parseFloat(tr.split(' ')[1]||'0')||0}catch{}
+ const base=sheet.getBoundingClientRect().top-moved;
+ const shift=Math.max(0,Math.min(vv.offsetTop,vv.offsetTop-base));
+ root.style.setProperty('--vvt',Math.round(shift)+'px');
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
 $('loveText').addEventListener('focus',()=>{setTimeout(()=>{fitChat();const box=$('chatList');box.scrollTop=box.scrollHeight},250)});

@@ -231,6 +231,18 @@ with sync_playwright() as pw:
     check('the lock can be removed with the PIN', A.evaluate("!lockGet()"))
     A.screenshot(path=OUT + '/lock-card.png')
 
+    # ---------------- the keyboard: the sheet is shifted only as far as the phone has not done it already
+    A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open'); A.wait_for_timeout(1200)
+    shifts = A.evaluate("""(()=>{
+      const real=window.visualViewport,sheet=document.getElementById('chatSheet'),out=[];
+      Object.defineProperty(window,'visualViewport',{configurable:true,value:{height:500,offsetTop:300,addEventListener(){}}});
+      fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
+      sheet.style.top='300px';fitChat();out.push(getComputedStyle(document.documentElement).getPropertyValue('--vvt').trim());
+      sheet.style.top='';Object.defineProperty(window,'visualViewport',{configurable:true,value:real});fitChat();
+      return out})()""")
+    check('the keyboard shift is measured, never doubled', shifts == ['300px', '0px'], shifts)
+    A.click('#chatClose')
+
     # ---------------- voice notes: Safari labels its audio as video/mp4
     A.click('#navChat'); A.wait_for_function('document.getElementById("chatSheet").open')
     A.evaluate("""(()=>{
